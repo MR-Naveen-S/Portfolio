@@ -71,6 +71,7 @@
       max-width: 1440px;
       margin: 0 auto;
       position: relative;
+      overflow-x: clip;
       box-shadow: 0 0 48px rgba(22, 34, 91, 0.06);
     }
 
@@ -246,6 +247,7 @@
 
     /* Shared Section Container */
     .container {
+      width: 100%;
       max-width: 1120px;
       margin: 0 auto;
       padding: 0 24px;
@@ -368,10 +370,15 @@
       touch-action: none;
     }
 
+    #hero .container {
+      min-width: 0;
+      max-width: 100%;
+    }
+
     .hero-content {
       position: relative;
       z-index: 6;
-      max-width: 780px;
+      max-width: min(780px, 100%);
       pointer-events: none;
     }
 
@@ -926,6 +933,58 @@
       }
     }
 
+    /* Individual character frame-by-frame stroke reveal */
+    .pen-word {
+      display: inline-block;
+      white-space: nowrap;
+    }
+    .pen-char {
+      display: inline-block;
+      white-space: pre;
+      clip-path: inset(0 100% 0 0);
+    }
+    .pen-char.is-written {
+      clip-path: inset(0 0 0 0);
+    }
+    .hero-name-svg {
+      display: block;
+      width: min(650px, 94vw);
+      height: auto;
+      overflow: visible;
+      margin: 0 auto;
+    }
+    .hero-name-svg .calli-thin {
+      fill: none;
+      stroke: var(--ink-cobalt-bright);
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .hero-name-svg .calli-thick {
+      fill: var(--ink-cobalt-bright);
+      stroke: none;
+    }
+    .hero-name-svg .calli-loop-thick {
+      fill: var(--ink-cobalt);
+      stroke: none;
+    }
+    .hero-name-svg .calli-loop-thin {
+      fill: none;
+      stroke: var(--ink-cobalt);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
     .clear-ink-btn {
       position: absolute;
       right: 28px;
@@ -965,15 +1024,189 @@
       align-items: start;
     }
 
-    .about-prose {
-      font-size: 1.04rem;
+    .about-prose-lead {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      line-height: 1.42;
       color: var(--charcoal);
-      margin: 0 0 32px;
+      margin: 0 0 14px;
+    }
+
+    .about-prose-lead strong {
+      color: var(--ink-cobalt);
+      font-weight: 600;
+    }
+
+    .about-prose {
+      font-size: 0.98rem;
+      line-height: 1.72;
+      color: var(--slate);
+      margin: 0 0 28px;
+      max-width: 58ch;
     }
 
     .about-prose strong {
       color: var(--ink-cobalt);
       font-weight: 600;
+    }
+
+    /* Borderless Monumental Typographic KPI Strip */
+    .about-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      padding: 20px 0;
+      margin: 0 0 28px;
+      border-top: 1px solid rgba(22, 34, 91, 0.14);
+      border-bottom: 1px solid rgba(22, 34, 91, 0.14);
+    }
+
+    .kpi-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .kpi-num {
+      font-family: var(--font-serif);
+      font-size: 2.15rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--ink-cobalt);
+    }
+
+    .kpi-caption {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--slate);
+    }
+
+    /* Interactive Domain Lens Explorer */
+    .domain-lens {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .domain-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .domain-tab {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(22, 34, 91, 0.16);
+      background: transparent;
+      color: var(--slate);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .domain-tab:hover {
+      color: var(--ink-cobalt);
+      border-color: var(--ink-cobalt);
+    }
+
+    .domain-tab.is-active {
+      background: var(--ink-cobalt);
+      border-color: var(--ink-cobalt);
+      color: #FAF9F7;
+    }
+
+    .domain-readout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding: 12px 0 4px;
+      border-top: 1px dashed rgba(22, 34, 91, 0.16);
+      font-size: 0.88rem;
+      color: var(--charcoal);
+    }
+
+    .domain-readout-title {
+      font-weight: 600;
+      color: var(--ink-cobalt);
+    }
+
+    .domain-readout-meta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--slate);
+    }
+
+    .about-right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    /* Borderless Printed Spec Ledger */
+    .spec-ledger {
+      padding: 4px 2px 0;
+    }
+
+    .spec-ledger-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--slate);
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(22, 34, 91, 0.16);
+      margin-bottom: 4px;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px dashed rgba(22, 34, 91, 0.12);
+      font-size: 0.84rem;
+    }
+
+    .spec-key {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--slate);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .spec-val {
+      font-weight: 500;
+      color: var(--charcoal);
+      text-align: right;
+    }
+
+    .spec-val a {
+      color: var(--ink-cobalt);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(22, 34, 91, 0.25);
+    }
+
+    .spec-val a:hover {
+      border-bottom-color: var(--ink-cobalt);
+    }
+
+    @media (max-width: 720px) {
+      .about-kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
     }
 
     .skills-groups {
@@ -1248,12 +1481,104 @@
       gap: 14px;
     }
 
-    .work-card:nth-child(1) { transform: rotate(-1.2deg); }
-    .work-card:nth-child(2) { transform: rotate(1deg); }
-    .work-card:nth-child(3) { transform: rotate(-0.8deg); }
-    .work-card:nth-child(4) { transform: rotate(1.1deg); }
-    .work-card:nth-child(5) { transform: rotate(-1deg); }
-    .work-card:nth-child(6) { transform: rotate(0.8deg); }
+    .work-card:not(.is-featured):nth-child(1) { transform: rotate(-1.2deg); }
+    .work-card:not(.is-featured):nth-child(2) { transform: rotate(1deg); }
+    .work-card:not(.is-featured):nth-child(3) { transform: rotate(-0.8deg); }
+    .work-card:not(.is-featured):nth-child(4) { transform: rotate(1.1deg); }
+    .work-card:not(.is-featured):nth-child(5) { transform: rotate(-1deg); }
+    .work-card:not(.is-featured):nth-child(6) { transform: rotate(0.8deg); }
+
+    .work-card.is-featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(280px, 0.95fr) 1.25fr;
+      gap: 28px;
+      padding: 28px;
+      align-items: stretch;
+      border-color: rgba(20, 30, 90, 0.24);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 244, 239, 0.92) 100%);
+    }
+
+    .work-card.is-featured:hover {
+      transform: translateY(-4px);
+    }
+
+    .work-featured-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    .work-card.is-featured .work-thumb {
+      height: 196px;
+      padding: 16px;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .work-featured-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .work-featured-stack span {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(22, 34, 91, 0.14);
+      color: var(--slate);
+    }
+
+    .work-featured-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .work-featured-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-cobalt);
+      opacity: 0.8;
+    }
+
+    .work-card.is-featured .work-title {
+      font-size: 1.58rem;
+      line-height: 1.18;
+    }
+
+    .work-story-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 6px;
+      background: rgba(22, 34, 91, 0.035);
+      border: 1px solid rgba(22, 34, 91, 0.1);
+    }
+
+    .work-story-step strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-cobalt);
+      margin-bottom: 4px;
+    }
+
+    .work-story-step span {
+      display: block;
+      font-size: 0.81rem;
+      line-height: 1.42;
+      color: var(--charcoal);
+    }
 
     .work-card:hover {
       transform: rotate(0deg) translateY(-6px);
@@ -1330,10 +1655,125 @@
       gap: 4px;
     }
 
+    .work-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+      margin-bottom: 10px;
+    }
+
+    .work-filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .work-filter-btn {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(22, 34, 91, 0.2);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--charcoal);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .work-filter-btn:hover {
+      border-color: var(--ink-cobalt);
+      color: var(--ink-cobalt);
+    }
+
+    .work-filter-btn.is-active {
+      background: var(--ink-cobalt);
+      border-color: var(--ink-cobalt);
+      color: #FAF9F7;
+    }
+
+    .github-strip-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--ink-cobalt);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(22, 34, 91, 0.18);
+      border-radius: 999px;
+      padding: 6px 14px;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .github-strip-pill:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(22, 34, 91, 0.12);
+    }
+
+    .work-card-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .work-metric-chip {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(22, 34, 91, 0.06);
+      color: var(--ink-cobalt);
+      border: 1px solid rgba(22, 34, 91, 0.12);
+    }
+
+    .work-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 4px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(22, 34, 91, 0.14);
+    }
+
+    .work-repo-link {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--slate);
+      text-decoration: none;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(22, 34, 91, 0.16);
+      background: rgba(255, 255, 255, 0.75);
+      transition: all 0.2s ease;
+    }
+
+    .work-repo-link:hover {
+      color: var(--ink-cobalt);
+      border-color: var(--ink-cobalt);
+    }
+
+    .modal-highlights {
+      margin: 0 0 18px;
+      padding-left: 18px;
+      font-size: 0.9rem;
+      color: var(--slate);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
     /* ==================== ON MY DESK (HANGING TAGS) ==================== */
     #desk {
       padding-top: 84px;
       padding-bottom: 104px;
+      overflow-x: clip;
     }
 
     .desk-clothesline-wrap {
@@ -1378,16 +1818,22 @@
     }
 
     .desk-tag {
-      background: var(--paper-card);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F2 100%);
       border: 1px solid rgba(22, 34, 91, 0.16);
-      border-radius: 6px;
-      padding: 16px 6px 12px;
+      border-radius: 8px;
+      padding: 18px 6px 12px;
       min-width: 78px;
       width: 100%;
-      max-width: 92px;
+      max-width: 94px;
       text-align: center;
-      box-shadow: 0 10px 22px rgba(43, 48, 58, 0.08);
+      box-shadow: 0 10px 22px rgba(43, 48, 58, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
       position: relative;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .desk-tag-hanger:hover .desk-tag {
+      border-color: var(--ink-cobalt-bright);
+      box-shadow: 0 14px 28px rgba(10, 77, 255, 0.14);
     }
 
     .desk-tag::before {
@@ -1399,14 +1845,31 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      border: 1.5px solid var(--ink-cobalt);
+      border: 1.8px solid #C89D54;
       background: var(--paper);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15);
+    }
+
+    .desk-tag-icon {
+      width: 34px;
+      height: 34px;
+      margin: 6px auto 0;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.02em;
+      box-shadow: 0 4px 10px rgba(22, 34, 91, 0.16);
     }
 
     .desk-tag-name {
-      margin-top: 10px;
+      margin-top: 8px;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       color: var(--charcoal);
     }
 
@@ -1425,21 +1888,154 @@
       color: var(--slate);
     }
 
-    /* Interactive Skill Category Filter Tabs */
+    /* Interactive Skill Category Filter & Editorial Bento Index */
     .skills-filter-section {
-      margin-top: 40px;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(22, 34, 91, 0.14);
-      border-radius: 10px;
-      padding: 24px 26px;
-      box-shadow: 0 8px 24px rgba(43, 48, 58, 0.04);
+      margin-top: 42px;
+      padding: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+    }
+
+    .skills-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
     .skills-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 20px;
+      margin-bottom: 0;
+    }
+
+    .skill-inspector-pill {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-cobalt);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(22, 34, 91, 0.18);
+      border-radius: 999px;
+      padding: 6px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .skill-inspector-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ink-cobalt-bright);
+    }
+
+    .skills-bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .skill-bento-card {
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(22, 34, 91, 0.14);
+      border-top: 2.5px solid var(--ink-cobalt);
+      border-radius: 8px;
+      padding: 18px 20px 20px;
+      box-shadow: 0 8px 22px rgba(43, 48, 58, 0.045);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .skill-bento-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(22, 34, 91, 0.08);
+    }
+
+    .skill-bento-card.is-wide {
+      grid-column: 1 / -1;
+    }
+
+    .skill-bento-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed rgba(22, 34, 91, 0.14);
+    }
+
+    .skill-bento-title {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-cobalt);
+    }
+
+    .skill-bento-count {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--slate);
+    }
+
+    .matrix-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .matrix-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      background: #FAF9F7;
+      border: 1px solid rgba(22, 34, 91, 0.15);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .matrix-chip::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--ink-cobalt-bright);
+      opacity: 0.45;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .matrix-chip:hover,
+    .matrix-chip.is-selected {
+      background: #fff;
+      color: var(--ink-cobalt);
+      border-color: var(--ink-cobalt-bright);
+      box-shadow: 0 4px 12px rgba(10, 77, 255, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .matrix-chip:hover::before,
+    .matrix-chip.is-selected::before {
+      opacity: 1;
+      transform: scale(1.25);
+    }
+
+    @media (max-width: 768px) {
+      .skills-bento-grid {
+        grid-template-columns: 1fr;
+      }
+      .skill-bento-card.is-wide {
+        grid-column: auto;
+      }
     }
 
     .skills-tab-btn {
@@ -1561,31 +2157,435 @@
     }
 
     .certs-ledger {
-      background: var(--sticky);
-      border: 1px solid rgba(20, 30, 90, 0.14);
-      border-radius: 8px;
-      padding: 26px 30px;
-      box-shadow: 0 8px 22px rgba(43, 48, 58, 0.05);
+      background: transparent;
+      border: none;
+      border-top: 1px solid rgba(22, 34, 91, 0.16);
+      border-radius: 0;
+      padding: 28px 0 6px;
+      box-shadow: none;
+    }
+
+    .certs-ledger-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 18px;
     }
 
     .certs-ledger h3 {
       font-family: var(--font-serif);
-      font-size: 1.35rem;
-      margin: 0 0 14px;
+      font-size: 1.48rem;
+      margin: 0;
       color: var(--ink-cobalt);
+    }
+
+    .certs-ledger-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--slate);
     }
 
     .certs-list {
       margin: 0;
-      padding-left: 20px;
+      padding: 0;
+      list-style: none;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px 28px;
+      gap: 0 36px;
+    }
+
+    .academic-foundation {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 22px;
+      margin-top: 10px;
+    }
+
+    .academic-card {
+      position: relative;
+      background: var(--paper-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+      padding: 22px 24px;
+      box-shadow: 0 8px 22px rgba(43, 48, 58, 0.045);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .academic-card.is-primary {
+      border-left: 3px solid var(--ink-cobalt);
+    }
+
+    .academic-card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .academic-period {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.12rem;
+      color: var(--ink-cobalt);
+    }
+
+    .academic-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--charcoal);
+      line-height: 1.25;
+    }
+
+    .academic-milestones {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .academic-milestone-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed rgba(22, 34, 91, 0.14);
+      font-size: 0.9rem;
+      color: var(--charcoal);
+    }
+
+    .academic-milestone-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .patent-badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .patent-domain-pill {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(22, 34, 91, 0.07);
+      color: var(--ink-cobalt);
+      border: 1px solid rgba(22, 34, 91, 0.16);
     }
 
     .certs-list li {
-      font-size: 0.93rem;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
       color: var(--charcoal);
+      padding: 13px 0;
+      border-bottom: 1px dashed rgba(22, 34, 91, 0.14);
+    }
+
+    .impact-metric-tag {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(22, 34, 91, 0.08);
+      color: var(--ink-cobalt);
+      border: 1px solid rgba(22, 34, 91, 0.15);
+    }
+
+    /* Navbar Live Status, Command Palette & SFX Controls */
+    .nav-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--slate);
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(22, 34, 91, 0.14);
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .nav-status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #1F7A5A;
+      box-shadow: 0 0 0 3px rgba(31, 122, 90, 0.16);
+    }
+
+    .nav-icon-btn {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(22, 34, 91, 0.18);
+      border-radius: 999px;
+      padding: 5px 11px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .nav-icon-btn:hover,
+    .nav-icon-btn.is-on {
+      border-color: var(--ink-cobalt);
+      color: var(--ink-cobalt);
+      background: #fff;
+    }
+
+    .replay-sig-btn {
+      position: absolute;
+      left: 28px;
+      bottom: 28px;
+      z-index: 8;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--ink-cobalt);
+      border: 1px solid rgba(22, 34, 91, 0.2);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(20, 30, 90, 0.08);
+      transition: all 0.2s ease;
+    }
+
+    .replay-sig-btn:hover {
+      background: var(--ink-cobalt);
+      color: #FAF9F7;
+      transform: translateY(-1px);
+    }
+
+    /* Journey Filter Bar */
+    .journey-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 4px 0 22px;
+    }
+
+    .journey-filter-btn {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(22, 34, 91, 0.18);
+      background: transparent;
+      color: var(--slate);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .journey-filter-btn:hover {
+      color: var(--ink-cobalt);
+      border-color: var(--ink-cobalt);
+    }
+
+    .journey-filter-btn.is-active {
+      background: var(--ink-cobalt);
+      border-color: var(--ink-cobalt);
+      color: #FAF9F7;
+    }
+
+    .journey-row {
+      transition: background 0.2s ease;
+      border-radius: 6px;
+    }
+
+    .journey-row:hover {
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .journey-group.is-hidden {
+      display: none;
+    }
+
+    /* Command Palette (Cmd/Ctrl + K) */
+    .cmdk-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 23, 66, 0.36);
+      backdrop-filter: blur(6px);
+      z-index: 160;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 12vh 18px 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+
+    /* Top-1% Tactile Micro-Craft: Navbar Scroll Progress, Card Spotlight & Active Press */
+    .nav-progress-rail {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: transparent;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .nav-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--ink-cobalt) 0%, var(--ink-cobalt-bright) 100%);
+      transition: width 0.08s linear;
+    }
+
+    .work-card,
+    .skill-bento-card,
+    .patent-dossier {
+      --mx: 50%;
+      --my: 50%;
+      background-image: radial-gradient(380px circle at var(--mx) var(--my), rgba(10, 77, 255, 0.045), transparent 60%);
+    }
+
+    .work-card-index {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      color: var(--slate);
+      opacity: 0.65;
+    }
+
+    button:active,
+    .btn-primary:active,
+    .btn-outline:active,
+    .nav-cta:active {
+      transform: scale(0.97) !important;
+    }
+
+    .cmdk-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cmdk-dialog {
+      width: min(560px, 100%);
+      background: #FAF9F7;
+      border: 1px solid rgba(22, 34, 91, 0.2);
+      border-radius: 12px;
+      box-shadow: 0 28px 64px rgba(14, 23, 66, 0.24);
+      overflow: hidden;
+      transform: translateY(-8px) scale(0.98);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cmdk-backdrop.is-open .cmdk-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .cmdk-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(22, 34, 91, 0.12);
+      background: #fff;
+    }
+
+    .cmdk-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      color: var(--charcoal);
+      background: transparent;
+    }
+
+    .cmdk-esc {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--slate);
+      border: 1px solid rgba(22, 34, 91, 0.16);
+      border-radius: 4px;
+      padding: 2px 6px;
+    }
+
+    .cmdk-list {
+      max-height: 340px;
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .cmdk-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 12px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      color: var(--charcoal);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .cmdk-item:hover,
+    .cmdk-item.is-focused {
+      background: rgba(10, 77, 255, 0.08);
+      color: var(--ink-cobalt);
+    }
+
+    .cmdk-item-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--slate);
+    }
+
+    @media (max-width: 900px) {
+      .nav-status-pill {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .replay-sig-btn {
+        left: 16px;
+        bottom: 16px;
+        font-size: 0.68rem;
+        padding: 6px 11px;
+      }
     }
 
     /* ==================== CONTACT & WAX SEAL ==================== */
@@ -1898,7 +2898,16 @@
         grid-template-columns: repeat(2, 1fr);
       }
       .patents-grid,
-      .certs-list {
+      .certs-list,
+      .academic-foundation {
+        grid-template-columns: 1fr;
+      }
+      .work-card.is-featured {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 34px 18px 22px;
+      }
+      .work-story-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -1951,7 +2960,22 @@
         padding: 68px 0;
       }
       .hero-portfolio-script {
-        font-size: clamp(3.8rem, 17vw, 5.2rem);
+        font-size: clamp(3.3rem, 15vw, 5rem);
+      }
+      .hero-ink-loop {
+        left: -8px;
+        right: -12px;
+        width: calc(100% + 20px);
+      }
+      .ink-palette-bar {
+        border-radius: 18px;
+        max-width: 100%;
+      }
+      .desk-usage-tip {
+        max-width: 120px;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.25;
       }
       .hero-greeting {
         margin-left: 12%;
@@ -2017,10 +3041,17 @@
         <li><a href="#contact" data-nav="contact">Contact</a></li>
       </ul>
       <div class="nav-actions">
+        <span class="nav-status-pill" title="Sulur, Tamil Nadu (IST)">
+          <span class="nav-status-dot" aria-hidden="true"></span>
+          <span id="nav-ist-clock">Sulur · IST</span>
+        </span>
+        <button type="button" class="nav-icon-btn" id="cmdk-open-btn" title="Open Command Palette (Ctrl/Cmd + K)">⌘K</button>
+        <button type="button" class="nav-icon-btn" id="sfx-toggle-btn" aria-pressed="false" title="Toggle tactile UI audio">SFX</button>
         <a href="#contact" class="nav-cta">Let's talk ↗</a>
         <button type="button" class="nav-menu-btn" id="nav-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">☰</button>
       </div>
     </nav>
+    <div class="nav-progress-rail" aria-hidden="true"><div class="nav-progress-fill" id="nav-progress-fill"></div></div>
   </header>
 
   <div class="scroll-depth-stamp" id="scroll-depth-stamp" aria-hidden="true">INK · 00%</div>
@@ -2039,9 +3070,83 @@
           <div class="hero-title-stack">
             <span class="hero-greeting">hi, i'm naveen</span>
             <div class="hero-script-wrap">
-              <h1 class="hero-portfolio-script">Naveen S</h1>
-              <svg class="hero-ink-loop" viewBox="0 0 560 64" fill="none" aria-hidden="true">
-                <path id="hero-loop-path" d="M12 22 C 130 52, 340 48, 520 18 C 546 14, 548 44, 495 48 C 420 54, 240 44, 175 40" stroke="var(--ink-cobalt)" stroke-width="2.6" stroke-linecap="round" />
+              <h1 class="sr-only">Naveen S</h1>
+              <svg id="hero-name-svg" class="hero-name-svg" viewBox="0 0 680 185" fill="none" aria-hidden="true">
+                <defs>
+                  <mask id="mask-N" maskUnits="userSpaceOnUse">
+                    <path id="hero-stroke-N" d="M 34 108 C 28 96, 42 78, 72 36 L 54 128 C 60 100, 76 58, 90 32 L 122 128 C 128 96, 148 48, 168 28 C 176 22, 184 26, 178 34" stroke="#ffffff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                  </mask>
+                  <mask id="mask-a" maskUnits="userSpaceOnUse">
+                    <path id="hero-stroke-a" d="M 180 86 C 166 76, 146 86, 146 106 C 146 122, 164 128, 176 116 L 186 84 L 184 118 C 184 128, 194 128, 204 114" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                  </mask>
+                  <mask id="mask-v" maskUnits="userSpaceOnUse">
+                    <path id="hero-stroke-v" d="M 204 114 L 216 86 C 222 108, 230 128, 238 124 C 248 120, 254 96, 258 84" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                  </mask>
+                  <mask id="mask-e1" maskUnits="userSpaceOnUse">
+                    <path id="hero-stroke-e1" d="M 258 84 C 262 94, 270 98, 280 96 C 294 94, 304 82, 296 78 C 284 72, 272 92, 274 112 C 276 128, 294 128, 308 114" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                  </mask>
+                  <mask id="mask-e2" maskUnits="userSpaceOnUse">
+                    <path id="hero-stroke-e2" d="M 308 114 C 322 100, 336 82, 328 78 C 316 72, 306 92, 308 112 C 310 128, 328 128, 344 112" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                  </mask>
+                  <mask id="mask-n" maskUnits="userSpaceOnUse">
+                    <path id="hero-stroke-n" d="M 344 112 L 356 82 L 352 124 C 354 104, 368 82, 382 82 C 394 82, 394 102, 392 122 C 392 128, 406 126, 420 110" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                  </mask>
+                  <mask id="mask-s" maskUnits="userSpaceOnUse">
+                    <path id="hero-stroke-s" d="M 578 52 C 576 28, 540 22, 510 32 C 482 42, 478 66, 502 78 C 526 90, 568 92, 570 118 C 572 140, 532 148, 496 138 C 478 132, 472 120, 482 112" stroke="#ffffff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                  </mask>
+                  <mask id="mask-loop" maskUnits="userSpaceOnUse">
+                    <path id="hero-loop-path" d="M 142 148 C 250 172, 420 164, 526 146 C 554 142, 558 164, 504 168 C 420 174, 290 162, 224 154" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                  </mask>
+                </defs>
+
+                <!-- Letter N -->
+                <g mask="url(#mask-N)">
+                  <path class="calli-thin" d="M 34 108 C 28 96, 42 78, 72 36 L 54 128 C 60 100, 76 58, 90 32 L 122 128 C 128 96, 148 48, 168 28 C 176 22, 184 26, 178 34" />
+                  <path class="calli-thick" d="M 69 36 C 68 33, 75 33, 75 37 L 58 127 C 57 131, 51 130, 52 126 Z" />
+                  <path class="calli-thick" d="M 86 33 C 86 29, 93 29, 94 33 L 125 126 C 126 130, 119 131, 118 127 Z" />
+                  <circle class="calli-thick" cx="177" cy="33" r="4.2" />
+                </g>
+                <!-- Letter a -->
+                <g mask="url(#mask-a)">
+                  <path class="calli-thin" d="M 162 118 C 148 124, 142 102, 156 88 C 168 76, 186 84, 186 102 C 186 118, 168 128, 156 122 M 186 84 L 184 118 C 184 128, 194 128, 204 114" />
+                  <path class="calli-thick" d="M 157 88 C 145 96, 144 116, 156 122 C 151 115, 152 97, 160 89 Z" />
+                  <path class="calli-thick" d="M 183 84 L 189 84 L 187 122 C 187 126, 181 126, 181 122 Z" />
+                </g>
+                <!-- Letter v -->
+                <g mask="url(#mask-v)">
+                  <path class="calli-thin" d="M 204 114 L 216 86 C 222 108, 230 128, 238 124 C 248 120, 254 96, 258 84" />
+                  <path class="calli-thick" d="M 213 87 L 219 86 L 236 125 C 237 128, 231 129, 229 125 Z" />
+                </g>
+                <!-- First e -->
+                <g mask="url(#mask-e1)">
+                  <path class="calli-thin" d="M 258 84 C 262 94, 270 98, 280 96 C 294 94, 304 82, 296 78 C 284 72, 272 92, 274 112 C 276 128, 294 128, 308 114" />
+                  <path class="calli-thick" d="M 284 78 C 272 82, 269 102, 275 117 C 277 121, 282 119, 280 114 C 276 101, 278 85, 286 80 Z" />
+                </g>
+                <!-- Second e -->
+                <g mask="url(#mask-e2)">
+                  <path class="calli-thin" d="M 308 114 C 322 100, 336 82, 328 78 C 316 72, 306 92, 308 112 C 310 128, 328 128, 344 112" />
+                  <path class="calli-thick" d="M 316 78 C 304 82, 301 102, 307 117 C 309 121, 314 119, 312 114 C 308 101, 310 85, 318 80 Z" />
+                </g>
+                <!-- Letter n -->
+                <g mask="url(#mask-n)">
+                  <path class="calli-thin" d="M 344 112 L 356 82 L 352 124 C 354 104, 368 82, 382 82 C 394 82, 394 102, 392 122 C 392 128, 406 126, 420 110" />
+                  <path class="calli-thick" d="M 353 82 L 359 82 L 355 124 C 355 128, 349 128, 349 124 Z" />
+                  <path class="calli-thick" d="M 382 82 C 392 84, 396 102, 394 122 C 394 126, 388 126, 388 122 C 390 104, 387 88, 380 84 Z" />
+                </g>
+
+                <!-- Variable-width Calligraphic "S" -->
+                <g mask="url(#mask-s)">
+                  <path class="calli-thin" d="M 578 52 C 576 28, 540 22, 510 32 C 482 42, 478 66, 502 78 C 526 90, 568 92, 570 118 C 572 140, 532 148, 496 138 C 478 132, 472 120, 482 112" />
+                  <path class="calli-thick" d="M 488 54 C 486 64, 494 72, 508 77 C 534 86, 568 94, 572 116 C 573 122, 567 122, 565 116 C 561 98, 526 92, 500 81 C 484 74, 480 62, 484 52 Z" />
+                  <circle class="calli-thick" cx="576" cy="52" r="3.4" />
+                  <circle class="calli-thick" cx="481" cy="112" r="3.2" />
+                </g>
+
+                <!-- Tapered Calligraphic Underline Flourish -->
+                <g mask="url(#mask-loop)">
+                  <path class="calli-loop-thin" d="M 142 148 C 250 172, 420 164, 526 146 C 554 142, 558 164, 504 168 C 420 174, 290 162, 224 154" />
+                  <path class="calli-loop-thick" d="M 142 148 C 250 175, 420 166, 526 147 C 420 161, 250 168, 142 148 Z" />
+                </g>
               </svg>
             </div>
           </div>
@@ -2053,7 +3158,7 @@
             <span class="hero-stat-pill">9.1 CGPA</span>
             <span class="hero-stat-pill">2 Indian Patents</span>
             <span class="hero-stat-pill">3 Internships</span>
-            <span class="hero-stat-pill">6 Systems</span>
+            <span class="hero-stat-pill">8+ Systems · 15 Repos</span>
           </div>
           <div class="hero-ctas">
             <a href="#work" class="btn-primary">See my work</a>
@@ -2079,56 +3184,86 @@
           </div>
         </div>
       </div>
+      <button type="button" class="replay-sig-btn" id="replay-sig-btn">↻ Replay Signature</button>
       <button type="button" class="clear-ink-btn" id="clear-ink-btn">Clear ink ✕</button>
     </section>
 
     <!-- 2. ABOUT ME -->
     <section id="about">
       <div class="container">
-        <span class="eyebrow pen-subtopic" data-pen-sub="about">01 // About &amp; Core Focus</span>
-        <h2 class="brush-title" data-pen-title="about">Part systems engineer, part researcher, fully curious.</h2>
+        <span class="eyebrow pen-subtopic" data-pen-sub="about">01 // Engineering Philosophy</span>
+        <h2 class="brush-title" data-pen-title="about">Engineering with intent — from 250 µs control loops to full-stack products.</h2>
 
         <div class="about-grid">
           <div>
+            <p class="about-prose-lead">
+              I build systems where <strong>real-time physics</strong> meets <strong>human-first software</strong> — whether that's a deterministic Safe RL supervisor on a 560 V elevator drive or a 27-endpoint SOC workbench.
+            </p>
             <p class="about-prose">
-              B.E. Computer Science and Engineering undergraduate (<strong>9.1 CGPA</strong>) proficient in <strong>C, Python, TypeScript, and SQL</strong>, with hands-on experience building full-stack platforms (<strong>MERN, FastAPI, React</strong>), AI-driven security analytics, safe reinforcement learning (<strong>Safe RL</strong>), computer vision systems, and <strong>Level 1 industrial automation</strong>. Co-inventor on <strong>two published Indian patent applications</strong> and elected <strong>Office Bearer</strong> for two major college clubs.
+              Working fluently across <strong>C, Python, TypeScript, and SQL</strong>, I move from bare-metal <strong>Level 1 industrial automation</strong> and computer vision pipelines to production <strong>MERN, FastAPI, and React 19</strong> interfaces. Along the way, I've co-invented two published Indian patents and led two technical campus clubs — always chasing clean architecture that holds up under real-world constraints.
             </p>
 
-            <div class="about-metrics-grid" aria-label="Engineering metrics">
-              <div class="metric-stamp-card">
-                <div class="metric-stamp-val">9.1</div>
-                <div class="metric-stamp-lbl">B.E. CSE CGPA</div>
+            <div class="about-kpi-strip" aria-label="Engineering metrics">
+              <div class="kpi-item">
+                <span class="kpi-num">9.1</span>
+                <span class="kpi-caption">B.E. CSE CGPA</span>
               </div>
-              <div class="metric-stamp-card">
-                <div class="metric-stamp-val">40%</div>
-                <div class="metric-stamp-lbl">Gate Entry Speedup</div>
+              <div class="kpi-item">
+                <span class="kpi-num">40%</span>
+                <span class="kpi-caption">Gate Latency Cut</span>
               </div>
-              <div class="metric-stamp-card">
-                <div class="metric-stamp-val">1,800+</div>
-                <div class="metric-stamp-lbl">SOC Events Ingested</div>
+              <div class="kpi-item">
+                <span class="kpi-num">1,800+</span>
+                <span class="kpi-caption">SOC Events</span>
               </div>
-              <div class="metric-stamp-card">
-                <div class="metric-stamp-val">2</div>
-                <div class="metric-stamp-lbl">Published Patents</div>
+              <div class="kpi-item">
+                <span class="kpi-num">2</span>
+                <span class="kpi-caption">Indian Patents</span>
               </div>
             </div>
 
-            <div class="skills-groups" id="skills-groups">
-              <!-- Populated with hand-drawn SVG ink-circled skill pills -->
+            <div class="domain-lens" id="domain-lens" aria-label="Core engineering domains">
+              <div class="domain-tabs" id="domain-tabs" role="tablist"></div>
+              <div class="domain-readout" id="domain-readout"></div>
             </div>
           </div>
 
-          <aside class="sticky-wrap">
-            <div class="sticky-tape" aria-hidden="true"></div>
-            <div class="sticky-note" id="sticky-note" role="button" tabindex="0" aria-label="Toggle sticky note between current focus and highlights">
-              <div class="sticky-header">
-                <span id="sticky-title">right now...</span>
-                <span class="sticky-toggle-hint">click to flip</span>
+          <div class="about-right-stack">
+            <aside class="sticky-wrap">
+              <div class="sticky-tape" aria-hidden="true"></div>
+              <div class="sticky-note" id="sticky-note" role="button" tabindex="0" aria-label="Toggle sticky note between current focus and highlights">
+                <div class="sticky-header">
+                  <span id="sticky-title">right now...</span>
+                  <span class="sticky-toggle-hint">click to flip</span>
+                </div>
+                <ul class="sticky-list" id="sticky-list"></ul>
+                <div class="sticky-sign">— n.</div>
               </div>
-              <ul class="sticky-list" id="sticky-list"></ul>
-              <div class="sticky-sign">— n.</div>
+            </aside>
+
+            <div class="spec-ledger" aria-label="Engineering specification">
+              <div class="spec-ledger-head">
+                <span>Spec Sheet</span>
+                <span>KPR CSE 2024–2028</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Base</span>
+                <span class="spec-val">Sulur, Tamil Nadu, India</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">GitHub</span>
+                <span class="spec-val"><a href="https://github.com/MR-Naveen-S" target="_blank" rel="noopener noreferrer">MR-Naveen-S (15 repos) ↗</a></span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Honors</span>
+                <span class="spec-val">NPTEL Industry 4.0 · Elite</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key">Leadership</span>
+                <span class="spec-val">Office Bearer · 2 Clubs</span>
+              </div>
             </div>
-          </aside>
+          </div>
         </div>
       </div>
     </section>
@@ -2136,20 +3271,27 @@
     <!-- 3. JOURNEY -->
     <section id="journey">
       <div class="container">
-        <span class="eyebrow pen-subtopic" data-pen-sub="journey">02 // Experience &amp; Education</span>
-        <h2 class="brush-title" data-pen-title="journey">Where I've been so far.</h2>
+        <span class="eyebrow pen-subtopic" data-pen-sub="journey">02 // Milestones &amp; Fieldwork</span>
+        <h2 class="brush-title" data-pen-title="journey">Milestones &amp; Fieldwork.</h2>
 
-        <div class="journey-subhead pen-subtopic" data-pen-sub="journey-exp">Experience</div>
+        <div class="journey-filter-bar" id="journey-filter-bar" role="tablist" aria-label="Filter journey timeline">
+          <button type="button" class="journey-filter-btn is-active" data-jfilter="all" aria-selected="true">All</button>
+          <button type="button" class="journey-filter-btn" data-jfilter="exp" aria-selected="false">Fieldwork (3)</button>
+          <button type="button" class="journey-filter-btn" data-jfilter="edu" aria-selected="false">Academic Foundation</button>
+        </div>
+
+        <div class="journey-group" data-jgroup="exp">
+        <div class="journey-subhead pen-subtopic" data-pen-sub="journey-exp">Fieldwork &amp; Industry</div>
         <div class="journey-list">
           <article class="journey-row" data-draw-divider>
             <div class="journey-year">Jul 15 – Sep 20, 2026</div>
             <div>
-              <div class="journey-role">Intern — Security Operations &amp; Threat Risk Platform</div>
+              <div class="journey-role">AI-Driven Security Operations</div>
               <div class="journey-org">Infosys Springboard – Internship 7.0 (Batch 2) · Remote</div>
             </div>
             <div>
               <p class="journey-impact">
-                Built a full-stack SOC platform with Flask, MongoDB, and React 19 featuring 27 REST API checks and 1,800+ real-time security events. Integrated MITRE ATT&amp;CK mapping, CVE/CVSS scoring, IOC correlation, an Isolation Forest (IF_v2) 46-feature XAI detector, 5-factor risk engine, and 7x24 temporal heatmaps.
+                Architected HEALY, a full-stack SOC workbench (Flask, MongoDB, React 19) ingesting 1,800+ live security events across 27 verified REST checks. Wired MITRE ATT&amp;CK mapping, CVE/CVSS scoring, IOC correlation, an Isolation Forest (IF_v2) 46-feature XAI detector, 5-factor risk scoring, and 7×24 temporal heatmaps.
               </p>
               <div class="journey-pills-row">
                 <button type="button" class="impact-pill-btn" data-detail="27/27 automated REST API health &amp; threat checks verified in production">27/27 REST Checks</button>
@@ -2164,12 +3306,12 @@
           <article class="journey-row" data-draw-divider>
             <div class="journey-year">Sep 05 – Sep 29, 2025</div>
             <div>
-              <div class="journey-role">Data Analytics Trainee — 21 Days MasterClass in Power BI</div>
+              <div class="journey-role">Spatial Business Intelligence</div>
               <div class="journey-org">NoviTech R&amp;D Private Limited · Remote</div>
             </div>
             <div>
               <p class="journey-impact">
-                Engineered interactive KPI and spatial analytics dashboards using Power BI, DAX measures, and automated Power Query ETL pipelines.
+                Transformed raw multi-region datasets into interactive KPI and spatial intelligence dashboards using Power BI, custom DAX measures, and automated Power Query ETL pipelines.
               </p>
               <div class="journey-pills-row">
                 <button type="button" class="impact-pill-btn" data-detail="Automated Power Query ETL + custom DAX KPI measures">DAX &amp; Power Query</button>
@@ -2183,13 +3325,13 @@
           <article class="journey-row" data-draw-divider>
             <div class="journey-year">Dec 26, 2024 – Jan 26, 2025</div>
             <div>
-              <div class="journey-role">Intern — Industrial Automation Project</div>
+              <div class="journey-role">Level 1 Industrial Gate Automation</div>
               <div class="journey-org">Starlit Steel Building Solutions · Gopichettipalayam, TN</div>
               <span class="margin-note">Level 1 PLC/Gate</span>
             </div>
             <div>
               <p class="journey-impact">
-                Designed and deployed a Gate Entry System with Level 1 Automation and automated verification protocols, achieving a 40% reduction in average entry processing time and 100% data accuracy.
+                Replaced manual plant gate logs with a Level 1 automated verification workflow — cutting average entry processing latency by 40% while locking in 100% log accuracy.
               </p>
               <div class="journey-pills-row">
                 <button type="button" class="impact-pill-btn" data-detail="40% faster average gate entry processing time">-40% Latency</button>
@@ -2201,60 +3343,45 @@
             </svg>
           </article>
         </div>
+        </div>
 
-        <div class="journey-subhead pen-subtopic" data-pen-sub="journey-edu">Education</div>
-        <div class="journey-list">
-          <article class="journey-row" data-draw-divider>
-            <div class="journey-year">2024 – 2028</div>
-            <div>
-              <div class="journey-role">B.E. Computer Science and Engineering</div>
-              <div class="journey-org">KPR Institute of Engineering and Technology · Coimbatore, TN</div>
+        <div class="journey-group" data-jgroup="edu">
+        <div class="journey-subhead pen-subtopic" data-pen-sub="journey-edu">Academic Foundation</div>
+        <div class="academic-foundation">
+          <article class="academic-card is-primary">
+            <div class="academic-card-meta">
+              <span class="academic-period">2024 – 2028</span>
               <span class="margin-note">Top tier 2028</span>
             </div>
-            <div>
-              <p class="journey-impact">Undergraduate coursework in Algorithms, Operating Systems, Databases, AI Security, and Embedded Systems.</p>
-              <div class="journey-pills-row">
-                <button type="button" class="impact-pill-btn" data-detail="9.1 CGPA across core CSE &amp; AI coursework">9.1 CGPA</button>
-              </div>
+            <h3>B.E. Computer Science &amp; Engineering</h3>
+            <div class="journey-org">KPR Institute of Engineering and Technology · Coimbatore, TN</div>
+            <p class="journey-impact">
+              Building a rigorous systems foundation across Algorithms, Operating Systems, Databases, AI Security, and Embedded Control — paired with hands-on patent research and leadership across two technical clubs.
+            </p>
+            <div class="journey-pills-row">
+              <button type="button" class="impact-pill-btn" data-detail="9.1 CGPA across core CSE &amp; AI coursework">9.1 CGPA</button>
+              <button type="button" class="impact-pill-btn" data-detail="Elected Office Bearer for 2 technical college clubs">2 Clubs Office Bearer</button>
             </div>
-            <svg class="journey-divider" viewBox="0 0 1000 8" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M0 4 Q 240 6, 520 2 T 1000 4" />
-            </svg>
           </article>
 
-          <article class="journey-row" data-draw-divider>
-            <div class="journey-year">Class XII (HSC)</div>
-            <div>
-              <div class="journey-role">Higher Secondary Certificate</div>
-              <div class="journey-org">P.D.R.V. Matric. Higher Secondary School · Dharmapuri, TN</div>
+          <article class="academic-card">
+            <div class="academic-card-meta">
+              <span class="academic-period">Pre-University STEM</span>
             </div>
-            <div>
-              <p class="journey-impact">Mathematics, Physics, Chemistry &amp; Computer Science focus.</p>
-              <div class="journey-pills-row">
+            <h3>P.D.R.V. Matric. Higher Secondary School</h3>
+            <div class="journey-org">Dharmapuri, Tamil Nadu</div>
+            <div class="academic-milestones">
+              <div class="academic-milestone-row">
+                <span><strong>Class XII (HSC)</strong> · Math, Physics, CS</span>
                 <button type="button" class="impact-pill-btn" data-detail="95% aggregate in HSC Mathematics &amp; Computer Science">95% HSC</button>
               </div>
-            </div>
-            <svg class="journey-divider" viewBox="0 0 1000 8" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M0 3 Q 300 7, 600 3 T 1000 5" />
-            </svg>
-          </article>
-
-          <article class="journey-row" data-draw-divider>
-            <div class="journey-year">Class X (SSLC)</div>
-            <div>
-              <div class="journey-role">Secondary School Leaving Certificate</div>
-              <div class="journey-org">P.D.R.V. Matric. Higher Secondary School · Dharmapuri, TN</div>
-            </div>
-            <div>
-              <p class="journey-impact">Consistent academic distinction across STEM foundations.</p>
-              <div class="journey-pills-row">
+              <div class="academic-milestone-row">
+                <span><strong>Class X (SSLC)</strong> · STEM Distinction</span>
                 <button type="button" class="impact-pill-btn" data-detail="93.3% aggregate in SSLC STEM subjects">93.3% SSLC</button>
               </div>
             </div>
-            <svg class="journey-divider" viewBox="0 0 1000 8" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M0 5 Q 260 2, 540 5 T 1000 3" />
-            </svg>
           </article>
+        </div>
         </div>
       </div>
     </section>
@@ -2262,10 +3389,16 @@
     <!-- 4. SELECTED WORK -->
     <section id="work">
       <div class="container">
-        <span class="eyebrow pen-subtopic" data-pen-sub="work">6 Production &amp; Research Systems</span>
+        <span class="eyebrow pen-subtopic" data-pen-sub="work">8 Production, Research &amp; GitHub Systems</span>
         <h2 class="brush-title" data-pen-title="work">Things I've engineered.</h2>
+        <div class="work-filter-row">
+          <div class="work-filter-tabs" id="work-filter-tabs" role="tablist" aria-label="Filter projects by domain"></div>
+          <a href="https://github.com/MR-Naveen-S" target="_blank" rel="noopener noreferrer" class="github-strip-pill">
+            <span>GitHub: MR-Naveen-S · 15 Repos ↗</span>
+          </a>
+        </div>
         <div class="work-grid" id="work-grid">
-          <!-- Populated dynamically with 6 taped cards & interactive mini-UI widgets -->
+          <!-- Populated dynamically with taped cards & interactive mini-UI widgets -->
         </div>
       </div>
     </section>
@@ -2282,6 +3415,7 @@
               <span class="desk-usage-tip">C → Level 1 Automation</span>
               <div class="desk-string"></div>
               <div class="desk-tag">
+                <div class="desk-tag-icon" style="background:linear-gradient(135deg,#16225B,#3B52A8);">C</div>
                 <div class="desk-tag-name">C</div>
                 <div class="desk-tag-sub">Systems</div>
               </div>
@@ -2290,6 +3424,7 @@
               <span class="desk-usage-tip">Python → Safe RL, SOC &amp; Vision</span>
               <div class="desk-string"></div>
               <div class="desk-tag">
+                <div class="desk-tag-icon" style="background:linear-gradient(135deg,#2563EB,#EAB308);">Py</div>
                 <div class="desk-tag-name">Python</div>
                 <div class="desk-tag-sub">AI &amp; Backend</div>
               </div>
@@ -2298,6 +3433,7 @@
               <span class="desk-usage-tip">TypeScript → Full-Stack Web Apps</span>
               <div class="desk-string"></div>
               <div class="desk-tag">
+                <div class="desk-tag-icon" style="background:linear-gradient(135deg,#0A4DFF,#2563EB);">TS</div>
                 <div class="desk-tag-name">TypeScript</div>
                 <div class="desk-tag-sub">Typed Web</div>
               </div>
@@ -2306,6 +3442,7 @@
               <span class="desk-usage-tip">React 19 → HEALY SOC &amp; Campity</span>
               <div class="desk-string"></div>
               <div class="desk-tag">
+                <div class="desk-tag-icon" style="background:linear-gradient(135deg,#0284C7,#0E1D4D);">⚛</div>
                 <div class="desk-tag-name">React 19</div>
                 <div class="desk-tag-sub">Frontend UI</div>
               </div>
@@ -2314,6 +3451,7 @@
               <span class="desk-usage-tip">PyTorch → Elevator Safe RL</span>
               <div class="desk-string"></div>
               <div class="desk-tag">
+                <div class="desk-tag-icon" style="background:linear-gradient(135deg,#DC2626,#EA580C);">PT</div>
                 <div class="desk-tag-name">PyTorch</div>
                 <div class="desk-tag-sub">Safe RL</div>
               </div>
@@ -2322,6 +3460,7 @@
               <span class="desk-usage-tip">FastAPI → Elevator Telemetry</span>
               <div class="desk-string"></div>
               <div class="desk-tag">
+                <div class="desk-tag-icon" style="background:linear-gradient(135deg,#059669,#0D9488);">⚡</div>
                 <div class="desk-tag-name">FastAPI</div>
                 <div class="desk-tag-sub">Telemetry</div>
               </div>
@@ -2330,6 +3469,7 @@
               <span class="desk-usage-tip">MongoDB → HEALY SOC &amp; Campity</span>
               <div class="desk-string"></div>
               <div class="desk-tag">
+                <div class="desk-tag-icon" style="background:linear-gradient(135deg,#15803D,#22C55E);">DB</div>
                 <div class="desk-tag-name">MongoDB</div>
                 <div class="desk-tag-sub">NoSQL</div>
               </div>
@@ -2338,6 +3478,7 @@
               <span class="desk-usage-tip">Power BI → Covid-19 Spatial KPI</span>
               <div class="desk-string"></div>
               <div class="desk-tag">
+                <div class="desk-tag-icon" style="background:linear-gradient(135deg,#D97706,#F59E0B);">BI</div>
                 <div class="desk-tag-name">Power BI</div>
                 <div class="desk-tag-sub">DAX &amp; ETL</div>
               </div>
@@ -2346,6 +3487,7 @@
               <span class="desk-usage-tip">QGIS → 100+ Region Mapping</span>
               <div class="desk-string"></div>
               <div class="desk-tag">
+                <div class="desk-tag-icon" style="background:linear-gradient(135deg,#4D7C0F,#15803D);">QG</div>
                 <div class="desk-tag-name">QGIS</div>
                 <div class="desk-tag-sub">Spatial</div>
               </div>
@@ -2354,6 +3496,7 @@
               <span class="desk-usage-tip">YOLOv8 → Screenshot Organizer</span>
               <div class="desk-string"></div>
               <div class="desk-tag">
+                <div class="desk-tag-icon" style="background:linear-gradient(135deg,#9E1B24,#E11D48);">YV</div>
                 <div class="desk-tag-name">YOLOv8</div>
                 <div class="desk-tag-sub">Vision &amp; OCR</div>
               </div>
@@ -2362,6 +3505,7 @@
               <span class="desk-usage-tip">Figma → Plantfix 15+ Screens</span>
               <div class="desk-string"></div>
               <div class="desk-tag">
+                <div class="desk-tag-icon" style="background:linear-gradient(135deg,#7C3AED,#F43F5E);">Fg</div>
                 <div class="desk-tag-name">Figma</div>
                 <div class="desk-tag-sub">UI/UX</div>
               </div>
@@ -2370,6 +3514,7 @@
               <span class="desk-usage-tip">MATLAB → Simulink Validation</span>
               <div class="desk-string"></div>
               <div class="desk-tag">
+                <div class="desk-tag-icon" style="background:linear-gradient(135deg,#C2410C,#1D4ED8);">∑</div>
                 <div class="desk-tag-name">MATLAB</div>
                 <div class="desk-tag-sub">Simulink</div>
               </div>
@@ -2379,8 +3524,14 @@
         </div>
 
         <div class="skills-filter-section" aria-label="Technical skills by category">
-          <div class="skills-tabs" id="skills-tabs" role="tablist"></div>
-          <div class="skills-filtered-grid" id="skills-filtered-grid"></div>
+          <div class="skills-header-bar">
+            <div class="skills-tabs" id="skills-tabs" role="tablist"></div>
+            <div class="skill-inspector-pill" id="skill-inspector">
+              <span class="skill-inspector-dot" aria-hidden="true"></span>
+              <span id="skill-inspector-text">Hover a skill to inspect usage</span>
+            </div>
+          </div>
+          <div class="skills-bento-grid" id="skills-filtered-grid"></div>
         </div>
       </div>
     </section>
@@ -2388,13 +3539,16 @@
     <!-- 6. PATENTS & LEADERSHIP -->
     <section id="patents">
       <div class="container">
-        <span class="eyebrow pen-subtopic" data-pen-sub="patents">2 Published Indian Patents &amp; Honors</span>
-        <h2 class="brush-title" data-pen-title="patents">Patents &amp; Leadership.</h2>
+        <span class="eyebrow pen-subtopic" data-pen-sub="patents">05 // Inventions &amp; Community Impact</span>
+        <h2 class="brush-title" data-pen-title="patents">Inventions &amp; Community Impact.</h2>
 
         <div class="patents-grid">
           <article class="patent-dossier">
             <div class="patent-header-row">
-              <span class="patent-stamp">INDIAN PATENT PUBLISHED</span>
+              <div class="patent-badge-group">
+                <span class="patent-stamp">INDIAN PATENT PUBLISHED</span>
+                <span class="patent-domain-pill">Edge · Real-Time Campus</span>
+              </div>
               <div class="patent-official-seal" aria-label="Official Patent Office Seal">
                 <span>INDIAN</span>
                 <span>PATENT</span>
@@ -2404,7 +3558,7 @@
             <h3>Smart Campus Assistance and Task Management Framework</h3>
             <div class="patent-appno">Application No. 202541109429 A · Published: Nov 28, 2025</div>
             <p>
-              Co-inventor on a published Indian patent application detailing an intelligent campus assistance, verified task routing, and real-time student coordination framework.
+              Invented a verified campus coordination architecture that matches students to peer tasks in real time with auditable state transitions and edge-hosted Raspberry Pi 5 support.
             </p>
             <button type="button" class="patent-abstract-toggle" aria-expanded="false">View Abstract ▾</button>
             <div class="patent-abstract-body">
@@ -2414,7 +3568,10 @@
 
           <article class="patent-dossier">
             <div class="patent-header-row">
-              <span class="patent-stamp">INDIAN PATENT PUBLISHED</span>
+              <div class="patent-badge-group">
+                <span class="patent-stamp">INDIAN PATENT PUBLISHED</span>
+                <span class="patent-domain-pill">MedTech · Fail-Safe Cutoff</span>
+              </div>
               <div class="patent-official-seal" aria-label="Official Patent Office Seal">
                 <span>INDIAN</span>
                 <span>PATENT</span>
@@ -2424,7 +3581,7 @@
             <h3>IV Monitoring System with Wireless Alerts, Real-Time Level Detection &amp; Cutoff</h3>
             <div class="patent-appno">Application No. 202541032512 A · Published: Apr 25, 2025</div>
             <p>
-              Co-inventor on a published Indian patent application for automated intravenous fluid level detection, wireless clinical alerting, and fail-safe cutoff actuation.
+              Engineered a non-invasive clinical telemetry &amp; solenoid cutoff invention that alerts nursing stations before IV depletion and prevents air embolism automatically.
             </p>
             <button type="button" class="patent-abstract-toggle" aria-expanded="false">View Abstract ▾</button>
             <div class="patent-abstract-body">
@@ -2434,12 +3591,15 @@
         </div>
 
         <div class="certs-ledger">
-          <h3>Certifications &amp; Positions of Responsibility</h3>
+          <div class="certs-ledger-head">
+            <h3>Community Impact &amp; Credentials Ledger</h3>
+            <span class="certs-ledger-tag">Leadership · Honors · Verified</span>
+          </div>
           <ul class="certs-list">
-            <li><strong>NPTEL Industry 4.0</strong> — Completed with <strong>Elite</strong> grading.</li>
-            <li><strong>Elected Office Bearer</strong> — Serving as Office Bearer for <strong>2 major college clubs</strong>, leading technical workshops and student initiatives.</li>
-            <li><strong>Youth Red Cross (YRC) Volunteer</strong> — Impacted <strong>200+ local beneficiaries</strong> through community health and outreach programs.</li>
-            <li><strong>Technical Certifications</strong> — <strong>CCNA (Module 1)</strong>, <strong>MATLAB App Building</strong>, <strong>Infosys Springboard</strong>, and <strong>21 Days Power BI MasterClass</strong>.</li>
+            <li><span><strong>NPTEL Industry 4.0</strong> — Smart manufacturing &amp; IIoT systems mastery.</span><span class="impact-metric-tag">ELITE</span></li>
+            <li><span><strong>Elected Office Bearer</strong> — Leading technical workshops &amp; student initiatives across 2 major college clubs.</span><span class="impact-metric-tag">2 CLUBS</span></li>
+            <li><span><strong>Youth Red Cross (YRC) Volunteer</strong> — Community health &amp; outreach drives across local neighborhoods.</span><span class="impact-metric-tag">200+ IMPACTED</span></li>
+            <li><span><strong>Technical Credentials</strong> — CCNA (Module 1), MATLAB App Building, Infosys Springboard &amp; Power BI MasterClass.</span><span class="impact-metric-tag">4 CERTS</span></li>
           </ul>
         </div>
       </div>
@@ -2521,11 +3681,24 @@
       <span class="work-badge badge-cobalt" id="modal-badge">PROJECT</span>
       <h3 class="modal-title" id="modal-title">Project Title</h3>
       <p class="modal-desc" id="modal-desc"></p>
+      <ul class="modal-highlights" id="modal-highlights"></ul>
       <div class="modal-metrics" id="modal-metrics"></div>
       <div class="modal-stack" id="modal-stack"></div>
       <div class="modal-footer-actions">
-        <a href="https://github.com/MR-Naveen-S" target="_blank" rel="noopener noreferrer" class="modal-github-btn">View on GitHub (MR-Naveen-S) ↗</a>
+        <a href="https://github.com/MR-Naveen-S" target="_blank" rel="noopener noreferrer" class="modal-github-btn" id="modal-github-btn">View Repo on GitHub ↗</a>
       </div>
+    </div>
+  </div>
+
+  <!-- Command Palette Modal (Cmd/Ctrl + K) -->
+  <div class="cmdk-backdrop" id="cmdk-backdrop" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="cmdk-dialog">
+      <div class="cmdk-input-wrap">
+        <span style="font-family:var(--font-mono);color:var(--ink-cobalt);font-size:0.85rem;">⌘</span>
+        <input type="text" class="cmdk-input" id="cmdk-input" placeholder="Jump to section, open project, switch ink, or copy email..." autocomplete="off" />
+        <span class="cmdk-esc">ESC</span>
+      </div>
+      <div class="cmdk-list" id="cmdk-list"></div>
     </div>
   </div>
 
@@ -2629,35 +3802,75 @@
         return pill;
       }
 
-      // About Focus Pills (6 key highlights)
-      const ABOUT_FOCUS_PILLS = [
-        'Safe RL',
-        'AI Security',
-        'MERN Stack',
-        'Computer Vision',
-        'Level 1 Automation',
-        '2 Indian Patents'
+      // Interactive Domain Lens in About (#domain-lens)
+      const DOMAIN_LENSES = [
+        {
+          id: 'rl',
+          label: 'Safe RL & Control',
+          title: '250 µs PMSM Elevator Digital Twin · 0 Safety Violations',
+          meta: 'PyTorch SAC · ONNX · LightGBM · MATLAB/Simulink'
+        },
+        {
+          id: 'soc',
+          label: 'AI Security (SOC)',
+          title: 'HEALY Threat Platform · 1,800+ Events · 46 XAI Features',
+          meta: 'Flask · MongoDB · React 19 · Isolation Forest · MITRE ATT&CK'
+        },
+        {
+          id: 'fullstack',
+          label: 'Full-Stack & Edge',
+          title: 'Campity MERN + Raspberry Pi 5 Patent (202541109429 A)',
+          meta: 'Node.js · Express · Socket.IO · FastAPI · Django'
+        },
+        {
+          id: 'vision',
+          label: 'Vision & Automation',
+          title: 'YOLOv8 + OCR (-80% Sort Time) & Level 1 Gate (-40% Latency)',
+          meta: 'YOLOv8 · OpenCV · Tesseract · Win32 API · C/SQL'
+        }
       ];
-      const skillsContainer = document.getElementById('skills-groups');
-      if (skillsContainer) {
-        const groupEl = document.createElement('div');
-        const labelEl = document.createElement('div');
-        labelEl.className = 'skill-group-label';
-        labelEl.textContent = 'Core Focus';
-        const wrapEl = document.createElement('div');
-        wrapEl.className = 'skill-pills-wrap';
-        ABOUT_FOCUS_PILLS.forEach((pillText, idx) => {
-          wrapEl.appendChild(makeInkPill(pillText, idx));
-        });
-        groupEl.appendChild(labelEl);
-        groupEl.appendChild(wrapEl);
-        skillsContainer.appendChild(groupEl);
+      const domainTabsEl = document.getElementById('domain-tabs');
+      const domainReadoutEl = document.getElementById('domain-readout');
+      let activeDomainId = 'rl';
+
+      function renderDomainLens() {
+        const item = DOMAIN_LENSES.find((d) => d.id === activeDomainId) || DOMAIN_LENSES[0];
+        if (domainReadoutEl) {
+          domainReadoutEl.innerHTML = `
+            <span class="domain-readout-title">${item.title}</span>
+            <span class="domain-readout-meta">${item.meta}</span>
+          `;
+        }
       }
 
-      // Interactive Category Filter Tabs in Tools & Skills (#desk)
+      if (domainTabsEl) {
+        DOMAIN_LENSES.forEach((d) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'domain-tab' + (d.id === activeDomainId ? ' is-active' : '');
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', d.id === activeDomainId ? 'true' : 'false');
+          btn.textContent = d.label;
+          btn.addEventListener('click', () => {
+            activeDomainId = d.id;
+            domainTabsEl.querySelectorAll('.domain-tab').forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle('is-active', active);
+              b.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            renderDomainLens();
+          });
+          domainTabsEl.appendChild(btn);
+        });
+        renderDomainLens();
+      }
+
+      // Interactive Category Filter Tabs in Tools & Skills (#desk) — Editorial Bento Index
       const skillsTabsEl = document.getElementById('skills-tabs');
       const skillsFilteredEl = document.getElementById('skills-filtered-grid');
+      const skillInspectorText = document.getElementById('skill-inspector-text');
       let activeSkillCategory = 'All';
+      let selectedSkill = null;
 
       function renderSkillCategories() {
         if (!skillsFilteredEl) return;
@@ -2666,19 +3879,44 @@
           ? SKILL_GROUPS
           : SKILL_GROUPS.filter((g) => g.label === activeSkillCategory);
 
-        visibleGroups.forEach((group) => {
-          const groupEl = document.createElement('div');
-          const labelEl = document.createElement('div');
-          labelEl.className = 'skill-group-label';
-          labelEl.textContent = group.label;
-          const wrapEl = document.createElement('div');
-          wrapEl.className = 'skill-pills-wrap';
-          group.items.forEach((skill, idx) => {
-            wrapEl.appendChild(makeInkPill(skill, idx));
+        visibleGroups.forEach((group, gIdx) => {
+          const card = document.createElement('div');
+          const isSingleOrLastOdd = visibleGroups.length === 1 || (visibleGroups.length % 2 === 1 && gIdx === visibleGroups.length - 1);
+          card.className = 'skill-bento-card' + (isSingleOrLastOdd ? ' is-wide' : '');
+
+          const head = document.createElement('div');
+          head.className = 'skill-bento-head';
+          const numStr = String(SKILL_GROUPS.indexOf(group) + 1).padStart(2, '0');
+          head.innerHTML = `
+            <span class="skill-bento-title">${numStr} // ${group.label}</span>
+            <span class="skill-bento-count">${group.items.length} tools</span>
+          `;
+
+          const wrap = document.createElement('div');
+          wrap.className = 'matrix-chips-wrap';
+          group.items.forEach((skill) => {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'matrix-chip' + (selectedSkill === skill ? ' is-selected' : '');
+            chip.textContent = skill;
+            const inspect = () => {
+              selectedSkill = skill;
+              if (skillInspectorText) {
+                const detail = SKILL_USAGE[skill] || 'Production & Research Stack';
+                skillInspectorText.textContent = `${skill} → ${detail}`;
+              }
+              skillsFilteredEl.querySelectorAll('.matrix-chip').forEach((c) => {
+                c.classList.toggle('is-selected', c.textContent === skill);
+              });
+            };
+            chip.addEventListener('mouseenter', inspect);
+            chip.addEventListener('click', inspect);
+            wrap.appendChild(chip);
           });
-          groupEl.appendChild(labelEl);
-          groupEl.appendChild(wrapEl);
-          skillsFilteredEl.appendChild(groupEl);
+
+          card.appendChild(head);
+          card.appendChild(wrap);
+          skillsFilteredEl.appendChild(card);
         });
       }
 
@@ -2699,6 +3937,9 @@
               b.setAttribute('aria-selected', active ? 'true' : 'false');
             });
             renderSkillCategories();
+            if (typeof buildScrollInkPath === 'function') {
+              setTimeout(buildScrollInkPath, 60);
+            }
           });
           skillsTabsEl.appendChild(btn);
         });
@@ -2755,17 +3996,30 @@
         });
       }
 
-      // 6 Projects Data & Interactive Mini-UI Thumbnails
+      // 8 Projects Data (Resume + GitHub MR-Naveen-S) & Interactive Mini-UI Thumbnails
       const PROJECTS = [
         {
           id: 'elevator',
+          category: 'AI & Safe RL',
+          repoName: 'KONE-ELEVATOR-PROJECT',
+          repoUrl: 'https://github.com/MR-Naveen-S/KONE-ELEVATOR-PROJECT',
           title: 'Regenerative Supercapacitor Elevator Energy Management',
           badge: 'SAFE RL · ENERGY',
           badgeClass: 'badge-cobalt',
-          summary: 'Safe RL energy controller optimizing supercapacitor charge/discharge cycles with FastAPI + React telemetry and Simulink validation.',
-          fullDesc: 'Engineered a Safe Reinforcement Learning (Safe RL) energy controller using PyTorch, Gymnasium, and ONNX to optimize supercapacitor charge/discharge cycles during regenerative elevator braking. Paired with a FastAPI + React real-time telemetry dashboard and validated against MATLAB/Simulink physical models.',
-          metrics: ['Safe RL Control', 'ONNX Inference', 'MATLAB/Simulink Validated'],
-          stack: ['PyTorch', 'Gymnasium', 'ONNX', 'FastAPI', 'React', 'MATLAB / Simulink'],
+          summary: '250 µs PMSM elevator digital twin with PyTorch SAC (ONNX), LightGBM forecasting, and 0 safety violations.',
+          fullDesc: 'Built a 250 µs discrete-time PMSM elevator digital twin (560 V DC link, 15 F/200 V supercapacitor, IEC 61800-9-2/Simulink) and trained a PyTorch SAC policy (ONNX) with LightGBM quantile forecasting (P10/P50/P90), achieving 0 safety violations via a deterministic voltage/current/thermal supervisor.',
+          highlights: [
+            'Trip-aware AI drive health monitoring and predictive maintenance (KONE Elevator Project).',
+            'FastAPI 10 Hz WebSocket + React/TypeScript 60 FPS power-flow schematic & Car Operating Panel.',
+            'Automated ReportLab PDF & CSV energy payback audit exports.'
+          ],
+          metrics: ['0 Safety Violations', '250 µs Twin', '10 Hz WebSocket'],
+          story: {
+            problem: 'High-rise PMSM elevators waste braking energy and risk thermal/voltage overshoot under naive RL control.',
+            architecture: '250 µs Simulink digital twin + PyTorch SAC (ONNX) + LightGBM quantile forecasting & deterministic supervisor.',
+            impact: '0 safety violations, +34% regen capture at 65% load, and live 10 Hz FastAPI + React 60 FPS telemetry.'
+          },
+          stack: ['PyTorch', 'LightGBM', 'ONNX', 'FastAPI', 'React', 'MATLAB / Simulink'],
           thumb: `
             <svg viewBox="0 0 220 76" width="100%" height="76" aria-hidden="true">
               <polyline id="elev-curve" points="12,62 44,50 76,56 108,26 140,34 172,14 206,20" fill="none" stroke="var(--ink-cobalt)" stroke-width="2.5" stroke-linecap="round"/>
@@ -2781,13 +4035,26 @@
         },
         {
           id: 'healy',
+          category: 'AI & Safe RL',
+          repoName: 'Infosys',
+          repoUrl: 'https://github.com/MR-Naveen-S/Infosys',
           title: 'Security Operations & Threat Risk Platform (HEALY)',
           badge: 'AI SECURITY · SOC',
           badgeClass: 'badge-crimson',
-          summary: 'Full-stack SOC workbench with 27 REST checks, 1,800+ events, MITRE ATT&CK, IF_v2 46-feature XAI, and 7x24 heatmaps.',
-          fullDesc: 'Built an end-to-end SOC & threat intelligence workbench using Flask, React 19, and MongoDB featuring 27 automated REST API checks and real-time ingestion of 1,800+ security events. Integrated MITRE ATT&CK mapping, CVE/CVSS scoring, IOC correlation, an Isolation Forest (IF_v2) 46-feature XAI detector, a 5-factor dynamic risk engine, and 7x24 temporal activity heatmaps.',
-          metrics: ['27 REST Checks', '1,800+ Events', 'IF_v2 46-Feature XAI', '7x24 Heatmap'],
-          stack: ['Flask', 'React 19', 'MongoDB', 'Scikit-learn', 'MITRE ATT&CK', 'CVE/CVSS'],
+          summary: 'AI-assisted SOC ingesting 1,800+ events with Isolation Forest (46 XAI features), MITRE ATT&CK, and 27/27 REST checks.',
+          fullDesc: 'Built an end-to-end SOC & threat intelligence workbench using Flask, React 19, and MongoDB featuring 27/27 verified REST API checks and real-time ingestion of 1,800+ security events with CSV/JSON failover.',
+          highlights: [
+            'Enriched alerts with MITRE ATT&CK tactics, CVE/CVSS scores, and IOC threat intelligence.',
+            'Deployed unsupervised Isolation Forest (IF_v2) across 46 features with XAI attributions.',
+            '5-factor dynamic risk scoring (0–100), 7x24 threat heatmap, and printable dossiers.'
+          ],
+          metrics: ['27/27 REST Checks', '1,800+ Events', '46 XAI Features'],
+          story: {
+            problem: 'SOC analysts drown in noisy alerts without explainable risk context or unified MITRE ATT&CK correlation.',
+            architecture: 'Flask + MongoDB + React 19 pipeline pairing Isolation Forest (IF_v2, 46 XAI features) with CVE/IOC enrichment.',
+            impact: '1,800+ events triaged in real time, 27/27 verified REST checks, and 7×24 dynamic risk heatmaps.'
+          },
+          stack: ['Flask', 'React 19', 'MongoDB', 'Scikit-learn', 'Chart.js', 'MITRE ATT&CK'],
           thumb: `
             <svg viewBox="0 0 220 76" width="100%" height="76" aria-hidden="true">
               <rect x="4" y="4" width="212" height="68" rx="6" fill="#111827"/>
@@ -2815,13 +4082,21 @@
         },
         {
           id: 'campity',
+          category: 'Full-Stack',
+          repoName: 'CAMPITY---MERN',
+          repoUrl: 'https://github.com/MR-Naveen-S/CAMPITY---MERN',
           title: 'Campity: Campus Task & Verified Helper Platform',
           badge: 'MERN · REAL-TIME',
           badgeClass: 'badge-emerald',
-          summary: 'Full-stack MERN campus task marketplace with Socket.IO real-time messaging, JWT auth, and verified helper workflows.',
-          fullDesc: 'Architected a full-stack MERN campus task marketplace featuring real-time Socket.IO / WebSockets messaging, JWT authentication, and verified helper workflows for centralized student event and peer task coordination.',
-          metrics: ['Real-Time Socket.IO', 'JWT Auth', 'Verified Helpers'],
-          stack: ['MongoDB', 'Express.js', 'React', 'Node.js', 'Socket.IO', 'WebSockets', 'JWT'],
+          summary: 'MERN marketplace with JWT + bcryptjs auth, state-guarded task lifecycles, Socket.IO sync, and Monthly Leaderboard.',
+          fullDesc: 'Engineered a full-stack MERN campus microtask platform with JWT authentication, bcryptjs hashing, and state-guarded task transitions (OPEN → IN_PROGRESS → COMPLETED/CANCELLED) preventing duplicate or unauthorized actions (400/403).',
+          highlights: [
+            'Conditional contact reveal + automated 1–5 star rating/points aggregation.',
+            'Socket.IO live updates across Campus Feed, Dashboard, and Profile views.',
+            'Co-invented edge-hosted Raspberry Pi 5 variant (Indian Patent 202541109429 A).'
+          ],
+          metrics: ['Socket.IO Live', 'JWT + Guards', 'Monthly Leaderboard'],
+          stack: ['MongoDB', 'Express.js', 'React', 'Node.js', 'Socket.IO', 'JWT'],
           thumb: `
             <svg viewBox="0 0 220 76" width="100%" height="76" aria-hidden="true">
               <rect x="12" y="10" width="128" height="22" rx="11" fill="var(--ink-cobalt)"/>
@@ -2835,13 +4110,51 @@
             </div>`
         },
         {
+          id: 'truckrouter',
+          category: 'Full-Stack',
+          repoName: 'WEATHER-AWARE-TRUCK-ROUTER',
+          repoUrl: 'https://github.com/MR-Naveen-S/WEATHER-AWARE-TRUCK-ROUTER',
+          title: 'Weather-Aware Heavy Truck Route Optimizer',
+          badge: 'REACT · DJANGO',
+          badgeClass: 'badge-cobalt',
+          summary: 'React + Django logistics router scoring safest freight corridors by live weather, cargo load weight, and travel time.',
+          fullDesc: 'Built a React + Django web application that helps commercial truck drivers choose the safest, lowest-risk route by weighting live weather hazards, gross vehicle load weight, and ETA constraints.',
+          highlights: [
+            'Dynamic safety scoring engine balancing storm risk, gradient, and payload weight.',
+            'React interactive corridor comparison with clear driver-first risk readouts.',
+            'RESTful Django backend for route telemetry and payload parameterization.'
+          ],
+          metrics: ['Weather + Load Risk', 'React + Django', 'Safest ETA'],
+          stack: ['React', 'Django', 'JavaScript', 'Python', 'REST API'],
+          thumb: `
+            <svg viewBox="0 0 220 76" width="100%" height="76" aria-hidden="true">
+              <path d="M18 56 Q 72 16, 124 44 T 204 22" fill="none" stroke="var(--ink-cobalt)" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M18 56 Q 72 68, 134 56 T 204 42" fill="none" stroke="#1F7A5A" stroke-width="2" stroke-dasharray="4 3"/>
+              <circle cx="18" cy="56" r="4" fill="var(--ink-cobalt)"/>
+              <circle cx="204" cy="22" r="4" fill="#1F7A5A"/>
+              <text id="truck-readout" x="14" y="16" font-family="JetBrains Mono, monospace" font-size="8" fill="#5C6270">CLEAR · 18T · SAFETY 96%</text>
+            </svg>
+            <div class="mini-ui-bar">
+              <span>Condition:</span>
+              <button type="button" class="mini-ui-btn" id="truck-cond-btn">Clear · 18T ↻</button>
+            </div>`
+        },
+        {
           id: 'screenshot',
+          category: 'Vision',
+          repoName: 'Screenshot-IntelliOrganizer',
+          repoUrl: 'https://github.com/MR-Naveen-S/Screenshot-IntelliOrganizer',
           title: 'Smart Screenshot Organizer',
-          badge: 'COMPUTER VISION · CLI',
+          badge: 'COMPUTER VISION · WIN32',
           badgeClass: 'badge-amber',
-          summary: 'Automated desktop screenshot triage combining YOLOv8, Tesseract OCR, OpenCV, and Win32 API — 80% time reduction.',
-          fullDesc: 'Built an automated desktop screenshot triage pipeline combining YOLOv8 object detection, Tesseract OCR text extraction, OpenCV preprocessing, Win32 API hooks, and ReportLab PDF summaries to reduce manual sorting time by 80%.',
-          metrics: ['80% Time Reduction', 'YOLOv8 + OCR', 'ReportLab PDF'],
+          summary: 'Windows Watchdog + YOLOv8 + Tesseract OCR service with Ctrl+Space taskbar, GrabCut, and 80% faster sorting.',
+          fullDesc: 'Built a Windows background service (Watchdog, YOLOv8, Tesseract OCR) to auto-classify screenshots into hierarchical folders with context-aware filenames and an always-on-top Tkinter save dialog.',
+          highlights: [
+            'Global Ctrl+Space Win32 RegisterHotKey taskbar with lazy loading.',
+            'One-click PDF/Word (.docx) export, OpenCV GrabCut background removal, crop, and resize.',
+            'Direct Windows clipboard output (CF_DIB / CF_HDROP), cutting sorting time by 80%.'
+          ],
+          metrics: ['-80% Sort Time', 'Ctrl+Space Hotkey', 'YOLOv8 + OCR'],
           stack: ['Python', 'YOLOv8', 'Tesseract OCR', 'OpenCV', 'Win32 API', 'ReportLab'],
           thumb: `
             <svg viewBox="0 0 220 76" width="100%" height="76" aria-hidden="true">
@@ -2859,13 +4172,50 @@
             </div>`
         },
         {
+          id: 'cnnvision',
+          category: 'Vision',
+          repoName: 'Computer-Vision-Project',
+          repoUrl: 'https://github.com/MR-Naveen-S/Computer-Vision-Project',
+          title: 'CNN Transfer Learning Dynamics Study',
+          badge: 'DEEP LEARNING · VISION',
+          badgeClass: 'badge-crimson',
+          summary: 'Empirical PyTorch study benchmarking CNN transfer learning vs training from scratch across domain distances.',
+          fullDesc: 'Conducted an empirical analysis of CNN transfer learning dynamics across domain distances, evaluating convergence thresholds and layer-wise feature representations against training from scratch.',
+          highlights: [
+            'Benchmarked frozen vs fine-tuned backbone layers across near and distant visual domains.',
+            'Measured layer-wise feature transferability and sample-efficiency thresholds.',
+            'Reproducible Python/PyTorch evaluation pipeline.'
+          ],
+          metrics: ['Layer-Wise Analysis', 'Transfer vs Scratch', 'Domain Distance'],
+          stack: ['Python', 'PyTorch', 'CNN', 'Computer Vision', 'Transfer Learning'],
+          thumb: `
+            <svg viewBox="0 0 220 76" width="100%" height="76" aria-hidden="true">
+              <rect x="18" y="48" width="28" height="18" rx="3" fill="#9CA3AF"/>
+              <rect id="cnn-tl-bar" x="52" y="16" width="28" height="50" rx="3" fill="var(--ink-cobalt)"/>
+              <rect x="108" y="44" width="28" height="22" rx="3" fill="#9CA3AF"/>
+              <rect id="cnn-ft-bar" x="142" y="22" width="28" height="44" rx="3" fill="#1F7A5A"/>
+              <text id="cnn-txt" x="18" y="12" font-family="JetBrains Mono, monospace" font-size="8" fill="#5C6270">NEAR DOMAIN · TL 94% vs 71%</text>
+            </svg>
+            <div class="mini-ui-bar">
+              <span>Domain:</span>
+              <button type="button" class="mini-ui-btn" id="cnn-dom-btn">Near Domain ↻</button>
+            </div>`
+        },
+        {
           id: 'covid',
+          category: 'Data & UI/UX',
+          repoName: 'MR-Naveen-S',
+          repoUrl: 'https://github.com/MR-Naveen-S',
           title: 'Covid-19 Epidemiological & Vaccination Dashboard',
           badge: 'SPATIAL · POWER BI',
           badgeClass: 'badge-cobalt',
-          summary: 'Multi-region epidemiological and spatial analytics dashboard across 100+ regions using Power BI and QGIS.',
-          fullDesc: 'Engineered a multi-region epidemiological and spatial analytics dashboard tracking vaccination trends, regional coverage, and outbreak trajectories across 100+ regions with high spatial accuracy using Power BI DAX and QGIS.',
-          metrics: ['100+ Regions', 'Power BI + QGIS', 'DAX & ETL'],
+          summary: 'Multi-region epidemiological and spatial analytics dashboard across 100+ regions using Power BI DAX and QGIS.',
+          fullDesc: 'Engineered a multi-region epidemiological and spatial analytics dashboard tracking vaccination trends, recovery curves, and immunization coverage across 100+ regions using Power BI DAX and QGIS shapefiles.',
+          highlights: [
+            'Custom Power BI DAX measures for regional immunization velocity and recovery curves.',
+            'Integrated QGIS spatial datasets and custom shapefiles for regional drill-downs.'
+          ],
+          metrics: ['100+ Regions', 'Power BI + QGIS', 'DAX & Shapefiles'],
           stack: ['Power BI', 'DAX', 'Power Query', 'QGIS', 'Spatial Analytics'],
           thumb: `
             <svg viewBox="0 0 220 76" width="100%" height="76" aria-hidden="true">
@@ -2883,12 +4233,19 @@
         },
         {
           id: 'plantfix',
+          category: 'Data & UI/UX',
+          repoName: 'MR-Naveen-S',
+          repoUrl: 'https://github.com/MR-Naveen-S',
           title: 'Plantfix: Botanical Care UI/UX Platform',
           badge: 'UI/UX · FIGMA',
           badgeClass: 'badge-emerald',
           summary: 'High-fidelity 15+ screen mobile UI/UX prototype crafted in Figma for botanical diagnostics and watering schedules.',
-          fullDesc: 'Designed a high-fidelity 15+ screen mobile UI/UX prototype in Figma for botanical care diagnostics, smart watering schedules, and usability-tested plant health workflows.',
-          metrics: ['15+ Screens', 'Usability Tested', 'Figma Design System'],
+          fullDesc: 'Conceptualized and designed an end-to-end botanical care mobile application comprising 15+ interactive screens with reusable Figma component libraries, responsive layouts, and usability-tested care flows.',
+          highlights: [
+            '15+ interactive mobile screens with reusable Figma component tokens.',
+            'Streamlined plant diagnosis, watering schedule, and care-tracking flows.'
+          ],
+          metrics: ['15+ Screens', 'Usability Tested', 'Figma System'],
           stack: ['Figma', 'Interactive Prototyping', 'Usability Testing', 'UI/UX'],
           thumb: `
             <svg viewBox="0 0 220 76" width="100%" height="76" aria-hidden="true">
@@ -2907,12 +4264,15 @@
       ];
 
       const workGrid = document.getElementById('work-grid');
+      const workFilterTabs = document.getElementById('work-filter-tabs');
       const modal = document.getElementById('case-modal');
       const modalBadge = document.getElementById('modal-badge');
       const modalTitle = document.getElementById('modal-title');
       const modalDesc = document.getElementById('modal-desc');
+      const modalHighlights = document.getElementById('modal-highlights');
       const modalMetrics = document.getElementById('modal-metrics');
       const modalStack = document.getElementById('modal-stack');
+      const modalGithubBtn = document.getElementById('modal-github-btn');
       const modalClose = document.getElementById('modal-close');
 
       function openCaseStudy(proj) {
@@ -2921,8 +4281,15 @@
         modalBadge.className = 'work-badge ' + proj.badgeClass;
         modalTitle.textContent = proj.title;
         modalDesc.textContent = proj.fullDesc;
+        if (modalHighlights) {
+          modalHighlights.innerHTML = (proj.highlights || []).map((h) => `<li>${h}</li>`).join('');
+        }
         modalMetrics.innerHTML = proj.metrics.map((m) => `<span class="modal-metric">${m}</span>`).join('');
         modalStack.innerHTML = proj.stack.map((s) => `<span>${s}</span>`).join('');
+        if (modalGithubBtn) {
+          modalGithubBtn.href = proj.repoUrl || 'https://github.com/MR-Naveen-S';
+          modalGithubBtn.textContent = proj.repoName ? `View ${proj.repoName} on GitHub ↗` : 'View on GitHub ↗';
+        }
         modal.classList.add('is-open');
       }
 
@@ -2930,20 +4297,63 @@
         if (modal) modal.classList.remove('is-open');
       }
 
-      if (workGrid) {
-        PROJECTS.forEach((proj) => {
+      let activeWorkCategory = 'All';
+
+      function renderWorkCards() {
+        if (!workGrid) return;
+        workGrid.innerHTML = '';
+        const list = activeWorkCategory === 'All'
+          ? PROJECTS
+          : PROJECTS.filter((p) => p.category === activeWorkCategory);
+
+        list.forEach((proj, pIdx) => {
+          const isFeatured = activeWorkCategory === 'All' && pIdx < 2 && proj.story;
           const card = document.createElement('article');
-          card.className = 'work-card';
+          card.className = isFeatured ? 'work-card is-featured' : 'work-card';
           card.setAttribute('tabindex', '0');
           card.setAttribute('role', 'button');
-          card.innerHTML = `
-            <div class="card-tape" aria-hidden="true"></div>
-            <div class="work-thumb">${proj.thumb}</div>
-            <span class="work-badge ${proj.badgeClass}">${proj.badge}</span>
-            <h3 class="work-title">${proj.title}</h3>
-            <p class="work-summary">${proj.summary}</p>
-            <span class="work-more">Read case study ↗</span>
-          `;
+          const topMetrics = proj.metrics.slice(0, isFeatured ? 3 : 2).map((m) => `<span class="work-metric-chip">${m}</span>`).join('');
+          const idxBadge = String(pIdx + 1).padStart(2, '0');
+          if (isFeatured) {
+            const stackChips = proj.stack.map((s) => `<span>${s}</span>`).join('');
+            card.innerHTML = `
+              <div class="card-tape" aria-hidden="true"></div>
+              <span class="work-card-index" aria-hidden="true">${idxBadge}</span>
+              <div class="work-featured-visual">
+                <div class="work-thumb">${proj.thumb}</div>
+                <div class="work-featured-stack" aria-label="Technology stack">${stackChips}</div>
+              </div>
+              <div class="work-featured-body">
+                <span class="work-featured-eyebrow">Flagship Case Study · ${idxBadge}</span>
+                <span class="work-badge ${proj.badgeClass}">${proj.badge}</span>
+                <h3 class="work-title">${proj.title}</h3>
+                <div class="work-story-grid">
+                  <div class="work-story-step"><strong>Problem</strong><span>${proj.story.problem}</span></div>
+                  <div class="work-story-step"><strong>Architecture</strong><span>${proj.story.architecture}</span></div>
+                  <div class="work-story-step"><strong>Impact</strong><span>${proj.story.impact}</span></div>
+                </div>
+                <div class="work-card-metrics">${topMetrics}</div>
+                <div class="work-card-footer">
+                  <span class="work-more">Case study ↗</span>
+                  <a href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer" class="work-repo-link">GitHub ↗</a>
+                </div>
+              </div>
+            `;
+          } else {
+            card.innerHTML = `
+              <div class="card-tape" aria-hidden="true"></div>
+              <span class="work-card-index" aria-hidden="true">${idxBadge}</span>
+              <div class="work-thumb">${proj.thumb}</div>
+              <span class="work-badge ${proj.badgeClass}">${proj.badge}</span>
+              <h3 class="work-title">${proj.title}</h3>
+              <p class="work-summary">${proj.summary}</p>
+              <div class="work-card-metrics">${topMetrics}</div>
+              <div class="work-card-footer">
+                <span class="work-more">Case study ↗</span>
+                <a href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer" class="work-repo-link">GitHub ↗</a>
+              </div>
+            `;
+          }
           card.addEventListener('click', () => openCaseStudy(proj));
           card.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') {
@@ -2953,13 +4363,15 @@
           });
           workGrid.appendChild(card);
 
-          // Wire interactive mini-UI widgets without opening modal
           const stopBubble = (el) => {
             if (!el) return;
             ['click', 'pointerdown', 'input'].forEach((ev) => {
               el.addEventListener(ev, (e) => e.stopPropagation());
             });
           };
+
+          const repoLinkEl = card.querySelector('.work-repo-link');
+          stopBubble(repoLinkEl);
 
           if (proj.id === 'elevator') {
             const slider = card.querySelector('#elev-slider');
@@ -3007,6 +4419,23 @@
                 if (msg) msg.textContent = `State: ${states[idx]} (Socket.IO)`;
               });
             }
+          } else if (proj.id === 'truckrouter') {
+            const btn = card.querySelector('#truck-cond-btn');
+            const txt = card.querySelector('#truck-readout');
+            const modes = [
+              { label: 'Clear · 18T ↻', text: 'CLEAR · 18T · SAFETY 96%' },
+              { label: 'Storm · 24T ↻', text: 'STORM · 24T · SAFE ALT +8m' },
+              { label: 'Fog · 12T ↻', text: 'FOG · 12T · SAFETY 91%' }
+            ];
+            let idx = 0;
+            stopBubble(btn);
+            if (btn) {
+              btn.addEventListener('click', () => {
+                idx = (idx + 1) % modes.length;
+                btn.textContent = modes[idx].label;
+                if (txt) txt.textContent = modes[idx].text;
+              });
+            }
           } else if (proj.id === 'screenshot') {
             const btn = card.querySelector('#ocr-hotkey-btn');
             const tag = card.querySelector('#ocr-tag-text');
@@ -3017,6 +4446,27 @@
               btn.addEventListener('click', () => {
                 idx = (idx + 1) % tags.length;
                 if (tag) tag.textContent = tags[idx];
+              });
+            }
+          } else if (proj.id === 'cnnvision') {
+            const btn = card.querySelector('#cnn-dom-btn');
+            const txt = card.querySelector('#cnn-txt');
+            const tlBar = card.querySelector('#cnn-tl-bar');
+            const modes = [
+              { label: 'Near Domain ↻', text: 'NEAR DOMAIN · TL 94% vs 71%', y: '16', h: '50' },
+              { label: 'Far Domain ↻', text: 'FAR DOMAIN · FT 86% vs 74%', y: '26', h: '40' }
+            ];
+            let idx = 0;
+            stopBubble(btn);
+            if (btn) {
+              btn.addEventListener('click', () => {
+                idx = (idx + 1) % modes.length;
+                btn.textContent = modes[idx].label;
+                if (txt) txt.textContent = modes[idx].text;
+                if (tlBar) {
+                  tlBar.setAttribute('y', modes[idx].y);
+                  tlBar.setAttribute('height', modes[idx].h);
+                }
               });
             }
           } else if (proj.id === 'covid') {
@@ -3058,6 +4508,34 @@
         });
       }
 
+      if (workFilterTabs) {
+        const cats = ['All', 'AI & Safe RL', 'Full-Stack', 'Vision', 'Data & UI/UX'];
+        cats.forEach((cat) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'work-filter-btn' + (cat === activeWorkCategory ? ' is-active' : '');
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', cat === activeWorkCategory ? 'true' : 'false');
+          const count = cat === 'All' ? PROJECTS.length : PROJECTS.filter((p) => p.category === cat).length;
+          btn.textContent = `${cat} (${count})`;
+          btn.addEventListener('click', () => {
+            activeWorkCategory = cat;
+            workFilterTabs.querySelectorAll('.work-filter-btn').forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle('is-active', active);
+              b.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            renderWorkCards();
+            if (typeof buildScrollInkPath === 'function') {
+              setTimeout(buildScrollInkPath, 60);
+            }
+          });
+          workFilterTabs.appendChild(btn);
+        });
+      }
+
+      renderWorkCards();
+
       if (modalClose) modalClose.addEventListener('click', closeCaseStudy);
       if (modal) {
         modal.addEventListener('click', (e) => {
@@ -3067,6 +4545,203 @@
       window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') closeCaseStudy();
       });
+
+      // =========================================================================
+      // 2B. LIVE IST CLOCK, TACTILE SFX, COMMAND PALETTE (CMD+K) & REPLAY SIG
+      // =========================================================================
+      const istClockEl = document.getElementById('nav-ist-clock');
+      function updateIstClock() {
+        if (!istClockEl) return;
+        try {
+          const now = new Date().toLocaleTimeString('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true
+          });
+          istClockEl.textContent = `Sulur · ${now}`;
+        } catch (e) {
+          istClockEl.textContent = 'Sulur · IST';
+        }
+      }
+      updateIstClock();
+      setInterval(updateIstClock, 30000);
+
+      let sfxEnabled = false;
+      let uiAudioCtx = null;
+      const sfxBtn = document.getElementById('sfx-toggle-btn');
+
+      function playUiTick(freq = 1100) {
+        if (!sfxEnabled) return;
+        try {
+          if (!uiAudioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) uiAudioCtx = new Ctx();
+          }
+          if (uiAudioCtx && uiAudioCtx.state === 'suspended') uiAudioCtx.resume();
+          if (!uiAudioCtx) return;
+          const osc = uiAudioCtx.createOscillator();
+          const gain = uiAudioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, uiAudioCtx.currentTime);
+          gain.gain.setValueAtTime(0.035, uiAudioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, uiAudioCtx.currentTime + 0.025);
+          osc.connect(gain);
+          gain.connect(uiAudioCtx.destination);
+          osc.start();
+          osc.stop(uiAudioCtx.currentTime + 0.03);
+        } catch (e) {}
+      }
+
+      if (sfxBtn) {
+        sfxBtn.addEventListener('click', () => {
+          sfxEnabled = !sfxEnabled;
+          sfxBtn.classList.toggle('is-on', sfxEnabled);
+          sfxBtn.setAttribute('aria-pressed', sfxEnabled ? 'true' : 'false');
+          sfxBtn.textContent = sfxEnabled ? 'SFX: ON' : 'SFX';
+          if (sfxEnabled) playUiTick(1400);
+          showToast(sfxEnabled ? 'Tactile UI audio enabled' : 'Tactile UI audio muted');
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        if (sfxEnabled && e.target.closest('button, a')) {
+          playUiTick(980 + Math.random() * 240);
+        }
+      });
+
+      // Command Palette (Cmd/Ctrl + K)
+      const cmdkBackdrop = document.getElementById('cmdk-backdrop');
+      const cmdkInput = document.getElementById('cmdk-input');
+      const cmdkList = document.getElementById('cmdk-list');
+      const cmdkOpenBtn = document.getElementById('cmdk-open-btn');
+
+      const CMDK_ACTIONS = [
+        { label: 'Go to Hero & Canvas', tag: 'SECTION', run: () => window.scrollTo({ top: 0, behavior: 'smooth' }) },
+        { label: 'Go to About & Domain Lens', tag: 'SECTION', run: () => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Go to Journey (Experience & Education)', tag: 'SECTION', run: () => document.getElementById('journey')?.scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Go to Selected Work (8 Projects)', tag: 'SECTION', run: () => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Go to Tools & Skills Matrix', tag: 'SECTION', run: () => document.getElementById('desk')?.scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Go to Patents & Leadership', tag: 'SECTION', run: () => document.getElementById('patents')?.scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Go to Contact & Quick Briefing', tag: 'SECTION', run: () => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Replay Hero Signature Calligraphy', tag: 'ACTION', run: () => document.getElementById('replay-sig-btn')?.click() },
+        { label: 'Copy Email (nn9819687@gmail.com)', tag: 'COPY', run: () => document.getElementById('wax-seal-btn')?.click() },
+        { label: 'Open GitHub Profile (MR-Naveen-S)', tag: 'LINK', run: () => window.open('https://github.com/MR-Naveen-S', '_blank', 'noopener') },
+        ...PROJECTS.map((p) => ({
+          label: `Project: ${p.title}`,
+          tag: p.category.toUpperCase(),
+          run: () => openCaseStudy(p)
+        }))
+      ];
+
+      function renderCmdkList(query = '') {
+        if (!cmdkList) return;
+        const q = query.trim().toLowerCase();
+        const filtered = q
+          ? CMDK_ACTIONS.filter((a) => a.label.toLowerCase().includes(q) || a.tag.toLowerCase().includes(q))
+          : CMDK_ACTIONS;
+        cmdkList.innerHTML = '';
+        filtered.slice(0, 12).forEach((act) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cmdk-item';
+          btn.innerHTML = `<span>${act.label}</span><span class="cmdk-item-tag">${act.tag}</span>`;
+          btn.addEventListener('click', () => {
+            closeCmdk();
+            act.run();
+          });
+          cmdkList.appendChild(btn);
+        });
+      }
+
+      function openCmdk() {
+        if (!cmdkBackdrop) return;
+        renderCmdkList('');
+        cmdkBackdrop.classList.add('is-open');
+        if (cmdkInput) {
+          cmdkInput.value = '';
+          setTimeout(() => cmdkInput.focus(), 30);
+        }
+      }
+
+      function closeCmdk() {
+        if (cmdkBackdrop) cmdkBackdrop.classList.remove('is-open');
+      }
+
+      if (cmdkOpenBtn) cmdkOpenBtn.addEventListener('click', openCmdk);
+      if (cmdkInput) cmdkInput.addEventListener('input', () => renderCmdkList(cmdkInput.value));
+      if (cmdkBackdrop) {
+        cmdkBackdrop.addEventListener('click', (e) => {
+          if (e.target === cmdkBackdrop) closeCmdk();
+        });
+      }
+      window.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (cmdkBackdrop && cmdkBackdrop.classList.contains('is-open')) closeCmdk();
+          else openCmdk();
+        } else if (e.key === 'Escape') {
+          closeCmdk();
+        }
+      });
+
+      // Journey Filter Tabs + Mouse-Tracking Card Spotlight + Navbar Progress Hairline
+      const jFilterBtns = document.querySelectorAll('.journey-filter-btn');
+      const jGroups = document.querySelectorAll('.journey-group');
+      jFilterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const f = btn.getAttribute('data-jfilter');
+          jFilterBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          jGroups.forEach((g) => {
+            const grp = g.getAttribute('data-jgroup');
+            g.classList.toggle('is-hidden', f !== 'all' && f !== grp);
+          });
+          if (typeof buildScrollInkPath === 'function') {
+            setTimeout(buildScrollInkPath, 60);
+          }
+        });
+      });
+
+      document.addEventListener('pointermove', (e) => {
+        const card = e.target.closest('.work-card, .skill-bento-card, .patent-dossier');
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        card.style.setProperty('--my', `${e.clientY - r.top}px`);
+      }, { passive: true });
+
+      const navProgressFill = document.getElementById('nav-progress-fill');
+      const updateNavProgress = () => {
+        if (!navProgressFill) return;
+        const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.max(0, Math.min(100, (window.scrollY / maxS) * 100));
+        navProgressFill.style.width = `${pct.toFixed(1)}%`;
+      };
+      window.addEventListener('scroll', updateNavProgress, { passive: true });
+      updateNavProgress();
+
+      // Replay Hero Signature Calligraphy Button
+      const replaySigBtn = document.getElementById('replay-sig-btn');
+      if (replaySigBtn) {
+        replaySigBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          setTimeout(() => {
+            heroGreetChars.forEach((c) => {
+              c.classList.remove('is-written');
+              c.style.clipPath = 'inset(0 100% 0 0)';
+            });
+            heroLetterStrokes.forEach((st) => {
+              if (st.el) st.el.style.strokeDashoffset = `${st.len}`;
+            });
+            heroIntroDone = false;
+            heroIntroStart = performance.now();
+          }, window.scrollY > 40 ? 380 : 20);
+        });
+      }
 
       // =========================================================================
       // 2. WAX SEAL & TOAST
@@ -3388,7 +5063,87 @@
       let needsScrollSync = false;
       let heroIntroProgress = 0;
       let heroIntroDone = false;
-      const heroIntroStart = performance.now();
+      let heroIntroStart = performance.now();
+
+      function splitTextToCharSpans(el) {
+        if (!el) return [];
+        if (el.dataset.penSplit === '1') {
+          return Array.from(el.querySelectorAll('.pen-char'));
+        }
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+        const textNodes = [];
+        let node;
+        while ((node = walker.nextNode())) {
+          if (node.nodeValue && node.nodeValue.length > 0) textNodes.push(node);
+        }
+        textNodes.forEach((tn) => {
+          const frag = document.createDocumentFragment();
+          const str = tn.nodeValue;
+          let wordSpan = null;
+          for (let i = 0; i < str.length; i++) {
+            const ch = str[i];
+            if (ch === '\n' || ch === '\r') {
+              wordSpan = null;
+              frag.appendChild(document.createTextNode(ch));
+              continue;
+            }
+            const sp = document.createElement('span');
+            sp.className = 'pen-char';
+            sp.textContent = ch;
+            if (/\s/.test(ch)) {
+              wordSpan = null;
+              frag.appendChild(sp);
+            } else {
+              if (!wordSpan) {
+                wordSpan = document.createElement('span');
+                wordSpan.className = 'pen-word';
+                frag.appendChild(wordSpan);
+              }
+              wordSpan.appendChild(sp);
+            }
+          }
+          tn.parentNode.replaceChild(frag, tn);
+        });
+        el.dataset.penSplit = '1';
+        el.style.clipPath = 'none';
+        return Array.from(el.querySelectorAll('.pen-char'));
+      }
+
+      const heroGreetEl = document.querySelector('.hero-greeting');
+      const heroLetterStrokes = [
+        { el: document.getElementById('hero-stroke-N'), start: 0.16, end: 0.34 },
+        { el: document.getElementById('hero-stroke-a'), start: 0.34, end: 0.44 },
+        { el: document.getElementById('hero-stroke-v'), start: 0.44, end: 0.52 },
+        { el: document.getElementById('hero-stroke-e1'), start: 0.52, end: 0.60 },
+        { el: document.getElementById('hero-stroke-e2'), start: 0.60, end: 0.68 },
+        { el: document.getElementById('hero-stroke-n'), start: 0.68, end: 0.77 },
+        { el: document.getElementById('hero-stroke-s'), start: 0.81, end: 0.91 },
+        { el: document.getElementById('hero-loop-path'), start: 0.92, end: 1.00 }
+      ].map((item) => {
+        const len = item.el ? (item.el.getTotalLength() || 300) : 300;
+        if (item.el) {
+          item.el.style.strokeDasharray = `${len}`;
+          item.el.style.strokeDashoffset = `${len}`;
+        }
+        return { ...item, len };
+      });
+      const heroGreetChars = splitTextToCharSpans(heroGreetEl);
+
+      function measureCharBoxes(chars) {
+        return chars.map((ch) => {
+          const r = ch.getBoundingClientRect();
+          return {
+            el: ch,
+            left: r.left + window.scrollX,
+            right: r.right + window.scrollX,
+            top: r.top + window.scrollY,
+            bottom: r.bottom + window.scrollY,
+            cx: (r.left + r.right) * 0.5 + window.scrollX,
+            cy: (r.top + r.bottom) * 0.5 + window.scrollY,
+            h: Math.max(12, r.height)
+          };
+        });
+      }
 
       function measureTitleLines(el) {
         if (!el) return [];
@@ -3456,10 +5211,10 @@
       function buildScrollInkPath() {
         if (!inkSvg || !inkPath || !inkGhost) return;
         const docW = document.documentElement.clientWidth;
-        const docH = Math.max(
-          document.body.scrollHeight,
-          document.documentElement.scrollHeight
-        );
+        const mainEl = document.getElementById('page-main');
+        const docH = mainEl
+          ? (mainEl.offsetTop + mainEl.offsetHeight)
+          : Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
         cachedMaxScroll = Math.max(1, docH - window.innerHeight);
         inkSvg.setAttribute('viewBox', `0 0 ${docW} ${docH}`);
         inkSvg.style.height = docH + 'px';
@@ -3483,6 +5238,8 @@
             };
           }
           const r = el.getBoundingClientRect();
+          const chars = splitTextToCharSpans(el);
+          const charBoxes = measureCharBoxes(chars);
           const lines = measureTitleLines(el);
           const lastLine = lines.length ? lines[lines.length - 1] : null;
           return {
@@ -3491,7 +5248,8 @@
             right: Math.min(docW - 18, lastLine ? lastLine.right : r.left + window.scrollX + Math.min(r.width, 540)),
             y: r.bottom + window.scrollY + 6,
             el,
-            lines
+            lines,
+            charBoxes
           };
         };
 
@@ -3543,73 +5301,149 @@
         const contactEnd = Math.min(docH - 120, Math.max(certsBottom + 100, contactBox.y + 185));
 
         const parts = [`M ${startX.toFixed(1)} ${startY.toFixed(1)}`];
+        let curX = startX;
+        let curY = startY;
+        let lastCp2X = startX;
+        let lastCp2Y = startY;
+        let hasPrevSeg = false;
+
+        const pushC = (cp1x, cp1y, cp2x, cp2y, x, y) => {
+          parts.push(`C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${x.toFixed(1)} ${y.toFixed(1)}`);
+          lastCp2X = cp2x;
+          lastCp2Y = cp2y;
+          curX = x;
+          curY = y;
+          hasPrevSeg = true;
+        };
+
+        // Guarantee C1 tangent continuity by placing cp1 along the exact incoming tangent
+        const smoothCp1 = (len, fallbackDx = 0, fallbackDy = 1) => {
+          let dx = hasPrevSeg ? (curX - lastCp2X) : fallbackDx;
+          let dy = hasPrevSeg ? (curY - lastCp2Y) : fallbackDy;
+          if (Math.hypot(dx, dy) < 1e-3) {
+            dx = fallbackDx;
+            dy = fallbackDy;
+          }
+          const norm = Math.hypot(dx, dy) || 1;
+          return [curX + (dx / norm) * len, curY + (dy / norm) * len];
+        };
+
         const measureLen = () => {
           inkPath.setAttribute('d', parts.join(' '));
           return inkPath.getTotalLength() || 0;
         };
 
+        // Calm, single-arc S-curve along outer margin (zero vibrations, zero sharp corners)
+        const pushCurvyMarginTravel = (fromX, fromY, toX, toY, side) => {
+          const dy = toY - fromY;
+          if (dy <= 12) {
+            const [cp1x, cp1y] = smoothCp1(Math.max(8, Math.abs(dy) * 0.45), 0, 1);
+            pushC(cp1x, cp1y, toX, toY - Math.max(6, dy * 0.4), toX, toY);
+            return;
+          }
+          const clampX = (x) => Math.max(8, Math.min(docW - 8, x));
+          const amp = isMobile ? Math.min(4, Math.max(2, leftMargin - 9)) : (docW < 1180 ? 14 : 18);
+          const sign = side === 'left' ? -1 : 1;
+          const [cp1X, cp1Y] = smoothCp1(dy * 0.38, 0, 1);
+          const cp2X = clampX(toX + sign * amp);
+          const cp2Y = toY - dy * 0.38;
+          pushC(cp1X, cp1Y, cp2X, cp2Y, clampX(toX), toY);
+        };
+
+        // Graceful, flowing calligraphic S-curve from right margin ABOVE a section eyebrow (never a flat horizontal line)
+        const routeRightToLeftAbove = (fromX, fromY, safeY, targetLeftX, targetY) => {
+          const turnX = Math.max(16, targetLeftX - 42);
+          const spanX = Math.max(120, fromX - turnX);
+          const midX = (fromX + turnX) * 0.5;
+          const endY = Math.max(fromY + 12, safeY - 8);
+          const [cp1x, cp1y] = smoothCp1(55, 0, 1);
+          pushC(cp1x, cp1y, midX + spanX * 0.12, fromY + 18, midX, (fromY + endY) * 0.5 - 18);
+
+          const [cp2x, cp2y] = smoothCp1(spanX * 0.24, -1, -0.18);
+          pushC(cp2x, cp2y, turnX + 16, endY - 38, turnX, endY);
+
+          const [cp3x, cp3y] = smoothCp1(24, -0.35, 0.94);
+          pushC(cp3x, cp3y, turnX - 8, (endY + targetY) * 0.56, targetLeftX, targetY);
+        };
+
+        // Subtle calm hand-drawn underline with gentle organic curve
+        const pushHandDrawnUnderline = (x1, y, x2, bowPx = 7) => {
+          const w = x2 - x1;
+          const cp1X = x1 + w * 0.33;
+          const cp2X = x1 + w * 0.67;
+          pushC(cp1X, y + bowPx, cp2X, y + bowPx * 0.72, x2, y);
+        };
+
         writeZones = [];
 
-        const pushWriteSection = (id, subBox, titleBox, entrySide) => {
-          // Sweep from entrySide to subBox.left, write subtopic, drop to titleBox.left, write title
+        const pushWriteSection = (id, subBox, titleBox, entrySide, entryX, entryY) => {
+          // Single continuous forward curve (NO redundant eyebrow underline, NO backtracking/double-lines)
+          const leadX = Math.max(8, titleBox.left - 24);
           if (entrySide === 'right') {
-            const safeY = subBox.top - 44;
-            parts.push(`L ${rightMargin.toFixed(1)} ${safeY.toFixed(1)}`);
-            parts.push(`C ${(rightMargin - 90).toFixed(1)} ${(safeY - 10).toFixed(1)}, ${(leftMargin + 90).toFixed(1)} ${(safeY - 10).toFixed(1)}, ${leftMargin.toFixed(1)} ${safeY.toFixed(1)}`);
-            parts.push(`L ${leftMargin.toFixed(1)} ${subBox.y.toFixed(1)}`);
-            parts.push(`L ${subBox.left.toFixed(1)} ${subBox.y.toFixed(1)}`);
+            const safeY = subBox.top - 26;
+            routeRightToLeftAbove(entryX, entryY, safeY, titleBox.left, titleBox.y);
           } else {
-            parts.push(`L ${leftMargin.toFixed(1)} ${subBox.y.toFixed(1)}`);
-            parts.push(`L ${subBox.left.toFixed(1)} ${subBox.y.toFixed(1)}`);
+            const [cp1x, cp1y] = smoothCp1(36, 0, 1);
+            pushC(cp1x, cp1y, leadX, titleBox.y - 4, titleBox.left, titleBox.y);
           }
 
-          const sSubStart = measureLen();
-          parts.push(`L ${subBox.right.toFixed(1)} ${subBox.y.toFixed(1)}`);
-          const sSubEnd = measureLen();
+          const sSectionStart = measureLen();
+          pushHandDrawnUnderline(titleBox.left, titleBox.y, titleBox.right, isMobile ? 2 : 4.5);
+          const sSectionEnd = measureLen();
+
+          const span = Math.max(1, sSectionEnd - sSectionStart);
+          const splitS = sSectionStart + span * 0.28;
+
           writeZones.push({
             id: id + '-sub',
             kind: 'sub',
             y: subBox.y,
-            sStart: sSubStart,
-            sEnd: sSubEnd,
+            sStart: sSectionStart,
+            sEnd: splitS,
             titleEl: subBox.el,
-            lines: subBox.lines
+            lines: subBox.lines,
+            charBoxes: subBox.charBoxes
           });
-
-          // Drop smoothly from subtopic end around the left margin (never crossing the title's first letters) down to title start
-          const dropLoopX = Math.max(leftMargin + 4, titleBox.left - 22);
-          parts.push(`C ${(subBox.right + 28).toFixed(1)} ${(subBox.y + 8).toFixed(1)}, ${dropLoopX.toFixed(1)} ${(subBox.y + 10).toFixed(1)}, ${dropLoopX.toFixed(1)} ${(titleBox.y - 4).toFixed(1)}`);
-          parts.push(`C ${dropLoopX.toFixed(1)} ${titleBox.y.toFixed(1)}, ${(titleBox.left - 8).toFixed(1)} ${titleBox.y.toFixed(1)}, ${titleBox.left.toFixed(1)} ${titleBox.y.toFixed(1)}`);
-
-          const sTitleStart = measureLen();
-          parts.push(`L ${titleBox.right.toFixed(1)} ${titleBox.y.toFixed(1)}`);
-          const sTitleEnd = measureLen();
           writeZones.push({
             id: id + '-title',
             kind: 'title',
             y: titleBox.y,
-            sStart: sTitleStart,
-            sEnd: sTitleEnd,
+            sStart: splitS,
+            sEnd: sSectionEnd,
             titleEl: titleBox.el,
-            lines: titleBox.lines
+            lines: titleBox.lines,
+            charBoxes: titleBox.charBoxes
           });
 
-          return { sSubStart, sTitleEnd };
+          return { sSubStart: sSectionStart, sTitleEnd: sSectionEnd };
         };
 
-        // 1. HERO (RIGHT) -> ABOUT (LEFT): write subtopic + title, then sweep cleanly to RIGHT MARGIN above prose & travel down rightMargin
-        parts.push(`C ${(startX - 110).toFixed(1)} ${(startY + 80).toFixed(1)}, ${leftMargin.toFixed(1)} ${(aboutSubBox.top - 56).toFixed(1)}, ${leftMargin.toFixed(1)} ${aboutSubBox.y.toFixed(1)}`);
-        const aboutSeg = pushWriteSection('about', aboutSubBox, aboutBox, 'left');
-        parts.push(`C ${(aboutBox.right + 120).toFixed(1)} ${(aboutBox.y + 8).toFixed(1)}, ${rightMargin.toFixed(1)} ${(aboutBox.y + 18).toFixed(1)}, ${rightMargin.toFixed(1)} ${(aboutBox.y + 64).toFixed(1)}`);
-        parts.push(`L ${rightMargin.toFixed(1)} ${(journeySubBox.top - 56).toFixed(1)}`);
+        // 1. HERO (RIGHT) -> ABOUT (LEFT): one single sweeping S-curve directly into About title, then glide to RIGHT MARGIN
+        const aboutLeadX = Math.max(8, aboutBox.left - 26);
+        const aboutMidY = (startY + aboutBox.y) * 0.5;
+        pushC(startX - 80, startY + 90, aboutLeadX - 18, aboutMidY, aboutLeadX, aboutBox.y - 16);
+        const aboutSeg = pushWriteSection('about', aboutSubBox, aboutBox, 'left', aboutLeadX, aboutBox.y - 16);
+        const aboutGridEl = document.querySelector('#about .about-grid');
+        const aboutGridTop = aboutGridEl ? aboutGridEl.getBoundingClientRect().top + window.scrollY : aboutBox.y + 40;
+        const aboutExitY = Math.min(aboutGridTop - 14, aboutBox.y + 12);
+        const journeyEntryY = journeySubBox.top - 56;
+        const [ab1x, ab1y] = smoothCp1(44, 1, -0.2);
+        pushC(ab1x, ab1y, rightMargin - 18, Math.min(aboutBox.y + 2, aboutExitY - 14), rightMargin, aboutExitY);
+        pushCurvyMarginTravel(rightMargin, aboutExitY, rightMargin, journeyEntryY, 'right');
 
         // 2. JOURNEY (starts from RIGHT, sweeps to LEFT to write subtopic + title, then Experience & Education, glides to LEFT for Work)
-        const journeySeg = pushWriteSection('journey', journeySubBox, journeyBox, 'right');
+        const journeySeg = pushWriteSection('journey', journeySubBox, journeyBox, 'right', rightMargin, journeyEntryY);
 
-        // Write Experience subtopic (step cleanly down from Journey title)
-        parts.push(`C ${(journeyBox.right + 30).toFixed(1)} ${(journeyBox.y + 16).toFixed(1)}, ${(journeyExpBox.left - 25).toFixed(1)} ${(journeyExpBox.y - 14).toFixed(1)}, ${journeyExpBox.left.toFixed(1)} ${journeyExpBox.y.toFixed(1)}`);
+        // Write Experience subtopic (arc cleanly above journeyExpBox.top and around its left)
+        const expTurnX = Math.max(12, journeyExpBox.left - 24);
+        const expArchY = Math.min(journeyBox.y + 6, journeyExpBox.top - 8);
+        const expTurnY = Math.max(expArchY + 12, journeyExpBox.y - 10);
+        const [je1x, je1y] = smoothCp1(24, 1, -0.2);
+        pushC(je1x, je1y, expTurnX, expArchY, expTurnX, expTurnY);
+        const [je2x, je2y] = smoothCp1(10, 0, 1);
+        pushC(je2x, je2y, Math.max(4, journeyExpBox.left - 14), journeyExpBox.y - 2, journeyExpBox.left, journeyExpBox.y);
         const sExpStart = measureLen();
-        parts.push(`L ${journeyExpBox.right.toFixed(1)} ${journeyExpBox.y.toFixed(1)}`);
+        pushHandDrawnUnderline(journeyExpBox.left, journeyExpBox.y, journeyExpBox.right, 7);
         const sExpEnd = measureLen();
         writeZones.push({
           id: 'journey-exp',
@@ -3618,15 +5452,19 @@
           sStart: sExpStart,
           sEnd: sExpEnd,
           titleEl: journeyExpBox.el,
-          lines: journeyExpBox.lines
+          lines: journeyExpBox.lines,
+          charBoxes: journeyExpBox.charBoxes
         });
 
         // Glide cleanly to RIGHT MARGIN above Experience rows, travel down rightMargin, then sweep LEFT in the gap above Education
-        parts.push(`C ${(journeyExpBox.right + 140).toFixed(1)} ${(journeyExpBox.y + 4).toFixed(1)}, ${rightMargin.toFixed(1)} ${(journeyExpBox.y + 10).toFixed(1)}, ${rightMargin.toFixed(1)} ${(journeyExpBox.y + 46).toFixed(1)}`);
-        parts.push(`L ${rightMargin.toFixed(1)} ${(journeyEduBox.top - 26).toFixed(1)}`);
-        parts.push(`C ${(rightMargin - 90).toFixed(1)} ${(journeyEduBox.top - 22).toFixed(1)}, ${(journeyEduBox.left - 20).toFixed(1)} ${(journeyEduBox.y - 18).toFixed(1)}, ${journeyEduBox.left.toFixed(1)} ${journeyEduBox.y.toFixed(1)}`);
+        const expExitY = journeyExpBox.y + 24;
+        const eduEntryY = journeyEduBox.top - 52;
+        const [ex1x, ex1y] = smoothCp1(48, 1, -0.2);
+        pushC(ex1x, ex1y, rightMargin - 16, expExitY - 20, rightMargin, expExitY);
+        pushCurvyMarginTravel(rightMargin, expExitY, rightMargin, eduEntryY, 'right');
+        routeRightToLeftAbove(rightMargin, eduEntryY, journeyEduBox.top - 22, journeyEduBox.left, journeyEduBox.y);
         const sEduStart = measureLen();
-        parts.push(`L ${journeyEduBox.right.toFixed(1)} ${journeyEduBox.y.toFixed(1)}`);
+        pushHandDrawnUnderline(journeyEduBox.left, journeyEduBox.y, journeyEduBox.right, 7);
         const sEduEnd = measureLen();
         writeZones.push({
           id: 'journey-edu',
@@ -3635,35 +5473,50 @@
           sStart: sEduStart,
           sEnd: sEduEnd,
           titleEl: journeyEduBox.el,
-          lines: journeyEduBox.lines
+          lines: journeyEduBox.lines,
+          charBoxes: journeyEduBox.charBoxes
         });
 
         // Glide cleanly to LEFT MARGIN in the gap below Education / above #work
-        parts.push(`C ${(journeyEduBox.right + 40).toFixed(1)} ${(journeyEduBox.y + 8).toFixed(1)}, ${leftMargin.toFixed(1)} ${(journeyEduBox.y + 18).toFixed(1)}, ${leftMargin.toFixed(1)} ${(journeyEduBox.y + 56).toFixed(1)}`);
-        parts.push(`L ${leftMargin.toFixed(1)} ${(workSubBox.top - 56).toFixed(1)}`);
+        const eduExitY = journeyEduBox.y + 24;
+        const workEntryY = workSubBox.top - 56;
+        const [ed1x, ed1y] = smoothCp1(34, 1, -0.2);
+        pushC(ed1x, ed1y, leftMargin + 14, eduExitY - 20, leftMargin, eduExitY);
+        pushCurvyMarginTravel(leftMargin, eduExitY, leftMargin, workEntryY, 'left');
 
         // 3. WORK (LEFT -> write subtopic + title -> glide to OPPOSITE SIDE RIGHT above Polaroid cards)
-        const workSeg = pushWriteSection('work', workSubBox, workBox, 'left');
-        parts.push(`C ${(workBox.right + 120).toFixed(1)} ${(workBox.y + 8).toFixed(1)}, ${rightMargin.toFixed(1)} ${(workBox.y + 18).toFixed(1)}, ${rightMargin.toFixed(1)} ${(workBox.y + 64).toFixed(1)}`);
-        parts.push(`L ${rightMargin.toFixed(1)} ${(deskSubBox.top - 56).toFixed(1)}`);
+        const workSeg = pushWriteSection('work', workSubBox, workBox, 'left', leftMargin, workEntryY);
+        const workExitY = workBox.y + 26;
+        const deskEntryY = deskSubBox.top - 56;
+        const [wk1x, wk1y] = smoothCp1(44, 1, -0.2);
+        pushC(wk1x, wk1y, rightMargin - 16, workExitY - 22, rightMargin, workExitY);
+        pushCurvyMarginTravel(rightMargin, workExitY, rightMargin, deskEntryY, 'right');
 
-        // 4. DESK / SKILLS (from RIGHT -> write subtopic + title -> clothesline LTR -> glide to OPPOSITE SIDE LEFT)
-        const deskSeg = pushWriteSection('desk', deskSubBox, deskBox, 'right');
-        parts.push(`C ${(deskBox.right + 40).toFixed(1)} ${(deskBox.y + 20).toFixed(1)}, ${leftMargin.toFixed(1)} ${(deskY - 18).toFixed(1)}, ${deskLeft.toFixed(1)} ${deskY.toFixed(1)}`);
+        // 4. DESK / SKILLS (from RIGHT -> write subtopic + title -> smooth sweep to deskRight -> clothesline RTL -> LEFT MARGIN -> Patents)
+        const deskSeg = pushWriteSection('desk', deskSubBox, deskBox, 'right', rightMargin, deskEntryY);
+        const [dk1x, dk1y] = smoothCp1(36, 1, 0.15);
+        pushC(dk1x, dk1y, deskRight - 40, deskY - 16, deskRight, deskY);
         const sDeskStart = measureLen();
-        parts.push(`L ${deskRight.toFixed(1)} ${deskY.toFixed(1)}`);
+        pushHandDrawnUnderline(deskRight, deskY, deskLeft, 8);
         const sDeskEnd = measureLen();
 
-        parts.push(`C ${rightMargin.toFixed(1)} ${(deskY + 50).toFixed(1)}, ${leftMargin.toFixed(1)} ${(patentsSubBox.top - 56).toFixed(1)}, ${leftMargin.toFixed(1)} ${(patentsSubBox.top - 20).toFixed(1)}`);
+        const deskExitY = deskY + 42;
+        const patentsEntryY = patentsSubBox.top - 56;
+        const [de1x, de1y] = smoothCp1(28, -1, 0.2);
+        pushC(de1x, de1y, leftMargin + 12, deskExitY - 18, leftMargin, deskExitY);
+        pushCurvyMarginTravel(leftMargin, deskExitY, leftMargin, patentsEntryY, 'left');
 
-        // 5. PATENTS (LEFT -> write subtopic + title -> glide to OPPOSITE SIDE RIGHT past certs-ledger)
-        const patentsSeg = pushWriteSection('patents', patentsSubBox, patentsBox, 'left');
-        const patentsRightEdge = certsRect ? Math.min(docW - 10, certsRect.right + window.scrollX + 20) : rightMargin;
-        parts.push(`C ${(patentsBox.right + 140).toFixed(1)} ${(patentsBox.y + 25).toFixed(1)}, ${patentsRightEdge.toFixed(1)} ${(patentsBox.y + 110).toFixed(1)}, ${patentsRightEdge.toFixed(1)} ${(certsBottom + 18).toFixed(1)}`);
-        parts.push(`L ${patentsRightEdge.toFixed(1)} ${(contactSubBox.top - 56).toFixed(1)}`);
+        // 5. PATENTS (LEFT -> write subtopic + title -> glide to RIGHT MARGIN above .certs-ledger)
+        const patentsSeg = pushWriteSection('patents', patentsSubBox, patentsBox, 'left', leftMargin, patentsEntryY);
+        const patentsRightEdge = certsRect ? Math.min(docW - 8, Math.max(rightMargin, certsRect.right + window.scrollX + 22)) : rightMargin;
+        const patentsExitY = patentsBox.y + 28;
+        const contactEntryY = contactSubBox.top - 56;
+        const [pt1x, pt1y] = smoothCp1(26, 1, 0);
+        pushC(pt1x, pt1y, patentsRightEdge - 16, Math.max(patentsBox.y + 4, patentsExitY - 14), patentsRightEdge, patentsExitY);
+        pushCurvyMarginTravel(patentsRightEdge, patentsExitY, patentsRightEdge, contactEntryY, 'right');
 
         // 6. CONTACT (from RIGHT -> write subtopic + title -> loop around say hi to naveen)
-        const contactSeg = pushWriteSection('contact', contactSubBox, contactBox, 'right');
+        const contactSeg = pushWriteSection('contact', contactSubBox, contactBox, 'right', patentsRightEdge, contactEntryY);
         const ctaEl = document.getElementById('contact-cta');
         const ctaRect = ctaEl ? ctaEl.getBoundingClientRect() : null;
         const ctaCx = ctaRect ? ctaRect.left + window.scrollX + ctaRect.width * 0.5 : docW * 0.45;
@@ -3671,9 +5524,12 @@
         const loopRx = ctaRect ? ctaRect.width * 0.62 : 115;
         const loopRy = ctaRect ? ctaRect.height * 0.85 : 34;
 
-        parts.push(`C ${(contactBox.right + 90).toFixed(1)} ${(contactBox.y + 40).toFixed(1)}, ${(ctaCx + loopRx + 50).toFixed(1)} ${(ctaCy - loopRy).toFixed(1)}, ${(ctaCx + loopRx).toFixed(1)} ${ctaCy.toFixed(1)}`);
-        parts.push(`C ${(ctaCx + loopRx).toFixed(1)} ${(ctaCy + loopRy).toFixed(1)}, ${(ctaCx - loopRx).toFixed(1)} ${(ctaCy + loopRy).toFixed(1)}, ${(ctaCx - loopRx).toFixed(1)} ${ctaCy.toFixed(1)}`);
-        parts.push(`C ${(ctaCx - loopRx).toFixed(1)} ${(ctaCy - loopRy).toFixed(1)}, ${(ctaCx + loopRx * 0.7).toFixed(1)} ${(ctaCy - loopRy).toFixed(1)}, ${(ctaCx + loopRx + 45).toFixed(1)} ${(ctaCy + 10).toFixed(1)}`);
+        const [ct1x, ct1y] = smoothCp1(40, 1, -0.2);
+        pushC(ct1x, ct1y, ctaCx + loopRx, ctaCy - loopRy * 0.85, ctaCx + loopRx, ctaCy);
+        const [ct2x, ct2y] = smoothCp1(loopRy * 0.85, 0, 1);
+        pushC(ct2x, ct2y, ctaCx - loopRx, ctaCy + loopRy, ctaCx - loopRx, ctaCy);
+        const [ct3x, ct3y] = smoothCp1(loopRy * 0.85, 0, -1);
+        pushC(ct3x, ct3y, ctaCx + loopRx * 0.7, ctaCy - loopRy, ctaCx + loopRx + 45, ctaCy + 10);
 
         const d = parts.join(' ');
         inkPath.setAttribute('d', d);
@@ -3805,9 +5661,27 @@
             activeWritingProgress = p;
           }
 
+          if (z.charBoxes && z.charBoxes.length) {
+            const count = z.charBoxes.length;
+            const fIdx = p >= 0.99 ? count : Math.max(0, p * count);
+            const activeIdx = Math.floor(fIdx);
+            const localT = fIdx - activeIdx;
+            for (let ci = 0; ci < count; ci++) {
+              const el = z.charBoxes[ci].el;
+              if (ci < activeIdx || p >= 0.99) {
+                el.classList.add('is-written');
+                el.style.clipPath = 'inset(0 0 0 0)';
+              } else if (ci === activeIdx && p > 0) {
+                el.classList.remove('is-written');
+                el.style.clipPath = `inset(0 ${((1 - localT) * 100).toFixed(1)}% 0 0)`;
+              } else {
+                el.classList.remove('is-written');
+                el.style.clipPath = 'inset(0 100% 0 0)';
+              }
+            }
+          }
           if (z.titleEl) {
-            const clipVal = p >= 0.99 ? 'inset(0 0 0 0)' : computeMultiLinePolygon(z.titleEl, z.lines, p);
-            z.titleEl.style.clipPath = clipVal;
+            z.titleEl.style.clipPath = 'none';
             z.titleEl.classList.toggle('is-revealed', p >= 0.99);
           }
         });
@@ -4179,6 +6053,19 @@
       let currentTiltZ = -0.44;
 
       function getActiveWritingNibPoint(z, p) {
+        if (z && z.charBoxes && z.charBoxes.length) {
+          const boxes = z.charBoxes;
+          const total = boxes.length;
+          const fIdx = Math.max(0, Math.min(total - 0.001, p * total));
+          const idx = Math.floor(fIdx);
+          const localT = fIdx - idx;
+          const cb = boxes[idx];
+          const xDoc = cb.left + (cb.right - cb.left) * localT;
+          // Letter-by-letter calligraphic stroke arc across each glyph
+          const yOsc = Math.sin(localT * Math.PI * 2) * (cb.h * 0.28);
+          const yDoc = cb.cy + yOsc;
+          return { x: xDoc, y: yDoc, angleOsc: Math.sin(localT * Math.PI) * 0.08 };
+        }
         if (!z || !z.lines || !z.lines.length) return null;
         const lines = z.lines;
         const totalLineW = lines.reduce((acc, l) => acc + l.width, 0) || 1;
@@ -4234,25 +6121,116 @@
         let targetVy = window.innerHeight * 0.45;
         let desiredTiltZ = -0.44;
 
-        if (!heroIntroDone && window.scrollY < 10 && !isFreehandDrawing) {
-          const elapsed = (performance.now() - heroIntroStart) / 1450;
-          if (elapsed < 1) {
-            const eased = 1 - Math.pow(1 - elapsed, 3);
-            const hWrap = document.querySelector('.hero-script-wrap');
-            if (hWrap) {
-              const hr = hWrap.getBoundingClientRect();
-              const hx = hr.left + hr.width * eased;
-              const hy = hr.top + hr.height * 0.56 + Math.sin(elapsed * 22) * (hr.height * 0.14);
-              targetVx = hx;
-              targetVy = hy;
-              desiredTiltZ = -0.40 + Math.sin(elapsed * 18) * 0.08;
-              const hTitle = hWrap.querySelector('.hero-portfolio-script');
-              if (hTitle) hTitle.style.clipPath = `inset(0 ${((1 - eased) * 100).toFixed(1)}% 0 0)`;
-            }
+        let desiredPenZ = 0.06;
+
+        const completeHeroIntro = () => {
+          heroIntroDone = true;
+          heroGreetChars.forEach((c) => {
+            c.classList.add('is-written');
+            c.style.clipPath = 'inset(0 0 0 0)';
+          });
+          heroLetterStrokes.forEach((st) => {
+            if (st.el) st.el.style.strokeDashoffset = '0';
+          });
+        };
+
+        const mapSvgPt = (pathEl, len) => {
+          const pt = pathEl.getPointAtLength(len);
+          const svgEl = pathEl.ownerSVGElement;
+          const vb = svgEl.viewBox.baseVal;
+          const rect = svgEl.getBoundingClientRect();
+          return {
+            x: rect.left + (pt.x / vb.width) * rect.width,
+            y: rect.top + (pt.y / vb.height) * rect.height
+          };
+        };
+
+        if (!heroIntroDone) {
+          if (window.scrollY >= 10 || isFreehandDrawing) {
+            completeHeroIntro();
           } else {
-            heroIntroDone = true;
-            const hTitle = document.querySelector('.hero-portfolio-script');
-            if (hTitle) hTitle.style.clipPath = 'inset(0 0 0 0)';
+            const elapsed = (performance.now() - heroIntroStart) / 4800;
+            if (elapsed < 1) {
+              if (elapsed < 0.16) {
+                // Phase 1: Write "hi, i'm naveen" character by character
+                const gp = elapsed / 0.16;
+                const totalG = heroGreetChars.length || 1;
+                const fG = Math.min(totalG - 0.001, gp * totalG);
+                const idxG = Math.floor(fG);
+                const locG = fG - idxG;
+                heroGreetChars.forEach((c, i) => {
+                  if (i < idxG) {
+                    c.classList.add('is-written');
+                    c.style.clipPath = 'inset(0 0 0 0)';
+                  } else if (i === idxG) {
+                    c.style.clipPath = `inset(0 ${((1 - locG) * 100).toFixed(1)}% 0 0)`;
+                  } else {
+                    c.style.clipPath = 'inset(0 100% 0 0)';
+                  }
+                });
+                const r = heroGreetChars[idxG] ? heroGreetChars[idxG].getBoundingClientRect() : null;
+                if (r) {
+                  targetVx = r.left + r.width * locG;
+                  targetVy = (r.top + r.bottom) * 0.5 + Math.sin(locG * Math.PI * 2) * (r.height * 0.22);
+                  desiredTiltZ = -0.38 + Math.sin(locG * Math.PI) * 0.08;
+                }
+              } else {
+                heroGreetChars.forEach((c) => {
+                  c.classList.add('is-written');
+                  c.style.clipPath = 'inset(0 0 0 0)';
+                });
+
+                // Update every individual letter stroke mask cleanly
+                let activeStroke = null;
+                let activeLocal = 0;
+                heroLetterStrokes.forEach((st) => {
+                  if (!st.el) return;
+                  if (elapsed >= st.end) {
+                    st.el.style.strokeDashoffset = '0';
+                  } else if (elapsed <= st.start) {
+                    st.el.style.strokeDashoffset = `${st.len}`;
+                  } else {
+                    const p = (elapsed - st.start) / (st.end - st.start);
+                    st.el.style.strokeDashoffset = `${Math.max(0, st.len * (1 - p))}`;
+                    activeStroke = st;
+                    activeLocal = p;
+                  }
+                });
+
+                if (activeStroke && activeStroke.el) {
+                  const pt = mapSvgPt(activeStroke.el, Math.min(activeStroke.len, activeLocal * activeStroke.len));
+                  targetVx = pt.x;
+                  targetVy = pt.y;
+                  desiredTiltZ = -0.42 + Math.sin(activeLocal * Math.PI * 2) * 0.06;
+                } else if (elapsed >= 0.77 && elapsed <= 0.81) {
+                  // Smooth pen-lift hop from 'n' to top of 'S'
+                  const hopT = (elapsed - 0.77) / 0.04;
+                  const nStroke = heroLetterStrokes[5];
+                  const sStroke = heroLetterStrokes[6];
+                  if (nStroke.el && sStroke.el) {
+                    const pFrom = mapSvgPt(nStroke.el, nStroke.len);
+                    const pTo = mapSvgPt(sStroke.el, 0);
+                    targetVx = pFrom.x + (pTo.x - pFrom.x) * hopT;
+                    targetVy = pFrom.y + (pTo.y - pFrom.y) * hopT;
+                    desiredPenZ = 0.06 + Math.sin(hopT * Math.PI) * 0.45;
+                  }
+                } else if (elapsed > 0.91 && elapsed < 0.92) {
+                  // Smooth pen-lift hop from 'S' to underline left
+                  const hopT = (elapsed - 0.91) / 0.01;
+                  const sStroke = heroLetterStrokes[6];
+                  const lStroke = heroLetterStrokes[7];
+                  if (sStroke.el && lStroke.el) {
+                    const pFrom = mapSvgPt(sStroke.el, sStroke.len);
+                    const pTo = mapSvgPt(lStroke.el, 0);
+                    targetVx = pFrom.x + (pTo.x - pFrom.x) * hopT;
+                    targetVy = pFrom.y + (pTo.y - pFrom.y) * hopT;
+                    desiredPenZ = 0.06 + Math.sin(hopT * Math.PI) * 0.42;
+                  }
+                }
+              }
+            } else {
+              completeHeroIntro();
+            }
           }
         } else if (isFreehandDrawing || (hasFreehandInk && window.scrollY < 10)) {
           targetVx = freehandActivePointer.x;
@@ -4278,8 +6256,8 @@
         }
 
         const targetWorld = screenToWorld(targetVx, targetVy);
-        smoothWorld.lerp(targetWorld, isFreehandDrawing ? 0.42 : (isWritingNow ? 0.28 : 0.16));
-        penRoot.position.set(smoothWorld.x, smoothWorld.y, 0.06);
+        smoothWorld.lerp(targetWorld, !heroIntroDone ? 0.94 : (isFreehandDrawing ? 0.42 : (isWritingNow ? 0.38 : 0.18)));
+        penRoot.position.set(smoothWorld.x, smoothWorld.y, desiredPenZ);
 
         currentTiltZ = THREE.MathUtils.lerp(currentTiltZ, desiredTiltZ, 0.16);
         if (penTiltGroup) {
