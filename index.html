@@ -4576,27 +4576,130 @@
 
       let sfxEnabled = false;
       let uiAudioCtx = null;
+      let penScratchNodes = null;
       const sfxBtn = document.getElementById('sfx-toggle-btn');
+
+      function ensureUiAudioCtx() {
+        if (!uiAudioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) uiAudioCtx = new Ctx();
+        }
+        if (uiAudioCtx && uiAudioCtx.state === 'suspended') uiAudioCtx.resume();
+        return uiAudioCtx;
+      }
+
+      function ensurePenScratchNodes() {
+        const ctx = ensureUiAudioCtx();
+        if (!ctx) return null;
+        if (penScratchNodes) return penScratchNodes;
+        try {
+          // 2-second textured paper-grain noise buffer (pinkish + subtle fiber impulses)
+          const durationSec = 2;
+          const length = Math.floor(ctx.sampleRate * durationSec);
+          const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          let b0 = 0, b1 = 0, b2 = 0;
+          for (let i = 0; i < length; i++) {
+            const white = Math.random() * 2 - 1;
+            b0 = 0.99765 * b0 + white * 0.099046;
+            b1 = 0.96300 * b1 + white * 0.2965164;
+            b2 = 0.57000 * b2 + white * 1.0526913;
+            const pink = (b0 + b1 + b2 + white * 0.1848) * 0.22;
+            // Subtle micro paper-tooth grain
+            const tooth = Math.random() < 0.018 ? (Math.random() * 2 - 1) * 0.45 : 0;
+            data[i] = Math.max(-1, Math.min(1, pink + tooth + white * 0.14));
+          }
+
+          const noiseSrc = ctx.createBufferSource();
+          noiseSrc.buffer = buffer;
+          noiseSrc.loop = true;
+
+          // Primary nib-on-paper friction resonance
+          const nibFilter = ctx.createBiquadFilter();
+          nibFilter.type = 'bandpass';
+          nibFilter.frequency.setValueAtTime(1750, ctx.currentTime);
+          nibFilter.Q.setValueAtTime(2.3, ctx.currentTime);
+
+          // Warm paper-body resonance
+          const bodyFilter = ctx.createBiquadFilter();
+          bodyFilter.type = 'bandpass';
+          bodyFilter.frequency.setValueAtTime(640, ctx.currentTime);
+          bodyFilter.Q.setValueAtTime(1.1, ctx.currentTime);
+
+          const nibGain = ctx.createGain();
+          nibGain.gain.setValueAtTime(0.85, ctx.currentTime);
+          const bodyGain = ctx.createGain();
+          bodyGain.gain.setValueAtTime(0.55, ctx.currentTime);
+
+          const masterGain = ctx.createGain();
+          masterGain.gain.setValueAtTime(0.0, ctx.currentTime);
+
+          // Soft limiter/compressor to keep tactile scratch crisp and non-clipping
+          const compressor = ctx.createDynamicsCompressor();
+          compressor.threshold.setValueAtTime(-16, ctx.currentTime);
+          compressor.knee.setValueAtTime(12, ctx.currentTime);
+          compressor.ratio.setValueAtTime(6, ctx.currentTime);
+          compressor.attack.setValueAtTime(0.003, ctx.currentTime);
+          compressor.release.setValueAtTime(0.06, ctx.currentTime);
+
+          noiseSrc.connect(nibFilter);
+          noiseSrc.connect(bodyFilter);
+          nibFilter.connect(nibGain);
+          bodyFilter.connect(bodyGain);
+          nibGain.connect(masterGain);
+          bodyGain.connect(masterGain);
+          masterGain.connect(compressor);
+          compressor.connect(ctx.destination);
+
+          noiseSrc.start();
+          penScratchNodes = { ctx, nibFilter, bodyFilter, masterGain };
+          return penScratchNodes;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function silencePenScratch() {
+        if (!penScratchNodes || !uiAudioCtx) return;
+        try {
+          penScratchNodes.masterGain.gain.setTargetAtTime(0, uiAudioCtx.currentTime, 0.025);
+        } catch (e) {}
+      }
+
+      function updatePenScratchAudio(speedPxPerSec, isOnPaper) {
+        if (document.hidden || !sfxEnabled || !isOnPaper || speedPxPerSec < 18) {
+          silencePenScratch();
+          return;
+        }
+        const nodes = ensurePenScratchNodes();
+        if (!nodes || nodes.ctx.state !== 'running') return;
+        const now = nodes.ctx.currentTime;
+        const vNorm = Math.max(0, Math.min(1, (speedPxPerSec - 18) / 880));
+        // Subtle organic paper grain flutter
+        const grainJitter = 0.88 + 0.24 * Math.sin(now * 47.0) * Math.cos(now * 29.0);
+        const targetGain = Math.min(0.145, (0.022 + 0.115 * Math.pow(vNorm, 0.68)) * grainJitter);
+        const nibFreq = 1380 + vNorm * 1780;
+        const bodyFreq = 510 + vNorm * 360;
+        nodes.nibFilter.frequency.setTargetAtTime(nibFreq, now, 0.025);
+        nodes.bodyFilter.frequency.setTargetAtTime(bodyFreq, now, 0.03);
+        nodes.masterGain.gain.setTargetAtTime(targetGain, now, 0.025);
+      }
 
       function playUiTick(freq = 1100) {
         if (!sfxEnabled) return;
         try {
-          if (!uiAudioCtx) {
-            const Ctx = window.AudioContext || window.webkitAudioContext;
-            if (Ctx) uiAudioCtx = new Ctx();
-          }
-          if (uiAudioCtx && uiAudioCtx.state === 'suspended') uiAudioCtx.resume();
-          if (!uiAudioCtx) return;
-          const osc = uiAudioCtx.createOscillator();
-          const gain = uiAudioCtx.createGain();
+          const ctx = ensureUiAudioCtx();
+          if (!ctx) return;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
           osc.type = 'triangle';
-          osc.frequency.setValueAtTime(freq, uiAudioCtx.currentTime);
-          gain.gain.setValueAtTime(0.035, uiAudioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.0001, uiAudioCtx.currentTime + 0.025);
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          gain.gain.setValueAtTime(0.035, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.025);
           osc.connect(gain);
-          gain.connect(uiAudioCtx.destination);
+          gain.connect(ctx.destination);
           osc.start();
-          osc.stop(uiAudioCtx.currentTime + 0.03);
+          osc.stop(ctx.currentTime + 0.03);
         } catch (e) {}
       }
 
@@ -4606,7 +4709,12 @@
           sfxBtn.classList.toggle('is-on', sfxEnabled);
           sfxBtn.setAttribute('aria-pressed', sfxEnabled ? 'true' : 'false');
           sfxBtn.textContent = sfxEnabled ? 'SFX: ON' : 'SFX';
-          if (sfxEnabled) playUiTick(1400);
+          if (sfxEnabled) {
+            ensurePenScratchNodes();
+            playUiTick(1400);
+          } else {
+            silencePenScratch();
+          }
           showToast(sfxEnabled ? 'Tactile UI audio enabled' : 'Tactile UI audio muted');
         });
       }
@@ -4616,6 +4724,23 @@
           playUiTick(980 + Math.random() * 240);
         }
       });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          silencePenScratch();
+          if (uiAudioCtx && uiAudioCtx.state === 'running') {
+            uiAudioCtx.suspend().catch(() => {});
+          }
+        } else {
+          if (typeof lastAnimTime !== 'undefined') lastAnimTime = performance.now();
+          if (sfxEnabled && uiAudioCtx && uiAudioCtx.state === 'suspended') {
+            uiAudioCtx.resume().catch(() => {});
+          }
+        }
+      });
+
+      window.addEventListener('blur', silencePenScratch);
+      window.addEventListener('pagehide', silencePenScratch);
 
       // Command Palette (Cmd/Ctrl + K)
       const cmdkBackdrop = document.getElementById('cmdk-backdrop');
@@ -5060,6 +5185,7 @@
       const inkGhost = document.getElementById('scroll-ink-ghost');
       let totalInkLength = 1;
       let currentDrawLength = 0;
+      let targetDrawLength = 0;
       let writeZones = [];
       let scrollAnchors = [];
       let isWritingNow = false;
@@ -5594,7 +5720,7 @@
           pathSamples[i * 2 + 1] = pt.y;
         }
 
-        updateScrollInk();
+        updateScrollInk(true);
       }
 
       function computeMultiLinePolygon(el, lines, p) {
@@ -5628,28 +5754,9 @@
         return `polygon(0% 0%, 100% 0%, 100% ${prevBot}%, ${xPct.toFixed(1)}% ${prevBot}%, ${xPct.toFixed(1)}% ${curBot}%, 0% ${curBot}%)`;
       }
 
-      function updateScrollInk() {
-        if (!inkPath || totalInkLength <= 1 || scrollAnchors.length < 2) return;
-        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        const sy = Math.max(0, Math.min(maxScroll, window.scrollY));
-        const pct = Math.round((sy / maxScroll) * 100);
-        if (scrollDepthEl) {
-          scrollDepthEl.textContent = `INK · ${String(pct).padStart(2, '0')}%`;
-        }
-
-        let matchedS = totalInkLength;
-        for (let i = 1; i < scrollAnchors.length; i++) {
-          const a = scrollAnchors[i - 1];
-          const b = scrollAnchors[i];
-          if (sy <= b.scrollY) {
-            const span = Math.max(1, b.scrollY - a.scrollY);
-            const t = Math.max(0, Math.min(1, (sy - a.scrollY) / span));
-            matchedS = a.s + t * (b.s - a.s);
-            break;
-          }
-        }
-
-        currentDrawLength = Math.max(0, Math.min(totalInkLength, matchedS));
+      function applyScrollInkLength(len) {
+        if (!inkPath || totalInkLength <= 1) return;
+        currentDrawLength = Math.max(0, Math.min(totalInkLength, len));
         inkPath.style.strokeDashoffset = `${Math.max(0, totalInkLength - currentDrawLength)}`;
 
         let writingActive = false;
@@ -5695,70 +5802,293 @@
         isWritingNow = writingActive;
       }
 
+      function updateScrollInk(forceSnap = false) {
+        if (!inkPath || totalInkLength <= 1 || scrollAnchors.length < 2) return;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const sy = Math.max(0, Math.min(maxScroll, window.scrollY));
+        const pct = Math.round((sy / maxScroll) * 100);
+        if (scrollDepthEl) {
+          scrollDepthEl.textContent = `INK · ${String(pct).padStart(2, '0')}%`;
+        }
+
+        let matchedS = totalInkLength;
+        for (let i = 1; i < scrollAnchors.length; i++) {
+          const a = scrollAnchors[i - 1];
+          const b = scrollAnchors[i];
+          if (sy <= b.scrollY) {
+            const span = Math.max(1, b.scrollY - a.scrollY);
+            const t = Math.max(0, Math.min(1, (sy - a.scrollY) / span));
+            matchedS = a.s + t * (b.s - a.s);
+            break;
+          }
+        }
+
+        targetDrawLength = Math.max(0, Math.min(totalInkLength, matchedS));
+        if (forceSnap) {
+          applyScrollInkLength(targetDrawLength);
+        }
+      }
+
       // =========================================================================
       // 6. THREE.JS r128 PROCEDURAL 3D FOUNTAIN PEN
       // =========================================================================
       const penCanvas = document.getElementById('pen-canvas');
-      let renderer, scene, camera;
-      let penRoot, penTiltGroup, shadowGroup, shadowUmbra, shadowPenumbra, shadowAmbient;
+      let renderer, scene, camera, envMapRT;
+      let penRoot, penTiltGroup, nibFill, shadowGroup, shadowUmbra, shadowPenumbra, shadowAmbient;
       let viewWidthAtZero = 16;
       let viewHeightAtZero = 9;
       let webglReady = false;
 
-      function createNibTextures() {
-        const colorCanvas = document.createElement('canvas');
-        colorCanvas.width = 256;
-        colorCanvas.height = 256;
-        const cctx = colorCanvas.getContext('2d');
-        const grad = cctx.createLinearGradient(0, 0, 256, 256);
-        grad.addColorStop(0, '#DFB76C');
-        grad.addColorStop(0.5, '#C89D54');
-        grad.addColorStop(1, '#A97E36');
-        cctx.fillStyle = grad;
-        cctx.fillRect(0, 0, 256, 256);
+      function configureProcTexture(canvas, maxAniso, repeatX, repeatY, isColor) {
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(repeatX || 1, repeatY || 1);
+        if (maxAniso) tex.anisotropy = maxAniso;
+        if (isColor) tex.encoding = THREE.sRGBEncoding;
+        tex.needsUpdate = true;
+        return tex;
+      }
 
-        // Brushed hairline grain + high-contrast 18k engraved filigree scrollwork
-        cctx.strokeStyle = 'rgba(54, 34, 6, 0.35)';
-        cctx.lineWidth = 1.6;
-        for (let y = 0; y < 256; y += 5) {
+      function createNibTextures(maxAniso) {
+        const size = 512;
+        const colorCanvas = document.createElement('canvas');
+        colorCanvas.width = size;
+        colorCanvas.height = size;
+        const cctx = colorCanvas.getContext('2d');
+        const grad = cctx.createLinearGradient(0, 0, size, size);
+        grad.addColorStop(0, '#E8C472');
+        grad.addColorStop(0.5, '#CFA354');
+        grad.addColorStop(1, '#AD8034');
+        cctx.fillStyle = grad;
+        cctx.fillRect(0, 0, size, size);
+
+        // Fine brushed hairline grain
+        cctx.strokeStyle = 'rgba(54, 34, 6, 0.22)';
+        cctx.lineWidth = 1.2;
+        for (let y = 0; y < size; y += 4) {
           cctx.beginPath();
           cctx.moveTo(0, y);
-          cctx.lineTo(256, y);
+          cctx.lineTo(size, y);
           cctx.stroke();
         }
-        cctx.strokeStyle = 'rgba(62, 36, 4, 0.78)';
-        cctx.lineWidth = 3.5;
-        cctx.beginPath();
-        cctx.moveTo(32, 220);
-        cctx.quadraticCurveTo(68, 128, 36, 42);
-        cctx.moveTo(224, 220);
-        cctx.quadraticCurveTo(188, 128, 220, 42);
-        cctx.stroke();
-        cctx.fillStyle = 'rgba(58, 34, 4, 0.72)';
-        cctx.font = 'bold 26px Georgia, serif';
-        cctx.textAlign = 'center';
-        cctx.fillText('18K', 128, 168);
+
+        // Crisp 18k engraved filigree scrollwork
+        const drawScrollwork = (ctx, strokeColor, fillColor, lineW) => {
+          ctx.strokeStyle = strokeColor;
+          ctx.lineWidth = lineW;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(64, 440);
+          ctx.bezierCurveTo(148, 330, 140, 190, 72, 84);
+          ctx.moveTo(448, 440);
+          ctx.bezierCurveTo(364, 330, 372, 190, 440, 84);
+          // Inner filigree curls
+          ctx.moveTo(104, 390);
+          ctx.quadraticCurveTo(180, 350, 152, 275);
+          ctx.moveTo(408, 390);
+          ctx.quadraticCurveTo(332, 350, 360, 275);
+          ctx.moveTo(116, 200);
+          ctx.quadraticCurveTo(176, 170, 144, 118);
+          ctx.moveTo(396, 200);
+          ctx.quadraticCurveTo(336, 170, 368, 118);
+          ctx.stroke();
+
+          ctx.fillStyle = fillColor;
+          ctx.font = 'bold 48px Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('18K', 256, 336);
+        };
+
+        drawScrollwork(cctx, 'rgba(58, 32, 4, 0.85)', 'rgba(54, 30, 4, 0.82)', 5);
+
+        const bumpCanvas = document.createElement('canvas');
+        bumpCanvas.width = size;
+        bumpCanvas.height = size;
+        const bctx = bumpCanvas.getContext('2d');
+        bctx.fillStyle = '#808080';
+        bctx.fillRect(0, 0, size, size);
+        bctx.strokeStyle = '#6E6E6E';
+        bctx.lineWidth = 1.2;
+        for (let y = 0; y < size; y += 4) {
+          bctx.beginPath();
+          bctx.moveTo(0, y);
+          bctx.lineTo(size, y);
+          bctx.stroke();
+        }
+        drawScrollwork(bctx, '#222222', '#262626', 6);
 
         const roughCanvas = document.createElement('canvas');
-        roughCanvas.width = 256;
-        roughCanvas.height = 256;
+        roughCanvas.width = size;
+        roughCanvas.height = size;
         const rctx = roughCanvas.getContext('2d');
-        rctx.fillStyle = '#2E2E2E';
-        rctx.fillRect(0, 0, 256, 256);
-        rctx.strokeStyle = '#555555';
-        rctx.lineWidth = 2;
-        for (let y = 0; y < 256; y += 8) {
+        rctx.fillStyle = '#262626';
+        rctx.fillRect(0, 0, size, size);
+        rctx.strokeStyle = '#484848';
+        rctx.lineWidth = 1.5;
+        for (let y = 0; y < size; y += 6) {
           rctx.beginPath();
           rctx.moveTo(0, y);
-          rctx.lineTo(256, y);
+          rctx.lineTo(size, y);
           rctx.stroke();
         }
+        drawScrollwork(rctx, '#686868', '#646464', 5.5);
 
-        const map = new THREE.CanvasTexture(colorCanvas);
-        const roughnessMap = new THREE.CanvasTexture(roughCanvas);
-        map.wrapS = map.wrapT = THREE.RepeatWrapping;
-        roughnessMap.wrapS = roughnessMap.wrapT = THREE.RepeatWrapping;
-        return { map, roughnessMap };
+        return {
+          map: configureProcTexture(colorCanvas, maxAniso, 1, 1, true),
+          bumpMap: configureProcTexture(bumpCanvas, maxAniso, 1, 1, false),
+          roughnessMap: configureProcTexture(roughCanvas, maxAniso, 1, 1, false)
+        };
+      }
+
+      function createBrushedGoldTextures(maxAniso) {
+        const size = 512;
+        const bumpCanvas = document.createElement('canvas');
+        bumpCanvas.width = size;
+        bumpCanvas.height = size;
+        const bctx = bumpCanvas.getContext('2d');
+        bctx.fillStyle = '#808080';
+        bctx.fillRect(0, 0, size, size);
+
+        const roughCanvas = document.createElement('canvas');
+        roughCanvas.width = size;
+        roughCanvas.height = size;
+        const rctx = roughCanvas.getContext('2d');
+        rctx.fillStyle = '#2E2E2E';
+        rctx.fillRect(0, 0, size, size);
+
+        for (let y = 0; y < size; y += 2) {
+          const v = Math.sin(y * 0.37) * 14 + Math.cos(y * 1.13) * 8;
+          const bVal = Math.round(128 + v);
+          bctx.fillStyle = `rgb(${bVal},${bVal},${bVal})`;
+          bctx.fillRect(0, y, size, 1.5);
+
+          const rVal = Math.round(48 + v * 0.65);
+          rctx.fillStyle = `rgb(${rVal},${rVal},${rVal})`;
+          rctx.fillRect(0, y, size, 1.5);
+        }
+
+        return {
+          bumpMap: configureProcTexture(bumpCanvas, maxAniso, 2, 2, false),
+          roughnessMap: configureProcTexture(roughCanvas, maxAniso, 2, 2, false)
+        };
+      }
+
+      function createLacquerTextures(maxAniso) {
+        const size = 512;
+        const bumpCanvas = document.createElement('canvas');
+        bumpCanvas.width = size;
+        bumpCanvas.height = size;
+        const bctx = bumpCanvas.getContext('2d');
+        bctx.fillStyle = '#808080';
+        bctx.fillRect(0, 0, size, size);
+
+        // Fine guilloche wave lines beneath urushi clearcoat
+        bctx.lineWidth = 1.1;
+        for (let i = -size; i < size * 2; i += 10) {
+          bctx.strokeStyle = 'rgba(150, 150, 150, 0.28)';
+          bctx.beginPath();
+          for (let x = 0; x <= size; x += 16) {
+            const y = i + Math.sin(x * 0.049) * 10;
+            if (x === 0) bctx.moveTo(x, y);
+            else bctx.lineTo(x, y);
+          }
+          bctx.stroke();
+
+          bctx.strokeStyle = 'rgba(105, 105, 105, 0.24)';
+          bctx.beginPath();
+          for (let x = 0; x <= size; x += 16) {
+            const y = i - Math.sin(x * 0.049) * 10 + 5;
+            if (x === 0) bctx.moveTo(x, y);
+            else bctx.lineTo(x, y);
+          }
+          bctx.stroke();
+        }
+
+        // Subtle urushi micro-grain roughness map
+        const roughCanvas = document.createElement('canvas');
+        roughCanvas.width = size;
+        roughCanvas.height = size;
+        const rctx = roughCanvas.getContext('2d');
+        rctx.fillStyle = '#242424';
+        rctx.fillRect(0, 0, size, size);
+        for (let y = 0; y < size; y += 8) {
+          for (let x = 0; x < size; x += 8) {
+            const n = Math.sin(x * 0.23 + y * 0.17) * Math.cos(y * 0.31 - x * 0.11);
+            const g = Math.round(38 + n * 10);
+            rctx.fillStyle = `rgb(${g},${g},${g})`;
+            rctx.fillRect(x, y, 8, 8);
+          }
+        }
+
+        return {
+          bumpMap: configureProcTexture(bumpCanvas, maxAniso, 3, 3, false),
+          roughnessMap: configureProcTexture(roughCanvas, maxAniso, 2, 2, false)
+        };
+      }
+
+      function createGripTextures(maxAniso) {
+        const size = 512;
+        const bumpCanvas = document.createElement('canvas');
+        bumpCanvas.width = size;
+        bumpCanvas.height = size;
+        const bctx = bumpCanvas.getContext('2d');
+        bctx.fillStyle = '#808080';
+        bctx.fillRect(0, 0, size, size);
+
+        // Fine turned lathe grooves + micro-knurl cross-hatch
+        for (let y = 0; y < size; y += 4) {
+          bctx.fillStyle = (y % 8 === 0) ? '#969696' : '#6A6A6A';
+          bctx.fillRect(0, y, size, 2);
+        }
+        bctx.strokeStyle = 'rgba(90, 90, 90, 0.35)';
+        bctx.lineWidth = 1;
+        for (let x = -size; x < size * 2; x += 12) {
+          bctx.beginPath();
+          bctx.moveTo(x, 0);
+          bctx.lineTo(x + size * 0.5, size);
+          bctx.moveTo(x + size * 0.5, 0);
+          bctx.lineTo(x, size);
+          bctx.stroke();
+        }
+
+        return {
+          bumpMap: configureProcTexture(bumpCanvas, maxAniso, 4, 4, false)
+        };
+      }
+
+      function createStudioEnvMap(glRenderer) {
+        const pmrem = new THREE.PMREMGenerator(glRenderer);
+        pmrem.compileEquirectangularShader();
+        const envScene = new THREE.Scene();
+        envScene.background = new THREE.Color(0x0c111e);
+
+        const addSoftbox = (color, w, h, pos, rot) => {
+          const mat = new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide });
+          const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+          mesh.position.set(pos[0], pos[1], pos[2]);
+          mesh.lookAt(0, 0, 0);
+          if (rot) mesh.rotateZ(rot);
+          envScene.add(mesh);
+        };
+
+        // Main overhead warm softbox
+        addSoftbox(0xfff4e0, 14, 7, [2, 9, 6]);
+        // Cool studio strip on left for crisp lacquer & gold edge highlight
+        addSoftbox(0xb6d4ff, 5, 14, [-10, 2, 4]);
+        // Warm accent strip on right
+        addSoftbox(0xffe0b2, 4, 10, [10, -2, 5]);
+        // Rim highlight behind
+        addSoftbox(0xdbe8ff, 12, 4, [-3, 5, -9]);
+        // Subtle floor bounce
+        addSoftbox(0x232a3b, 16, 16, [0, -10, 0]);
+
+        const rt = pmrem.fromScene(envScene, 0.035);
+        envScene.traverse((obj) => {
+          if (obj.geometry) obj.geometry.dispose();
+          if (obj.material) obj.material.dispose();
+        });
+        pmrem.dispose();
+        return rt;
       }
 
       function createShadowLayerTexture(innerAlpha, midAlpha) {
@@ -5795,43 +6125,76 @@
       }
 
       function buildFountainPen() {
-        const { map: nibColorMap, roughnessMap: nibRoughMap } = createNibTextures();
-        const nibGoldMat = new THREE.MeshStandardMaterial({
-          color: 0xDFB86E,
+        const maxAniso = renderer ? renderer.capabilities.getMaxAnisotropy() : 4;
+        const { map: nibColorMap, bumpMap: nibBumpMap, roughnessMap: nibRoughMap } = createNibTextures(maxAniso);
+        const { bumpMap: goldBumpMap, roughnessMap: goldRoughMap } = createBrushedGoldTextures(maxAniso);
+        const { bumpMap: lacquerBumpMap, roughnessMap: lacquerRoughMap } = createLacquerTextures(maxAniso);
+        const { bumpMap: gripBumpMap } = createGripTextures(maxAniso);
+
+        const nibGoldMat = new THREE.MeshPhysicalMaterial({
+          color: 0xe5c158,
           map: nibColorMap,
+          bumpMap: nibBumpMap,
+          bumpScale: 0.008,
           roughnessMap: nibRoughMap,
           metalness: 0.96,
-          roughness: 0.14
+          roughness: 0.16,
+          clearcoat: 0.25,
+          clearcoatRoughness: 0.14,
+          reflectivity: 0.98,
+          envMapIntensity: 1.2
         });
-        const goldMat = new THREE.MeshStandardMaterial({
-          color: 0xD2A658,
-          metalness: 0.95,
-          roughness: 0.16
+        const goldMat = new THREE.MeshPhysicalMaterial({
+          color: 0xd4af37,
+          bumpMap: goldBumpMap,
+          bumpScale: 0.003,
+          roughnessMap: goldRoughMap,
+          metalness: 0.96,
+          roughness: 0.19,
+          clearcoat: 0.28,
+          clearcoatRoughness: 0.14,
+          reflectivity: 0.98,
+          envMapIntensity: 1.2
         });
-        const lacquerMat = new THREE.MeshStandardMaterial({
-          color: 0x0E1D4D,
-          metalness: 0.42,
-          roughness: 0.10
+        const lacquerMat = new THREE.MeshPhysicalMaterial({
+          color: 0x101b46,
+          bumpMap: lacquerBumpMap,
+          bumpScale: 0.0025,
+          roughnessMap: lacquerRoughMap,
+          metalness: 0.14,
+          roughness: 0.15,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.06,
+          reflectivity: 0.98,
+          envMapIntensity: 1.15
         });
         penLacquerMat = lacquerMat;
-        const gripMat = new THREE.MeshStandardMaterial({
-          color: 0x0D1324,
-          metalness: 0.24,
-          roughness: 0.28
+        const gripMat = new THREE.MeshPhysicalMaterial({
+          color: 0x151821,
+          bumpMap: gripBumpMap,
+          bumpScale: 0.0045,
+          metalness: 0.16,
+          roughness: 0.34,
+          clearcoat: 0.45,
+          clearcoatRoughness: 0.24,
+          reflectivity: 0.78,
+          envMapIntensity: 0.95
         });
         const eboniteMat = new THREE.MeshStandardMaterial({
-          color: 0x14161B,
-          metalness: 0.08,
+          color: 0x1a1c22,
+          metalness: 0.05,
           roughness: 0.78
         });
-        const iridiumMat = new THREE.MeshStandardMaterial({
-          color: 0xE5E7EB,
+        const iridiumMat = new THREE.MeshPhysicalMaterial({
+          color: 0xe8edf5,
           metalness: 0.98,
-          roughness: 0.10
+          roughness: 0.08,
+          reflectivity: 1.0,
+          envMapIntensity: 1.25
         });
         const slitMat = new THREE.MeshStandardMaterial({
-          color: 0x06080D,
-          metalness: 0.1,
+          color: 0x080a10,
+          metalness: 0.05,
           roughness: 0.85
         });
 
@@ -5840,101 +6203,197 @@
         penRoot.add(penTiltGroup);
 
         // 1. Iridium Tipping Pellet at (0, 0, 0)
-        const iridiumTip = new THREE.Mesh(new THREE.SphereGeometry(0.022, 16, 16), iridiumMat);
+        const iridiumTip = new THREE.Mesh(new THREE.SphereGeometry(0.020, 32, 24), iridiumMat);
         iridiumTip.position.set(0, 0.015, 0);
+        iridiumTip.scale.set(1.04, 1.18, 0.90);
         penTiltGroup.add(iridiumTip);
 
-        // 2. Gold ExtrudeGeometry Nib with Breather Hole & Slit
+        // 2. Curved/Arched Gold Nib with Side Wings, Breather Hole & Fine Center Slit
         const nibGroup = new THREE.Group();
         const nibShape = new THREE.Shape();
         nibShape.moveTo(0, 0.015);
-        nibShape.quadraticCurveTo(0.048, 0.16, 0.112, 0.33);
-        nibShape.quadraticCurveTo(0.095, 0.48, 0.078, 0.62);
-        nibShape.lineTo(-0.078, 0.62);
-        nibShape.quadraticCurveTo(-0.095, 0.48, -0.112, 0.33);
-        nibShape.quadraticCurveTo(-0.048, 0.16, 0, 0.015);
+        nibShape.quadraticCurveTo(0.044, 0.155, 0.118, 0.34);
+        nibShape.quadraticCurveTo(0.102, 0.485, 0.084, 0.62);
+        nibShape.lineTo(-0.084, 0.62);
+        nibShape.quadraticCurveTo(-0.102, 0.485, -0.118, 0.34);
+        nibShape.quadraticCurveTo(-0.044, 0.155, 0, 0.015);
 
         const breatherHole = new THREE.Path();
-        breatherHole.absarc(0, 0.275, 0.022, 0, Math.PI * 2, true);
+        breatherHole.absarc(0, 0.275, 0.020, 0, Math.PI * 2, true);
         nibShape.holes.push(breatherHole);
 
         const nibGeo = new THREE.ExtrudeGeometry(nibShape, {
-          depth: 0.016,
+          curveSegments: 24,
+          depth: 0.012,
+          bevelEnabled: true,
+          bevelThickness: 0.004,
+          bevelSize: 0.0035,
+          bevelSegments: 3
+        });
+        nibGeo.translate(0, 0, -0.006);
+
+        // Sculpt transverse nib arch & spine lift so side wings wrap around the feed
+        const nibPos = nibGeo.attributes.position;
+        for (let i = 0; i < nibPos.count; i++) {
+          const x = nibPos.getX(i);
+          const y = nibPos.getY(i);
+          const z = nibPos.getZ(i);
+          const t = THREE.MathUtils.clamp((y - 0.015) / 0.605, 0, 1);
+          const spineLift = 0.032 * Math.pow(t, 0.9);
+          const archCoeff = 2.8 + 1.4 * t;
+          nibPos.setZ(i, z + spineLift - archCoeff * x * x);
+        }
+        nibGeo.computeVertexNormals();
+        nibGroup.add(new THREE.Mesh(nibGeo, nibGoldMat));
+
+        const slitAngle = Math.atan2(0.013, 0.257);
+        const slitMesh = new THREE.Mesh(new THREE.BoxGeometry(0.0045, 0.258, 0.022), slitMat);
+        slitMesh.position.set(0, 0.146, 0.0075);
+        slitMesh.rotation.x = slitAngle;
+        nibGroup.add(slitMesh);
+        penTiltGroup.add(nibGroup);
+
+        // 3. Sculpted Ebonite Feed with Graduated Fins
+        const feedGroup = new THREE.Group();
+        const feedCorePts = [
+          new THREE.Vector2(0.001, 0.055),
+          new THREE.Vector2(0.014, 0.068),
+          new THREE.Vector2(0.028, 0.220),
+          new THREE.Vector2(0.040, 0.420),
+          new THREE.Vector2(0.048, 0.605)
+        ];
+        const feedCore = new THREE.Mesh(new THREE.LatheGeometry(feedCorePts, 48), eboniteMat);
+        feedCore.position.set(0, 0, -0.022);
+        feedCore.rotation.x = -0.032;
+        feedGroup.add(feedCore);
+
+        const finCount = 13;
+        for (let i = 0; i < finCount; i++) {
+          const u = i / (finCount - 1);
+          const finY = 0.545 - u * 0.365;
+          const finR = 0.056 - 0.030 * Math.pow(u, 1.15);
+          const fin = new THREE.Mesh(
+            new THREE.CylinderGeometry(finR, finR * 0.96, 0.011, 48),
+            eboniteMat
+          );
+          fin.position.set(0, finY, -0.024 + u * 0.012);
+          feedGroup.add(fin);
+        }
+        penTiltGroup.add(feedGroup);
+
+        // 4. Ergonomic Concave Grip Section + Chamfered Gold Collars
+        const gripCurve = new THREE.SplineCurve([
+          new THREE.Vector2(0.001, 0.582),
+          new THREE.Vector2(0.088, 0.582),
+          new THREE.Vector2(0.114, 0.618),
+          new THREE.Vector2(0.105, 0.680),
+          new THREE.Vector2(0.093, 0.860),
+          new THREE.Vector2(0.098, 1.040),
+          new THREE.Vector2(0.118, 1.200),
+          new THREE.Vector2(0.125, 1.242)
+        ]);
+        penTiltGroup.add(new THREE.Mesh(new THREE.LatheGeometry(gripCurve.getPoints(28), 56), gripMat));
+
+        // Front Collar (chamfered)
+        const frontCollarPts = [
+          new THREE.Vector2(0.086, 0.580),
+          new THREE.Vector2(0.110, 0.580),
+          new THREE.Vector2(0.117, 0.590),
+          new THREE.Vector2(0.118, 0.625),
+          new THREE.Vector2(0.110, 0.638),
+          new THREE.Vector2(0.104, 0.638)
+        ];
+        penTiltGroup.add(new THREE.Mesh(new THREE.LatheGeometry(frontCollarPts, 56), goldMat));
+
+        // Mid Band / Cap-Barrel Step (double-beveled trim ring)
+        const midBandPts = [
+          new THREE.Vector2(0.120, 1.236),
+          new THREE.Vector2(0.131, 1.242),
+          new THREE.Vector2(0.137, 1.252),
+          new THREE.Vector2(0.137, 1.292),
+          new THREE.Vector2(0.132, 1.302),
+          new THREE.Vector2(0.125, 1.308)
+        ];
+        penTiltGroup.add(new THREE.Mesh(new THREE.LatheGeometry(midBandPts, 56), goldMat));
+
+        // 5. Smooth Cigar-Tapered Lacquered Barrel + Chamfered End Ring + Sculpted Dome Finial
+        const barrelCurve = new THREE.SplineCurve([
+          new THREE.Vector2(0.127, 1.295),
+          new THREE.Vector2(0.145, 1.580),
+          new THREE.Vector2(0.157, 2.150),
+          new THREE.Vector2(0.158, 2.650),
+          new THREE.Vector2(0.148, 3.250),
+          new THREE.Vector2(0.128, 3.800),
+          new THREE.Vector2(0.108, 4.065)
+        ]);
+        penTiltGroup.add(new THREE.Mesh(new THREE.LatheGeometry(barrelCurve.getPoints(36), 56), lacquerMat));
+
+        // End Ring (chamfered)
+        const endRingPts = [
+          new THREE.Vector2(0.103, 4.058),
+          new THREE.Vector2(0.111, 4.065),
+          new THREE.Vector2(0.114, 4.075),
+          new THREE.Vector2(0.114, 4.100),
+          new THREE.Vector2(0.109, 4.112),
+          new THREE.Vector2(0.102, 4.115)
+        ];
+        penTiltGroup.add(new THREE.Mesh(new THREE.LatheGeometry(endRingPts, 56), goldMat));
+
+        // Sculpted Dome Finial
+        const finialCurve = new THREE.SplineCurve([
+          new THREE.Vector2(0.106, 4.110),
+          new THREE.Vector2(0.098, 4.175),
+          new THREE.Vector2(0.072, 4.245),
+          new THREE.Vector2(0.036, 4.288),
+          new THREE.Vector2(0.0005, 4.305)
+        ]);
+        penTiltGroup.add(new THREE.Mesh(new THREE.LatheGeometry(finialCurve.getPoints(18), 56), goldMat));
+
+        // 6. 3D Arched Pocket Clip with Mounting Collar & Rounded Ball-End Tip
+        const clipGroup = new THREE.Group();
+        const clipCollarPts = [
+          new THREE.Vector2(0.102, 4.095),
+          new THREE.Vector2(0.115, 4.098),
+          new THREE.Vector2(0.116, 4.126),
+          new THREE.Vector2(0.102, 4.132)
+        ];
+        clipGroup.add(new THREE.Mesh(new THREE.LatheGeometry(clipCollarPts, 56), goldMat));
+
+        const clipProfile = new THREE.Shape();
+        clipProfile.moveTo(0.108, 4.128);
+        clipProfile.lineTo(0.148, 4.128);
+        clipProfile.quadraticCurveTo(0.180, 4.090, 0.178, 3.960);
+        clipProfile.quadraticCurveTo(0.172, 3.580, 0.158, 3.160);
+        clipProfile.lineTo(0.142, 3.160);
+        clipProfile.quadraticCurveTo(0.156, 3.580, 0.162, 3.960);
+        clipProfile.quadraticCurveTo(0.164, 4.070, 0.136, 4.094);
+        clipProfile.lineTo(0.108, 4.096);
+        clipProfile.closePath();
+
+        const clipGeo = new THREE.ExtrudeGeometry(clipProfile, {
+          curveSegments: 24,
+          depth: 0.028,
           bevelEnabled: true,
           bevelThickness: 0.006,
           bevelSize: 0.005,
           bevelSegments: 3
         });
-        nibGeo.translate(0, 0, -0.008);
-        nibGroup.add(new THREE.Mesh(nibGeo, nibGoldMat));
+        clipGeo.translate(0, 0, -0.014);
+        clipGeo.rotateY(-Math.PI / 2);
+        clipGroup.add(new THREE.Mesh(clipGeo, goldMat));
 
-        const slitMesh = new THREE.Mesh(new THREE.BoxGeometry(0.0065, 0.245, 0.032), slitMat);
-        slitMesh.position.set(0, 0.145, 0);
-        nibGroup.add(slitMesh);
+        const clipBallTip = new THREE.Mesh(new THREE.SphereGeometry(0.022, 24, 20), goldMat);
+        clipBallTip.position.set(0, 3.155, 0.158);
+        clipBallTip.scale.set(1.05, 1.12, 0.88);
+        clipGroup.add(clipBallTip);
+        penTiltGroup.add(clipGroup);
 
-        const nibBaseBand = new THREE.Mesh(new THREE.BoxGeometry(0.162, 0.024, 0.03), goldMat);
-        nibBaseBand.position.set(0, 0.54, 0);
-        nibGroup.add(nibBaseBand);
-        penTiltGroup.add(nibGroup);
-
-        // 3. Ribbed Ebonite Feed
-        const feedGroup = new THREE.Group();
-        const feedCore = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.018, 0.52, 16), eboniteMat);
-        feedCore.position.set(0, 0.36, -0.028);
-        feedGroup.add(feedCore);
-
-        for (let i = 0; i < 8; i++) {
-          const fin = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.056 - i * 0.003, 0.056 - i * 0.003, 0.012, 16),
-            eboniteMat
-          );
-          fin.position.set(0, 0.55 - i * 0.042, -0.028);
-          feedGroup.add(fin);
-        }
-        penTiltGroup.add(feedGroup);
-
-        // 4. Concave Obsidian Grip Section + Gold Collars
-        const sectionPts = [
-          new THREE.Vector2(0.082, 0.58),
-          new THREE.Vector2(0.112, 0.62),
-          new THREE.Vector2(0.104, 0.78),
-          new THREE.Vector2(0.094, 0.94),
-          new THREE.Vector2(0.106, 1.12),
-          new THREE.Vector2(0.122, 1.25)
-        ];
-        penTiltGroup.add(new THREE.Mesh(new THREE.LatheGeometry(sectionPts, 32), gripMat));
-
-        const frontCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.108, 0.042, 32), goldMat);
-        frontCollar.position.set(0, 0.61, 0);
-        penTiltGroup.add(frontCollar);
-
-        const midCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.132, 0.126, 0.055, 32), goldMat);
-        midCollar.position.set(0, 1.26, 0);
-        penTiltGroup.add(midCollar);
-
-        // 5. Tapered Cobalt-Obsidian Lacquered Barrel + Gold Finial
-        const barrelPts = [
-          new THREE.Vector2(0.126, 1.28),
-          new THREE.Vector2(0.145, 1.55),
-          new THREE.Vector2(0.156, 2.15),
-          new THREE.Vector2(0.154, 2.85),
-          new THREE.Vector2(0.142, 3.45),
-          new THREE.Vector2(0.122, 3.92),
-          new THREE.Vector2(0.106, 4.08)
-        ];
-        penTiltGroup.add(new THREE.Mesh(new THREE.LatheGeometry(barrelPts, 36), lacquerMat));
-
-        const endGoldRing = new THREE.Mesh(new THREE.CylinderGeometry(0.109, 0.104, 0.045, 32), goldMat);
-        endGoldRing.position.set(0, 4.09, 0);
-        penTiltGroup.add(endGoldRing);
-
-        const finialPts = [
-          new THREE.Vector2(0.104, 4.11),
-          new THREE.Vector2(0.092, 4.20),
-          new THREE.Vector2(0.052, 4.27),
-          new THREE.Vector2(0.001, 4.29)
-        ];
-        penTiltGroup.add(new THREE.Mesh(new THREE.LatheGeometry(finialPts, 32), goldMat));
+        penTiltGroup.traverse((child) => {
+          if (child.isMesh) {
+            child.castShadow = true;
+            child.receiveShadow = true;
+          }
+        });
 
         const penScale = window.innerWidth < 768 ? 0.65 : 0.92;
         penTiltGroup.scale.setScalar(penScale);
@@ -5951,11 +6410,16 @@
               const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
               mats.forEach((m) => {
                 if (m.map) m.map.dispose();
+                if (m.bumpMap) m.bumpMap.dispose();
                 if (m.roughnessMap) m.roughnessMap.dispose();
                 m.dispose();
               });
             }
           });
+        }
+        if (envMapRT) {
+          envMapRT.dispose();
+          envMapRT = null;
         }
         if (renderer) {
           renderer.dispose();
@@ -5965,6 +6429,7 @@
         camera = null;
         penRoot = null;
         penTiltGroup = null;
+        nibFill = null;
         shadowGroup = null;
         shadowUmbra = null;
         shadowPenumbra = null;
@@ -5981,30 +6446,65 @@
             antialias: true,
             powerPreference: 'high-performance'
           });
-          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
           renderer.setSize(window.innerWidth, window.innerHeight, false);
           renderer.outputEncoding = THREE.sRGBEncoding;
           renderer.toneMapping = THREE.ACESFilmicToneMapping;
-          renderer.toneMappingExposure = 1.15;
+          renderer.toneMappingExposure = 1.02;
+          renderer.shadowMap.enabled = true;
+          renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
           scene = new THREE.Scene();
+          envMapRT = createStudioEnvMap(renderer);
+          scene.environment = envMapRT.texture;
+
           camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 100);
           camera.position.set(0, 0, 14);
           updateViewPlane();
 
-          scene.add(new THREE.HemisphereLight(0xFAF9F7, 0xD6D0C4, 0.95));
+          // Subtle ambient bounce so shadows stay rich
+          scene.add(new THREE.HemisphereLight(0xF6F8FF, 0xCFC8BC, 0.45));
 
-          const keyLight = new THREE.DirectionalLight(0xFFF3DC, 1.5);
+          // 1. Warm Key Light with crisp 2048x2048 soft shadow
+          const keyLight = new THREE.DirectionalLight(0xFFF1D6, 1.85);
           keyLight.position.set(4.5, 6.5, 9.0);
+          keyLight.castShadow = true;
+          keyLight.shadow.mapSize.width = 2048;
+          keyLight.shadow.mapSize.height = 2048;
+          keyLight.shadow.camera.near = 1.0;
+          keyLight.shadow.camera.far = 25.0;
+          const shadowFrustum = 9.5;
+          keyLight.shadow.camera.left = -shadowFrustum;
+          keyLight.shadow.camera.right = shadowFrustum;
+          keyLight.shadow.camera.top = shadowFrustum;
+          keyLight.shadow.camera.bottom = -shadowFrustum;
+          keyLight.shadow.bias = -0.0004;
+          keyLight.shadow.normalBias = 0.015;
           scene.add(keyLight);
 
-          const rimLight = new THREE.DirectionalLight(0xA5C8FF, 1.15);
-          rimLight.position.set(-5.5, -2.0, 6.5);
+          // 2. Cool Fill / Bounce Light
+          const fillLight = new THREE.DirectionalLight(0x9EC2FF, 0.75);
+          fillLight.position.set(-6.0, 2.5, 6.0);
+          scene.add(fillLight);
+
+          // 3. Crisp Rim Light to sculpt barrel & gold trim silhouettes
+          const rimLight = new THREE.DirectionalLight(0xD8E8FF, 1.25);
+          rimLight.position.set(-5.0, -2.0, -4.0);
           scene.add(rimLight);
 
-          const nibFill = new THREE.PointLight(0xFFE6B8, 0.8, 16);
-          nibFill.position.set(1.5, -1.5, 5.0);
+          // Subtle warm nib accent
+          nibFill = new THREE.PointLight(0xFFE6B8, 0.45, 14);
+          nibFill.position.set(1.5, -1.5, 4.5);
           scene.add(nibFill);
+
+          // Paper shadow receiver plane
+          const shadowPlane = new THREE.Mesh(
+            new THREE.PlaneGeometry(36, 24),
+            new THREE.ShadowMaterial({ opacity: 0.22, color: 0x0a1026 })
+          );
+          shadowPlane.position.set(0, 0, -0.005);
+          shadowPlane.receiveShadow = true;
+          scene.add(shadowPlane);
 
           // Soft 3-layer paper contact shadow directly beneath the nib
           shadowGroup = new THREE.Group();
@@ -6057,7 +6557,13 @@
 
       // Animation Loop: 3D pen rides exact tip of scroll ink path OR freehand cursor
       const smoothWorld = new THREE.Vector3(2.5, -0.5, 0);
+      let currentTiltX = 0.68;
+      let currentTiltY = 0.14;
       let currentTiltZ = -0.44;
+      let currentPenZ = 0.06;
+      let lastAnimTime = performance.now();
+      let prevNibWorldX = smoothWorld.x;
+      let prevNibWorldY = smoothWorld.y;
 
       function getActiveWritingNibPoint(z, p) {
         if (z && z.charBoxes && z.charBoxes.length) {
@@ -6118,10 +6624,23 @@
 
       function animate() {
         requestAnimationFrame(animate);
+        const nowMs = performance.now();
+        const dt = Math.min(0.05, Math.max(0.001, (nowMs - lastAnimTime) / 1000));
+        lastAnimTime = nowMs;
+
         if (needsScrollSync) {
           needsScrollSync = false;
-          updateScrollInk();
+          updateScrollInk(false);
         }
+
+        // Smoothly advance scroll ink length so letters draw stroke-by-stroke at a deliberate handwriting pace
+        if (Math.abs(targetDrawLength - currentDrawLength) > 0.2) {
+          const inkK = isWritingNow ? 3.8 : 7.2;
+          const inkAlpha = 1 - Math.exp(-inkK * dt);
+          const nextLen = currentDrawLength + (targetDrawLength - currentDrawLength) * inkAlpha;
+          applyScrollInkLength(Math.abs(targetDrawLength - nextLen) <= 0.2 ? targetDrawLength : nextLen);
+        }
+
         if (!webglReady || !renderer || !scene || !camera || !penRoot) return;
 
         let targetVx = window.innerWidth * 0.7;
@@ -6156,7 +6675,7 @@
           if (window.scrollY >= 10 || isFreehandDrawing) {
             completeHeroIntro();
           } else {
-            const elapsed = (performance.now() - heroIntroStart) / 4800;
+            const elapsed = (nowMs - heroIntroStart) / 7800;
             if (elapsed < 1) {
               if (elapsed < 0.16) {
                 // Phase 1: Write "hi, i'm naveen" character by character
@@ -6263,17 +6782,52 @@
         }
 
         const targetWorld = screenToWorld(targetVx, targetVy);
-        smoothWorld.lerp(targetWorld, !heroIntroDone ? 0.94 : (isFreehandDrawing ? 0.42 : (isWritingNow ? 0.38 : 0.18)));
-        penRoot.position.set(smoothWorld.x, smoothWorld.y, desiredPenZ);
+        const posK = !heroIntroDone ? 18.0 : (isFreehandDrawing ? 16.0 : (isWritingNow ? 10.5 : 7.2));
+        const posAlpha = 1 - Math.exp(-posK * dt);
+        smoothWorld.lerp(targetWorld, posAlpha);
 
-        currentTiltZ = THREE.MathUtils.lerp(currentTiltZ, desiredTiltZ, 0.16);
+        const isActivelyWriting = !heroIntroDone || isFreehandDrawing || isWritingNow || Math.abs(targetDrawLength - currentDrawLength) > 0.5;
+        if (!isActivelyWriting && desiredPenZ <= 0.06) {
+          desiredPenZ = 0.18;
+        }
+
+        const zK = desiredPenZ > 0.2 ? 12.0 : 7.5;
+        const zAlpha = 1 - Math.exp(-zK * dt);
+        currentPenZ = THREE.MathUtils.lerp(currentPenZ, desiredPenZ, zAlpha);
+        penRoot.position.set(smoothWorld.x, smoothWorld.y, currentPenZ);
+
+        // Velocity-driven wrist-tilt + pen-on-paper scratch audio
+        const dWorldX = smoothWorld.x - prevNibWorldX;
+        const dWorldY = smoothWorld.y - prevNibWorldY;
+        prevNibWorldX = smoothWorld.x;
+        prevNibWorldY = smoothWorld.y;
+
+        const vxWorld = dWorldX / dt;
+        const vyWorld = dWorldY / dt;
+        const desiredTiltX = 0.68 + THREE.MathUtils.clamp(-vyWorld * 0.010, -0.08, 0.08);
+        const desiredTiltY = 0.14 + THREE.MathUtils.clamp(vxWorld * 0.012, -0.09, 0.09);
+
+        const tiltAlpha = 1 - Math.exp(-7.0 * dt);
+        currentTiltX = THREE.MathUtils.lerp(currentTiltX, desiredTiltX, tiltAlpha);
+        currentTiltY = THREE.MathUtils.lerp(currentTiltY, desiredTiltY, tiltAlpha);
+        currentTiltZ = THREE.MathUtils.lerp(currentTiltZ, desiredTiltZ, tiltAlpha);
         if (penTiltGroup) {
-          penTiltGroup.rotation.z = currentTiltZ;
+          penTiltGroup.rotation.set(currentTiltX, currentTiltY, currentTiltZ);
         }
 
         if (shadowGroup) {
           shadowGroup.position.set(smoothWorld.x + 0.04, smoothWorld.y - 0.04, 0.01);
           shadowGroup.rotation.z = currentTiltZ * 0.4;
+        }
+
+        const pxPerWorld = window.innerWidth / Math.max(0.01, viewWidthAtZero);
+        const penSpeedPx = (Math.hypot(dWorldX, dWorldY) * pxPerWorld) / dt;
+        const isPenOnPaper = currentPenZ < 0.14 && isActivelyWriting;
+        updatePenScratchAudio(penSpeedPx, isPenOnPaper);
+
+        if (nibFill) {
+          const targetNibIntensity = isPenOnPaper ? 0.62 : 0.42;
+          nibFill.intensity = THREE.MathUtils.lerp(nibFill.intensity, targetNibIntensity, 1 - Math.exp(-8.0 * dt));
         }
 
         renderer.render(scene, camera);
