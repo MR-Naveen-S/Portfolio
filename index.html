@@ -3021,6 +3021,352 @@
         font-size: 0.6rem;
       }
     }
+
+    /* =========================================================================
+       CERTIFICATES & ACHIEVEMENTS ARCHIVE (INK & PAPER FOLIO)
+       ========================================================================= */
+    .certs-archive {
+      margin-top: 38px;
+      padding: 28px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(22, 34, 91, 0.14);
+      border-radius: 16px;
+      box-shadow: 0 14px 36px rgba(17, 17, 26, 0.05);
+      backdrop-filter: blur(8px);
+    }
+
+    .certs-archive-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px dashed rgba(22, 34, 91, 0.18);
+    }
+
+    .certs-archive-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      font-weight: 700;
+      color: var(--ink-black);
+      margin: 0;
+    }
+
+    .certs-archive-sub {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      margin-top: 4px;
+    }
+
+    .certs-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+
+    .certs-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cert-filter-btn {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.03em;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(22, 34, 91, 0.18);
+      background: rgba(250, 249, 247, 0.9);
+      color: var(--ink-black);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cert-filter-btn:hover {
+      border-color: var(--ink-cobalt);
+      color: var(--ink-cobalt);
+    }
+
+    .cert-filter-btn.is-active {
+      background: var(--ink-cobalt);
+      border-color: var(--ink-cobalt);
+      color: #faf9f7;
+      box-shadow: 0 6px 16px rgba(22, 34, 91, 0.18);
+    }
+
+    .certs-search-wrap {
+      position: relative;
+      min-width: 220px;
+      flex: 0 1 260px;
+    }
+
+    .certs-search {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(22, 34, 91, 0.2);
+      background: #faf9f7;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-black);
+      outline: none;
+    }
+
+    .certs-search:focus {
+      border-color: var(--ink-cobalt);
+      box-shadow: 0 0 0 3px rgba(22, 34, 91, 0.08);
+    }
+
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 18px;
+    }
+
+    .cert-card {
+      background: #ffffff;
+      border: 1px solid rgba(22, 34, 91, 0.13);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+
+    .cert-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--ink-cobalt);
+      box-shadow: 0 14px 28px rgba(22, 34, 91, 0.11);
+    }
+
+    .cert-thumb-wrap {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #f2efe9;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(22, 34, 91, 0.08);
+    }
+
+    .cert-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cert-card:hover .cert-thumb-wrap img {
+      transform: scale(1.04);
+    }
+
+    .cert-pdf-folio {
+      width: 100%;
+      height: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #fbfaf7 0%, #f1ede3 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .cert-pdf-folio::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px dashed rgba(184, 134, 11, 0.38);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    .cert-pdf-stamp {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      color: #8a6407;
+      background: rgba(184, 134, 11, 0.12);
+      border: 1px solid rgba(184, 134, 11, 0.3);
+      padding: 2px 7px;
+      border-radius: 4px;
+      align-self: flex-start;
+    }
+
+    .cert-pdf-issuer {
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink-cobalt);
+      line-height: 1.25;
+      z-index: 1;
+    }
+
+    .cert-hover-pill {
+      position: absolute;
+      inset: 0;
+      background: rgba(16, 23, 54, 0.52);
+      color: #faf9f7;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .cert-card:hover .cert-hover-pill {
+      opacity: 1;
+    }
+
+    .cert-body {
+      padding: 13px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .cert-issuer-tag {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-cobalt);
+      font-weight: 600;
+    }
+
+    .cert-title {
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink-black);
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    .cert-foot {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+    }
+
+    .cert-view-cta {
+      color: var(--ink-cobalt);
+      font-weight: 600;
+    }
+
+    .certs-more-wrap {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .certs-more-btn {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--ink-cobalt);
+      background: transparent;
+      color: var(--ink-cobalt);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .certs-more-btn:hover {
+      background: var(--ink-cobalt);
+      color: #faf9f7;
+    }
+
+    /* Certificate Lightbox Modal */
+    .cert-modal-card {
+      max-width: 920px;
+      width: 95vw;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 22px 24px;
+    }
+
+    .cert-modal-stage {
+      width: 100%;
+      height: min(62vh, 540px);
+      background: #f4f1ea;
+      border: 1px solid rgba(22, 34, 91, 0.14);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cert-modal-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .cert-modal-stage iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #ffffff;
+    }
+
+    .cert-modal-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cert-nav-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .cert-nav-btn {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(22, 34, 91, 0.2);
+      background: #faf9f7;
+      color: var(--ink-black);
+      cursor: pointer;
+    }
+
+    .cert-nav-btn:hover {
+      border-color: var(--ink-cobalt);
+      color: var(--ink-cobalt);
+    }
+
+    @media (max-width: 640px) {
+      .certs-archive {
+        padding: 18px 14px;
+      }
+      .certs-search-wrap {
+        width: 100%;
+        flex: 1 1 100%;
+      }
+    }
   </style>
 </head>
 <body>
@@ -3045,13 +3391,10 @@
         <li><a href="#work" data-nav="work">Work</a></li>
         <li><a href="#desk" data-nav="desk">Skills</a></li>
         <li><a href="#patents" data-nav="patents">Patents</a></li>
+        <li><a href="#certificates" data-nav="certificates">Certificates</a></li>
         <li><a href="#contact" data-nav="contact">Contact</a></li>
       </ul>
       <div class="nav-actions">
-        <span class="nav-status-pill" title="Sulur, Tamil Nadu (IST)">
-          <span class="nav-status-dot" aria-hidden="true"></span>
-          <span id="nav-ist-clock">Sulur · IST</span>
-        </span>
         <button type="button" class="nav-icon-btn" id="cmdk-open-btn" title="Open Command Palette (Ctrl/Cmd + K)">⌘K</button>
         <button type="button" class="nav-icon-btn" id="sfx-toggle-btn" aria-pressed="false" title="Toggle tactile UI audio">SFX</button>
         <a href="#contact" class="nav-cta">Let's talk ↗</a>
@@ -3612,12 +3955,51 @@
       </div>
     </section>
 
+    <!-- 6B. CERTIFICATES & ACHIEVEMENTS -->
+    <section id="certificates">
+      <div class="container">
+        <span class="eyebrow pen-subtopic" data-pen-sub="certificates">06 // Verified Credentials</span>
+        <h2 class="brush-title" data-pen-title="certificates">Credentials I've earned.</h2>
+
+        <div class="certs-archive" id="certs-archive">
+          <div class="certs-archive-head">
+            <div>
+              <h3 class="certs-archive-title">Verified Certificates &amp; Achievements Archive</h3>
+              <p class="certs-archive-sub">43 UNIQUE CREDENTIALS · INFOSYS SPRINGBOARD · AWS · NPTEL · MATHWORKS · CELONIS · IEEE · COMPETITIONS</p>
+            </div>
+            <span class="certs-ledger-tag" id="certs-count-pill">43 / 43 SHOWN</span>
+          </div>
+
+          <div class="certs-toolbar">
+            <div class="certs-filters" id="certs-filters" role="tablist" aria-label="Filter certificates by category">
+              <button type="button" class="cert-filter-btn is-active" data-cat="All">All (43)</button>
+              <button type="button" class="cert-filter-btn" data-cat="Internships & Cloud">Internships &amp; Cloud (6)</button>
+              <button type="button" class="cert-filter-btn" data-cat="AI & Data Science">AI &amp; Data (4)</button>
+              <button type="button" class="cert-filter-btn" data-cat="Power BI & Analytics">Power BI &amp; BI (9)</button>
+              <button type="button" class="cert-filter-btn" data-cat="Web & Software">Web &amp; Software (7)</button>
+              <button type="button" class="cert-filter-btn" data-cat="MATLAB & Engineering">MATLAB &amp; Eng (5)</button>
+              <button type="button" class="cert-filter-btn" data-cat="Competitions & Honors">Honors &amp; Events (12)</button>
+            </div>
+            <div class="certs-search-wrap">
+              <input type="search" class="certs-search" id="certs-search" placeholder="Search title or issuer..." aria-label="Search certificates" />
+            </div>
+          </div>
+
+          <div class="certs-grid" id="certs-grid"></div>
+
+          <div class="certs-more-wrap" id="certs-more-wrap">
+            <button type="button" class="certs-more-btn" id="certs-more-btn">Show All 43 Credentials ▾</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 7. CONTACT & WAX SEAL -->
     <section id="contact">
       <div class="container">
         <div class="contact-stage">
           <div class="contact-center">
-            <span class="eyebrow pen-subtopic" data-pen-sub="contact">06 // Direct Dispatch</span>
+            <span class="eyebrow pen-subtopic" data-pen-sub="contact">07 // Direct Dispatch</span>
             <h2 class="brush-title contact-headline" data-pen-title="contact">Let's build something people want to use.</h2>
 
             <div class="say-hi-wrap">
@@ -3680,6 +4062,25 @@
       </div>
     </section>
   </main>
+
+  <!-- Certificate Lightbox Modal -->
+  <div class="modal-backdrop" id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
+    <div class="modal-card cert-modal-card">
+      <button type="button" class="modal-close" id="cert-modal-close" aria-label="Close certificate preview">✕</button>
+      <div>
+        <span class="work-badge badge-cobalt" id="cert-modal-issuer">ISSUER</span>
+        <h3 class="modal-title" id="cert-modal-title" style="margin-top:6px;">Certificate Title</h3>
+      </div>
+      <div class="cert-modal-stage" id="cert-modal-stage"></div>
+      <div class="cert-modal-nav">
+        <div class="cert-nav-group">
+          <button type="button" class="cert-nav-btn" id="cert-prev-btn">← Previous</button>
+          <button type="button" class="cert-nav-btn" id="cert-next-btn">Next →</button>
+        </div>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="modal-github-btn" id="cert-open-raw">Open Full Document ↗</a>
+      </div>
+    </div>
+  </div>
 
   <!-- Case Study Modal -->
   <div class="modal-backdrop" id="case-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -4997,7 +5398,7 @@
           },
           { rootMargin: '-35% 0px -50% 0px' }
         );
-        ['about', 'journey', 'work', 'desk', 'patents', 'contact'].forEach((id) => {
+        ['about', 'journey', 'work', 'desk', 'patents', 'certificates', 'contact'].forEach((id) => {
           const el = document.getElementById(id);
           if (el) secObs.observe(el);
         });
@@ -5419,8 +5820,11 @@
         const patentsSubBox = getElBox('[data-pen-sub="patents"]', leftMargin + 20, docW * 0.35, getTop('patents', 3600) + 72);
         const patentsBox = getElBox('#patents .brush-title', leftMargin + 20, docW * 0.55, getTop('patents', 3600) + 120);
 
-        const contactSubBox = getElBox('[data-pen-sub="contact"]', docW * 0.35, docW * 0.55, getTop('contact', 4200) + 72);
-        const contactBox = getElBox('#contact .brush-title', docW * 0.3, docW * 0.7, getTop('contact', 4200) + 120);
+        const certificatesSubBox = getElBox('[data-pen-sub="certificates"]', leftMargin + 20, docW * 0.35, getTop('certificates', 4050) + 72);
+        const certificatesBox = getElBox('#certificates .brush-title', leftMargin + 20, docW * 0.55, getTop('certificates', 4050) + 120);
+
+        const contactSubBox = getElBox('[data-pen-sub="contact"]', docW * 0.35, docW * 0.55, getTop('contact', 4800) + 72);
+        const contactBox = getElBox('#contact .brush-title', docW * 0.3, docW * 0.7, getTop('contact', 4800) + 120);
 
         const deskEl = document.getElementById('desk-clothesline');
         const deskRect = deskEl ? deskEl.getBoundingClientRect() : { top: 3050, left: 80, right: docW - 80 };
@@ -5643,13 +6047,21 @@
         const patentsSeg = pushWriteSection('patents', patentsSubBox, patentsBox, 'left', leftMargin, patentsEntryY);
         const patentsRightEdge = certsRect ? Math.min(docW - 8, Math.max(rightMargin, certsRect.right + window.scrollX + 22)) : rightMargin;
         const patentsExitY = patentsBox.y + 28;
-        const contactEntryY = contactSubBox.top - 56;
+        const certificatesEntryY = certificatesSubBox.top - 56;
         const [pt1x, pt1y] = smoothCp1(26, 1, 0);
         pushC(pt1x, pt1y, patentsRightEdge - 16, Math.max(patentsBox.y + 4, patentsExitY - 14), patentsRightEdge, patentsExitY);
-        pushCurvyMarginTravel(patentsRightEdge, patentsExitY, patentsRightEdge, contactEntryY, 'right');
+        pushCurvyMarginTravel(patentsRightEdge, patentsExitY, patentsRightEdge, certificatesEntryY, 'right');
 
-        // 6. CONTACT (from RIGHT -> write subtopic + title -> loop around say hi to naveen)
-        const contactSeg = pushWriteSection('contact', contactSubBox, contactBox, 'right', patentsRightEdge, contactEntryY);
+        // 6. CERTIFICATES (from RIGHT -> write subtopic + title -> glide to LEFT MARGIN above #contact)
+        const certificatesSeg = pushWriteSection('certificates', certificatesSubBox, certificatesBox, 'right', patentsRightEdge, certificatesEntryY);
+        const certificatesExitY = certificatesBox.y + 28;
+        const contactEntryY = contactSubBox.top - 56;
+        const [cr1x, cr1y] = smoothCp1(28, -1, 0.2);
+        pushC(cr1x, cr1y, leftMargin + 14, Math.max(certificatesBox.y + 4, certificatesExitY - 16), leftMargin, certificatesExitY);
+        pushCurvyMarginTravel(leftMargin, certificatesExitY, leftMargin, contactEntryY, 'left');
+
+        // 7. CONTACT (from LEFT -> write subtopic + title -> loop around say hi to naveen)
+        const contactSeg = pushWriteSection('contact', contactSubBox, contactBox, 'left', leftMargin, contactEntryY);
         const ctaEl = document.getElementById('contact-cta');
         const ctaRect = ctaEl ? ctaEl.getBoundingClientRect() : null;
         const ctaCx = ctaRect ? ctaRect.left + window.scrollX + ctaRect.width * 0.5 : docW * 0.45;
@@ -5695,6 +6107,9 @@
 
           { scrollY: targetScrollFor(patentsSubBox.y, 0.74), s: patentsSeg.sSubStart },
           { scrollY: targetScrollFor(patentsBox.y, 0.34), s: patentsSeg.sTitleEnd },
+
+          { scrollY: targetScrollFor(certificatesSubBox.y, 0.74), s: certificatesSeg.sSubStart },
+          { scrollY: targetScrollFor(certificatesBox.y, 0.34), s: certificatesSeg.sTitleEnd },
 
           { scrollY: Math.min(maxScroll * 0.90, targetScrollFor(contactSubBox.y, 0.74)), s: contactSeg.sSubStart },
           { scrollY: Math.min(maxScroll * 0.95, targetScrollFor(contactBox.y, 0.44)), s: contactSeg.sTitleEnd },
@@ -6832,6 +7247,201 @@
 
         renderer.render(scene, camera);
       }
+
+      // =========================================================================
+      // 6B. CERTIFICATES & ACHIEVEMENTS ARCHIVE (43 UNIQUE CREDENTIALS)
+      // =========================================================================
+      const CERTIFICATES = [
+        // Internships & Cloud (6)
+        { title: 'Infosys Springboard Internship 7.0', issuer: 'Infosys Springboard', category: 'Internships & Cloud', img: 'certs/infosys-intern-certificate.jpg', raw: 'certs/infosys-intern-certificate.pdf' },
+        { title: 'CodSoft Internship Offer Letter', issuer: 'CodSoft', category: 'Internships & Cloud', img: 'certs/codsoft-internship-offer-letter.jpg', raw: 'certs/codsoft-internship-offer-letter.jpg' },
+        { title: 'AWS Cloud Practitioner', issuer: 'Amazon Web Services', category: 'Internships & Cloud', img: 'certs/aws-cloud-practitioner-24cs131-naveen-s-certificate.jpg', raw: 'certs/aws-cloud-practitioner-24cs131-naveen-s-certificate.pdf' },
+        { title: 'AWS AI Foundations', issuer: 'Amazon Web Services', category: 'Internships & Cloud', img: 'certs/aws-ai-certificate.jpg', raw: 'certs/aws-ai-certificate.pdf' },
+        { title: 'Cloud Technologies', issuer: 'Infosys Springboard', category: 'Internships & Cloud', img: 'certs/cloud-technologies-infosys-certificate.jpg', raw: 'certs/cloud-technologies-infosys-certificate.pdf' },
+        { title: 'Cyber-Smart Awareness Program', issuer: 'Cyber Security Initiative', category: 'Internships & Cloud', img: 'certs/cyber-smart.jpg', raw: 'certs/cyber-smart.jpg' },
+
+        // AI & Data Science (4)
+        { title: 'Data Science Foundations', issuer: 'Infosys Springboard', category: 'AI & Data Science', img: 'certs/data-science-infosys-certificate.jpg', raw: 'certs/data-science-infosys-certificate.pdf' },
+        { title: 'Big Data Analytics', issuer: 'Infosys Springboard', category: 'AI & Data Science', img: 'certs/big-data-infosys-certificate.jpg', raw: 'certs/big-data-infosys-certificate.pdf' },
+        { title: 'Celonis Process Mining Foundations', issuer: 'Celonis Academy', category: 'AI & Data Science', img: 'certs/celonis-foundation-certificate.jpg', raw: 'certs/celonis-foundation-certificate.jpg' },
+        { title: 'StudAI Technical Workshop', issuer: 'StudAI', category: 'AI & Data Science', img: 'certs/studai-workshop.jpg', raw: 'certs/studai-workshop.jpg' },
+
+        // Power BI & Analytics (9)
+        { title: '21 Days Power BI MasterClass', issuer: 'NoviTech R&D Pvt Ltd', category: 'Power BI & Analytics', img: 'certs/novitech-powerbi-certificate.jpg', raw: 'certs/novitech-powerbi-certificate.jpg' },
+        { title: 'Hands-On Data Visualisation with Power BI', issuer: 'Infosys Springboard', category: 'Power BI & Analytics', img: 'certs/hands-0n-data-visualisation-with-power-bi-infosys-certificate.jpg', raw: 'certs/hands-0n-data-visualisation-with-power-bi-infosys-certificate.pdf' },
+        { title: 'Learning Microsoft Power BI', issuer: 'Infosys Springboard', category: 'Power BI & Analytics', img: 'certs/learning-microsoft-powerbi-infosys-certificate.jpg', raw: 'certs/learning-microsoft-powerbi-infosys-certificate.pdf' },
+        { title: 'Power BI for Business Professionals', issuer: 'Infosys Springboard', category: 'Power BI & Analytics', img: 'certs/power-bi-for-business-professionals-infosys-certificate.jpg', raw: 'certs/power-bi-for-business-professionals-infosys-certificate.pdf' },
+        { title: 'Power BI Training', issuer: 'Infosys Springboard', category: 'Power BI & Analytics', img: 'certs/power-bi-training-infosys-certificate.jpg', raw: 'certs/power-bi-training-infosys-certificate.pdf' },
+        { title: 'Introduction to Business Intelligence', issuer: 'Infosys Springboard', category: 'Power BI & Analytics', img: 'certs/introduction-to-business-intelligence-infosys-certificate.jpg', raw: 'certs/introduction-to-business-intelligence-infosys-certificate.pdf' },
+        { title: 'MultiDimensional Data Modeling', issuer: 'Infosys Springboard', category: 'Power BI & Analytics', img: 'certs/multidimensional-data-modeling-infosys-certificate.jpg', raw: 'certs/multidimensional-data-modeling-infosys-certificate.pdf' },
+        { title: 'Introduction to ER Modeling', issuer: 'Infosys Springboard', category: 'Power BI & Analytics', img: 'certs/introduction-to-er-modeling-infosys-certificate.jpg', raw: 'certs/introduction-to-er-modeling-infosys-certificate.pdf' },
+        { title: 'Microsoft Excel Analytics', issuer: 'Infosys Springboard', category: 'Power BI & Analytics', img: 'certs/excel-infosys-certificate.jpg', raw: 'certs/excel-infosys-certificate.pdf' },
+
+        // Web & Software (7)
+        { title: 'JavaScript Programming', issuer: 'Infosys Springboard', category: 'Web & Software', img: 'certs/javascript-infosys-certificate.jpg', raw: 'certs/javascript-infosys-certificate.pdf' },
+        { title: 'HTML5 Web Development', issuer: 'Infosys Springboard', category: 'Web & Software', img: 'certs/html5-infosys-certificate.jpg', raw: 'certs/html5-infosys-certificate.pdf' },
+        { title: 'CSS3 Styling & Layout', issuer: 'Infosys Springboard', category: 'Web & Software', img: 'certs/css3-infosys-certificate.jpg', raw: 'certs/css3-infosys-certificate.pdf' },
+        { title: 'Software Engineering & Agile Development', issuer: 'Infosys Springboard', category: 'Web & Software', img: 'certs/software-engineering-and-agile-software-development-infosys-certificate.jpg', raw: 'certs/software-engineering-and-agile-software-development-infosys-certificate.pdf' },
+        { title: 'Agile Scrum in Practice', issuer: 'Infosys Springboard', category: 'Web & Software', img: 'certs/agile-scrum-in-practice-infosys-certicate.jpg', raw: 'certs/agile-scrum-in-practice-infosys-certicate.pdf' },
+        { title: 'Java Programming Certification', issuer: 'Codetantra', category: 'Web & Software', img: 'certs/codetantra-java-programming.jpg', raw: 'certs/codetantra-java-programming.pdf' },
+        { title: 'Adobe Creative Participation', issuer: 'Adobe', category: 'Web & Software', img: 'certs/adobe-participation-certificate.jpg', raw: 'certs/adobe-participation-certificate.pdf' },
+
+        // MATLAB & Engineering (5)
+        { title: 'NPTEL Industry 4.0 & IIoT (Elite)', issuer: 'NPTEL · IIT', category: 'MATLAB & Engineering', img: 'certs/nptel-certificate.jpg', raw: 'certs/nptel-certificate.jpg' },
+        { title: 'MATLAB App Building Onramp', issuer: 'MathWorks', category: 'MATLAB & Engineering', img: 'certs/matlab-app-building-onramp.jpg', raw: 'certs/matlab-app-building-onramp.jpg' },
+        { title: 'MATLAB Onramp', issuer: 'MathWorks', category: 'MATLAB & Engineering', img: 'certs/matlab-onramp.jpg', raw: 'certs/matlab-onramp.jpg' },
+        { title: 'MATLAB Time Frequency Analysis', issuer: 'MathWorks', category: 'MATLAB & Engineering', img: 'certs/matlab-time-frequency-analysis.jpg', raw: 'certs/matlab-time-frequency-analysis.jpg' },
+        { title: 'IEEE Technical Workshop', issuer: 'IEEE', category: 'MATLAB & Engineering', img: 'certs/iee-workshop.jpg', raw: 'certs/iee-workshop.jpg' },
+
+        // Competitions & Honors (12)
+        { title: 'InnovSense 25 Innovation Event', issuer: 'InnovSense', category: 'Competitions & Honors', img: 'certs/innovsence-25.jpg', raw: 'certs/innovsence-25.jpg' },
+        { title: 'Medicinik 25 — Karpagam College', issuer: 'Karpagam College', category: 'Competitions & Honors', img: 'certs/medicinik-25-karpagam-college.jpg', raw: 'certs/medicinik-25-karpagam-college.jpg' },
+        { title: 'Mooshika Race Competition', issuer: 'Collegiate Event', category: 'Competitions & Honors', img: 'certs/mooshika-race.jpg', raw: 'certs/mooshika-race.jpg' },
+        { title: 'Civic Policy Event', issuer: 'Civic Policy Forum', category: 'Competitions & Honors', img: 'certs/civic-policy-event-certificate.jpg', raw: 'certs/civic-policy-event-certificate.jpg' },
+        { title: 'UN SDG Impact Certificate', issuer: 'SDG Initiative', category: 'Competitions & Honors', img: 'certs/sdg-certificate.jpg', raw: 'certs/sdg-certificate.jpg' },
+        { title: 'World Record — Drug Free Tamilnadu', issuer: 'World Record Event', category: 'Competitions & Honors', img: 'certs/world-record-drug-free-tamilnadu.jpg', raw: 'certs/world-record-drug-free-tamilnadu.jpg' },
+        { title: 'Student Development Program', issuer: 'KPRIET', category: 'Competitions & Honors', img: 'certs/student-development-program-certificate.jpg', raw: 'certs/student-development-program-certificate.jpg' },
+        { title: 'Srinivasa Ramanujan Mathematics (Level 1)', issuer: 'Mathematics Competition', category: 'Competitions & Honors', img: 'certs/srinivasa-ramanujan-mathematics-competition-level-1.jpg', raw: 'certs/srinivasa-ramanujan-mathematics-competition-level-1.jpg' },
+        { title: 'Srinivasa Ramanujan Mathematics (Level 2)', issuer: 'Mathematics Competition', category: 'Competitions & Honors', img: 'certs/srinivasa-ramanujan-mathematics-competition-level-2.jpg', raw: 'certs/srinivasa-ramanujan-mathematics-competition-level-2.jpg' },
+        { title: 'Srinivasa Ramanujan Mathematics (Level 3)', issuer: 'Mathematics Competition', category: 'Competitions & Honors', img: 'certs/srinivasa-ramanujan-mathematics-competition-level-3.jpg', raw: 'certs/srinivasa-ramanujan-mathematics-competition-level-3.jpg' },
+        { title: 'Indian Art Fest', issuer: 'National Art Fest', category: 'Competitions & Honors', img: 'certs/indian-art-fest.jpg', raw: 'certs/indian-art-fest.jpg' },
+        { title: 'Khula Aasmaan Art Competition', issuer: 'Khula Aasmaan', category: 'Competitions & Honors', img: 'certs/khula-aasmaan-art-competition.jpg', raw: 'certs/khula-aasmaan-art-competition.jpg' },
+      ];
+
+      (function initCertificatesArchive() {
+        const gridEl = document.getElementById('certs-grid');
+        const filtersEl = document.getElementById('certs-filters');
+        const searchEl = document.getElementById('certs-search');
+        const countPill = document.getElementById('certs-count-pill');
+        const moreWrap = document.getElementById('certs-more-wrap');
+        const moreBtn = document.getElementById('certs-more-btn');
+        const modal = document.getElementById('cert-modal');
+        const modalTitle = document.getElementById('cert-modal-title');
+        const modalIssuer = document.getElementById('cert-modal-issuer');
+        const modalStage = document.getElementById('cert-modal-stage');
+        const modalRaw = document.getElementById('cert-open-raw');
+        const modalClose = document.getElementById('cert-modal-close');
+        const prevBtn = document.getElementById('cert-prev-btn');
+        const nextBtn = document.getElementById('cert-next-btn');
+
+        if (!gridEl) return;
+
+        let activeCat = 'All';
+        let searchQuery = '';
+        let showAll = false;
+        let currentFiltered = CERTIFICATES.slice();
+        let activeModalIdx = 0;
+
+        function getFiltered() {
+          const q = searchQuery.trim().toLowerCase();
+          return CERTIFICATES.filter((c) => {
+            const catOk = activeCat === 'All' || c.category === activeCat;
+            const qOk = !q || c.title.toLowerCase().includes(q) || c.issuer.toLowerCase().includes(q) || c.category.toLowerCase().includes(q);
+            return catOk && qOk;
+          });
+        }
+
+        function openCertModal(idx) {
+          if (!currentFiltered.length) return;
+          activeModalIdx = (idx + currentFiltered.length) % currentFiltered.length;
+          const cert = currentFiltered[activeModalIdx];
+          modalTitle.textContent = cert.title;
+          modalIssuer.textContent = `${cert.issuer} · ${cert.category}`;
+          modalRaw.href = cert.raw;
+          modalStage.innerHTML = `<img src="${cert.img}" alt="${cert.title}" />`;
+          modal.classList.add('is-open');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeCertModal() {
+          modal.classList.remove('is-open');
+          modalStage.innerHTML = '';
+          document.body.style.overflow = '';
+        }
+
+        function renderCerts() {
+          currentFiltered = getFiltered();
+          const isFiltering = activeCat !== 'All' || searchQuery.trim().length > 0;
+          const limit = (showAll || isFiltering) ? currentFiltered.length : Math.min(12, currentFiltered.length);
+          const visible = currentFiltered.slice(0, limit);
+
+          countPill.textContent = `${visible.length} / ${currentFiltered.length} SHOWN`;
+          if (isFiltering || currentFiltered.length <= 12) {
+            moreWrap.style.display = 'none';
+          } else {
+            moreWrap.style.display = 'flex';
+            moreBtn.textContent = showAll ? 'Show Curated Top 12 ▴' : `Show All ${currentFiltered.length} Credentials ▾`;
+          }
+
+          gridEl.innerHTML = '';
+          visible.forEach((cert, i) => {
+            const card = document.createElement('article');
+            card.className = 'cert-card';
+            card.tabIndex = 0;
+            card.setAttribute('role', 'button');
+            card.setAttribute('aria-label', `Preview ${cert.title} by ${cert.issuer}`);
+            card.innerHTML = `
+              <div class="cert-thumb-wrap">
+                <img src="${cert.img}" alt="${cert.title}" loading="lazy" />
+                <div class="cert-hover-pill">Expand Preview ↗</div>
+              </div>
+              <div class="cert-body">
+                <span class="cert-issuer-tag">${cert.issuer}</span>
+                <h4 class="cert-title">${cert.title}</h4>
+                <div class="cert-foot">
+                  <span>${cert.category}</span>
+                  <span class="cert-view-cta">Inspect ↗</span>
+                </div>
+              </div>`;
+            card.addEventListener('click', () => openCertModal(i));
+            card.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openCertModal(i);
+              }
+            });
+            gridEl.appendChild(card);
+          });
+
+          if (typeof buildScrollInkPath === 'function') {
+            setTimeout(buildScrollInkPath, 80);
+          }
+        }
+
+        filtersEl.addEventListener('click', (e) => {
+          const btn = e.target.closest('.cert-filter-btn');
+          if (!btn) return;
+          filtersEl.querySelectorAll('.cert-filter-btn').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          activeCat = btn.dataset.cat || 'All';
+          renderCerts();
+        });
+
+        searchEl.addEventListener('input', () => {
+          searchQuery = searchEl.value;
+          renderCerts();
+        });
+
+        moreBtn.addEventListener('click', () => {
+          showAll = !showAll;
+          renderCerts();
+        });
+
+        modalClose.addEventListener('click', closeCertModal);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeCertModal();
+        });
+        prevBtn.addEventListener('click', () => openCertModal(activeModalIdx - 1));
+        nextBtn.addEventListener('click', () => openCertModal(activeModalIdx + 1));
+        document.addEventListener('keydown', (e) => {
+          if (!modal.classList.contains('is-open')) return;
+          if (e.key === 'Escape') closeCertModal();
+          if (e.key === 'ArrowLeft') openCertModal(activeModalIdx - 1);
+          if (e.key === 'ArrowRight') openCertModal(activeModalIdx + 1);
+        });
+
+        renderCerts();
+      })();
 
       // =========================================================================
       // 7. LIFECYCLE: LOAD, SCROLL, RESIZE

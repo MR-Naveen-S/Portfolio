@@ -3021,6 +3021,352 @@
         font-size: 0.6rem;
       }
     }
+
+    /* =========================================================================
+       CERTIFICATES & ACHIEVEMENTS ARCHIVE (INK & PAPER FOLIO)
+       ========================================================================= */
+    .certs-archive {
+      margin-top: 38px;
+      padding: 28px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(22, 34, 91, 0.14);
+      border-radius: 16px;
+      box-shadow: 0 14px 36px rgba(17, 17, 26, 0.05);
+      backdrop-filter: blur(8px);
+    }
+
+    .certs-archive-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px dashed rgba(22, 34, 91, 0.18);
+    }
+
+    .certs-archive-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      font-weight: 700;
+      color: var(--ink-black);
+      margin: 0;
+    }
+
+    .certs-archive-sub {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      margin-top: 4px;
+    }
+
+    .certs-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+
+    .certs-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cert-filter-btn {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.03em;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(22, 34, 91, 0.18);
+      background: rgba(250, 249, 247, 0.9);
+      color: var(--ink-black);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cert-filter-btn:hover {
+      border-color: var(--ink-cobalt);
+      color: var(--ink-cobalt);
+    }
+
+    .cert-filter-btn.is-active {
+      background: var(--ink-cobalt);
+      border-color: var(--ink-cobalt);
+      color: #faf9f7;
+      box-shadow: 0 6px 16px rgba(22, 34, 91, 0.18);
+    }
+
+    .certs-search-wrap {
+      position: relative;
+      min-width: 220px;
+      flex: 0 1 260px;
+    }
+
+    .certs-search {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(22, 34, 91, 0.2);
+      background: #faf9f7;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-black);
+      outline: none;
+    }
+
+    .certs-search:focus {
+      border-color: var(--ink-cobalt);
+      box-shadow: 0 0 0 3px rgba(22, 34, 91, 0.08);
+    }
+
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 18px;
+    }
+
+    .cert-card {
+      background: #ffffff;
+      border: 1px solid rgba(22, 34, 91, 0.13);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+
+    .cert-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--ink-cobalt);
+      box-shadow: 0 14px 28px rgba(22, 34, 91, 0.11);
+    }
+
+    .cert-thumb-wrap {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #f2efe9;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(22, 34, 91, 0.08);
+    }
+
+    .cert-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cert-card:hover .cert-thumb-wrap img {
+      transform: scale(1.04);
+    }
+
+    .cert-pdf-folio {
+      width: 100%;
+      height: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #fbfaf7 0%, #f1ede3 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .cert-pdf-folio::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px dashed rgba(184, 134, 11, 0.38);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    .cert-pdf-stamp {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      color: #8a6407;
+      background: rgba(184, 134, 11, 0.12);
+      border: 1px solid rgba(184, 134, 11, 0.3);
+      padding: 2px 7px;
+      border-radius: 4px;
+      align-self: flex-start;
+    }
+
+    .cert-pdf-issuer {
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink-cobalt);
+      line-height: 1.25;
+      z-index: 1;
+    }
+
+    .cert-hover-pill {
+      position: absolute;
+      inset: 0;
+      background: rgba(16, 23, 54, 0.52);
+      color: #faf9f7;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .cert-card:hover .cert-hover-pill {
+      opacity: 1;
+    }
+
+    .cert-body {
+      padding: 13px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .cert-issuer-tag {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-cobalt);
+      font-weight: 600;
+    }
+
+    .cert-title {
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink-black);
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    .cert-foot {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+    }
+
+    .cert-view-cta {
+      color: var(--ink-cobalt);
+      font-weight: 600;
+    }
+
+    .certs-more-wrap {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .certs-more-btn {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--ink-cobalt);
+      background: transparent;
+      color: var(--ink-cobalt);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .certs-more-btn:hover {
+      background: var(--ink-cobalt);
+      color: #faf9f7;
+    }
+
+    /* Certificate Lightbox Modal */
+    .cert-modal-card {
+      max-width: 920px;
+      width: 95vw;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 22px 24px;
+    }
+
+    .cert-modal-stage {
+      width: 100%;
+      height: min(62vh, 540px);
+      background: #f4f1ea;
+      border: 1px solid rgba(22, 34, 91, 0.14);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cert-modal-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .cert-modal-stage iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #ffffff;
+    }
+
+    .cert-modal-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cert-nav-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .cert-nav-btn {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(22, 34, 91, 0.2);
+      background: #faf9f7;
+      color: var(--ink-black);
+      cursor: pointer;
+    }
+
+    .cert-nav-btn:hover {
+      border-color: var(--ink-cobalt);
+      color: var(--ink-cobalt);
+    }
+
+    @media (max-width: 640px) {
+      .certs-archive {
+        padding: 18px 14px;
+      }
+      .certs-search-wrap {
+        width: 100%;
+        flex: 1 1 100%;
+      }
+    }
   </style>
 </head>
 <body>
@@ -3045,13 +3391,10 @@
         <li><a href="#work" data-nav="work">Work</a></li>
         <li><a href="#desk" data-nav="desk">Skills</a></li>
         <li><a href="#patents" data-nav="patents">Patents</a></li>
+        <li><a href="#certificates" data-nav="certificates">Certificates</a></li>
         <li><a href="#contact" data-nav="contact">Contact</a></li>
       </ul>
       <div class="nav-actions">
-        <span class="nav-status-pill" title="Sulur, Tamil Nadu (IST)">
-          <span class="nav-status-dot" aria-hidden="true"></span>
-          <span id="nav-ist-clock">Sulur · IST</span>
-        </span>
         <button type="button" class="nav-icon-btn" id="cmdk-open-btn" title="Open Command Palette (Ctrl/Cmd + K)">⌘K</button>
         <button type="button" class="nav-icon-btn" id="sfx-toggle-btn" aria-pressed="false" title="Toggle tactile UI audio">SFX</button>
         <a href="#contact" class="nav-cta">Let's talk ↗</a>
@@ -3612,12 +3955,51 @@
       </div>
     </section>
 
+    <!-- 6B. CERTIFICATES & ACHIEVEMENTS -->
+    <section id="certificates">
+      <div class="container">
+        <span class="eyebrow pen-subtopic" data-pen-sub="certificates">06 // Verified Credentials</span>
+        <h2 class="brush-title" data-pen-title="certificates">Credentials I've earned.</h2>
+
+        <div class="certs-archive" id="certs-archive">
+          <div class="certs-archive-head">
+            <div>
+              <h3 class="certs-archive-title">Verified Certificates &amp; Achievements Archive</h3>
+              <p class="certs-archive-sub">43 UNIQUE CREDENTIALS · INFOSYS SPRINGBOARD · AWS · NPTEL · MATHWORKS · CELONIS · IEEE · COMPETITIONS</p>
+            </div>
+            <span class="certs-ledger-tag" id="certs-count-pill">43 / 43 SHOWN</span>
+          </div>
+
+          <div class="certs-toolbar">
+            <div class="certs-filters" id="certs-filters" role="tablist" aria-label="Filter certificates by category">
+              <button type="button" class="cert-filter-btn is-active" data-cat="All">All (43)</button>
+              <button type="button" class="cert-filter-btn" data-cat="Internships & Cloud">Internships &amp; Cloud (6)</button>
+              <button type="button" class="cert-filter-btn" data-cat="AI & Data Science">AI &amp; Data (4)</button>
+              <button type="button" class="cert-filter-btn" data-cat="Power BI & Analytics">Power BI &amp; BI (9)</button>
+              <button type="button" class="cert-filter-btn" data-cat="Web & Software">Web &amp; Software (7)</button>
+              <button type="button" class="cert-filter-btn" data-cat="MATLAB & Engineering">MATLAB &amp; Eng (5)</button>
+              <button type="button" class="cert-filter-btn" data-cat="Competitions & Honors">Honors &amp; Events (12)</button>
+            </div>
+            <div class="certs-search-wrap">
+              <input type="search" class="certs-search" id="certs-search" placeholder="Search title or issuer..." aria-label="Search certificates" />
+            </div>
+          </div>
+
+          <div class="certs-grid" id="certs-grid"></div>
+
+          <div class="certs-more-wrap" id="certs-more-wrap">
+            <button type="button" class="certs-more-btn" id="certs-more-btn">Show All 43 Credentials ▾</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 7. CONTACT & WAX SEAL -->
     <section id="contact">
       <div class="container">
         <div class="contact-stage">
           <div class="contact-center">
-            <span class="eyebrow pen-subtopic" data-pen-sub="contact">06 // Direct Dispatch</span>
+            <span class="eyebrow pen-subtopic" data-pen-sub="contact">07 // Direct Dispatch</span>
             <h2 class="brush-title contact-headline" data-pen-title="contact">Let's build something people want to use.</h2>
 
             <div class="say-hi-wrap">
@@ -3680,6 +4062,25 @@
       </div>
     </section>
   </main>
+
+  <!-- Certificate Lightbox Modal -->
+  <div class="modal-backdrop" id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
+    <div class="modal-card cert-modal-card">
+      <button type="button" class="modal-close" id="cert-modal-close" aria-label="Close certificate preview">✕</button>
+      <div>
+        <span class="work-badge badge-cobalt" id="cert-modal-issuer">ISSUER</span>
+        <h3 class="modal-title" id="cert-modal-title" style="margin-top:6px;">Certificate Title</h3>
+      </div>
+      <div class="cert-modal-stage" id="cert-modal-stage"></div>
+      <div class="cert-modal-nav">
+        <div class="cert-nav-group">
+          <button type="button" class="cert-nav-btn" id="cert-prev-btn">← Previous</button>
+          <button type="button" class="cert-nav-btn" id="cert-next-btn">Next →</button>
+        </div>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="modal-github-btn" id="cert-open-raw">Open Full Document ↗</a>
+      </div>
+    </div>
+  </div>
 
   <!-- Case Study Modal -->
   <div class="modal-backdrop" id="case-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -4576,27 +4977,130 @@
 
       let sfxEnabled = false;
       let uiAudioCtx = null;
+      let penScratchNodes = null;
       const sfxBtn = document.getElementById('sfx-toggle-btn');
+
+      function ensureUiAudioCtx() {
+        if (!uiAudioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) uiAudioCtx = new Ctx();
+        }
+        if (uiAudioCtx && uiAudioCtx.state === 'suspended') uiAudioCtx.resume();
+        return uiAudioCtx;
+      }
+
+      function ensurePenScratchNodes() {
+        const ctx = ensureUiAudioCtx();
+        if (!ctx) return null;
+        if (penScratchNodes) return penScratchNodes;
+        try {
+          // 2-second textured paper-grain noise buffer (pinkish + subtle fiber impulses)
+          const durationSec = 2;
+          const length = Math.floor(ctx.sampleRate * durationSec);
+          const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          let b0 = 0, b1 = 0, b2 = 0;
+          for (let i = 0; i < length; i++) {
+            const white = Math.random() * 2 - 1;
+            b0 = 0.99765 * b0 + white * 0.099046;
+            b1 = 0.96300 * b1 + white * 0.2965164;
+            b2 = 0.57000 * b2 + white * 1.0526913;
+            const pink = (b0 + b1 + b2 + white * 0.1848) * 0.22;
+            // Subtle micro paper-tooth grain
+            const tooth = Math.random() < 0.018 ? (Math.random() * 2 - 1) * 0.45 : 0;
+            data[i] = Math.max(-1, Math.min(1, pink + tooth + white * 0.14));
+          }
+
+          const noiseSrc = ctx.createBufferSource();
+          noiseSrc.buffer = buffer;
+          noiseSrc.loop = true;
+
+          // Primary nib-on-paper friction resonance
+          const nibFilter = ctx.createBiquadFilter();
+          nibFilter.type = 'bandpass';
+          nibFilter.frequency.setValueAtTime(1750, ctx.currentTime);
+          nibFilter.Q.setValueAtTime(2.3, ctx.currentTime);
+
+          // Warm paper-body resonance
+          const bodyFilter = ctx.createBiquadFilter();
+          bodyFilter.type = 'bandpass';
+          bodyFilter.frequency.setValueAtTime(640, ctx.currentTime);
+          bodyFilter.Q.setValueAtTime(1.1, ctx.currentTime);
+
+          const nibGain = ctx.createGain();
+          nibGain.gain.setValueAtTime(0.85, ctx.currentTime);
+          const bodyGain = ctx.createGain();
+          bodyGain.gain.setValueAtTime(0.55, ctx.currentTime);
+
+          const masterGain = ctx.createGain();
+          masterGain.gain.setValueAtTime(0.0, ctx.currentTime);
+
+          // Soft limiter/compressor to keep tactile scratch crisp and non-clipping
+          const compressor = ctx.createDynamicsCompressor();
+          compressor.threshold.setValueAtTime(-16, ctx.currentTime);
+          compressor.knee.setValueAtTime(12, ctx.currentTime);
+          compressor.ratio.setValueAtTime(6, ctx.currentTime);
+          compressor.attack.setValueAtTime(0.003, ctx.currentTime);
+          compressor.release.setValueAtTime(0.06, ctx.currentTime);
+
+          noiseSrc.connect(nibFilter);
+          noiseSrc.connect(bodyFilter);
+          nibFilter.connect(nibGain);
+          bodyFilter.connect(bodyGain);
+          nibGain.connect(masterGain);
+          bodyGain.connect(masterGain);
+          masterGain.connect(compressor);
+          compressor.connect(ctx.destination);
+
+          noiseSrc.start();
+          penScratchNodes = { ctx, nibFilter, bodyFilter, masterGain };
+          return penScratchNodes;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function silencePenScratch() {
+        if (!penScratchNodes || !uiAudioCtx) return;
+        try {
+          penScratchNodes.masterGain.gain.setTargetAtTime(0, uiAudioCtx.currentTime, 0.025);
+        } catch (e) {}
+      }
+
+      function updatePenScratchAudio(speedPxPerSec, isOnPaper) {
+        if (document.hidden || !sfxEnabled || !isOnPaper || speedPxPerSec < 18) {
+          silencePenScratch();
+          return;
+        }
+        const nodes = ensurePenScratchNodes();
+        if (!nodes || nodes.ctx.state !== 'running') return;
+        const now = nodes.ctx.currentTime;
+        const vNorm = Math.max(0, Math.min(1, (speedPxPerSec - 18) / 880));
+        // Subtle organic paper grain flutter
+        const grainJitter = 0.88 + 0.24 * Math.sin(now * 47.0) * Math.cos(now * 29.0);
+        const targetGain = Math.min(0.145, (0.022 + 0.115 * Math.pow(vNorm, 0.68)) * grainJitter);
+        const nibFreq = 1380 + vNorm * 1780;
+        const bodyFreq = 510 + vNorm * 360;
+        nodes.nibFilter.frequency.setTargetAtTime(nibFreq, now, 0.025);
+        nodes.bodyFilter.frequency.setTargetAtTime(bodyFreq, now, 0.03);
+        nodes.masterGain.gain.setTargetAtTime(targetGain, now, 0.025);
+      }
 
       function playUiTick(freq = 1100) {
         if (!sfxEnabled) return;
         try {
-          if (!uiAudioCtx) {
-            const Ctx = window.AudioContext || window.webkitAudioContext;
-            if (Ctx) uiAudioCtx = new Ctx();
-          }
-          if (uiAudioCtx && uiAudioCtx.state === 'suspended') uiAudioCtx.resume();
-          if (!uiAudioCtx) return;
-          const osc = uiAudioCtx.createOscillator();
-          const gain = uiAudioCtx.createGain();
+          const ctx = ensureUiAudioCtx();
+          if (!ctx) return;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
           osc.type = 'triangle';
-          osc.frequency.setValueAtTime(freq, uiAudioCtx.currentTime);
-          gain.gain.setValueAtTime(0.035, uiAudioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.0001, uiAudioCtx.currentTime + 0.025);
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          gain.gain.setValueAtTime(0.035, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.025);
           osc.connect(gain);
-          gain.connect(uiAudioCtx.destination);
+          gain.connect(ctx.destination);
           osc.start();
-          osc.stop(uiAudioCtx.currentTime + 0.03);
+          osc.stop(ctx.currentTime + 0.03);
         } catch (e) {}
       }
 
@@ -4606,7 +5110,12 @@
           sfxBtn.classList.toggle('is-on', sfxEnabled);
           sfxBtn.setAttribute('aria-pressed', sfxEnabled ? 'true' : 'false');
           sfxBtn.textContent = sfxEnabled ? 'SFX: ON' : 'SFX';
-          if (sfxEnabled) playUiTick(1400);
+          if (sfxEnabled) {
+            ensurePenScratchNodes();
+            playUiTick(1400);
+          } else {
+            silencePenScratch();
+          }
           showToast(sfxEnabled ? 'Tactile UI audio enabled' : 'Tactile UI audio muted');
         });
       }
@@ -4616,6 +5125,23 @@
           playUiTick(980 + Math.random() * 240);
         }
       });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          silencePenScratch();
+          if (uiAudioCtx && uiAudioCtx.state === 'running') {
+            uiAudioCtx.suspend().catch(() => {});
+          }
+        } else {
+          if (typeof lastAnimTime !== 'undefined') lastAnimTime = performance.now();
+          if (sfxEnabled && uiAudioCtx && uiAudioCtx.state === 'suspended') {
+            uiAudioCtx.resume().catch(() => {});
+          }
+        }
+      });
+
+      window.addEventListener('blur', silencePenScratch);
+      window.addEventListener('pagehide', silencePenScratch);
 
       // Command Palette (Cmd/Ctrl + K)
       const cmdkBackdrop = document.getElementById('cmdk-backdrop');
@@ -4872,7 +5398,7 @@
           },
           { rootMargin: '-35% 0px -50% 0px' }
         );
-        ['about', 'journey', 'work', 'desk', 'patents', 'contact'].forEach((id) => {
+        ['about', 'journey', 'work', 'desk', 'patents', 'certificates', 'contact'].forEach((id) => {
           const el = document.getElementById(id);
           if (el) secObs.observe(el);
         });
@@ -5060,6 +5586,7 @@
       const inkGhost = document.getElementById('scroll-ink-ghost');
       let totalInkLength = 1;
       let currentDrawLength = 0;
+      let targetDrawLength = 0;
       let writeZones = [];
       let scrollAnchors = [];
       let isWritingNow = false;
@@ -5293,8 +5820,11 @@
         const patentsSubBox = getElBox('[data-pen-sub="patents"]', leftMargin + 20, docW * 0.35, getTop('patents', 3600) + 72);
         const patentsBox = getElBox('#patents .brush-title', leftMargin + 20, docW * 0.55, getTop('patents', 3600) + 120);
 
-        const contactSubBox = getElBox('[data-pen-sub="contact"]', docW * 0.35, docW * 0.55, getTop('contact', 4200) + 72);
-        const contactBox = getElBox('#contact .brush-title', docW * 0.3, docW * 0.7, getTop('contact', 4200) + 120);
+        const certificatesSubBox = getElBox('[data-pen-sub="certificates"]', leftMargin + 20, docW * 0.35, getTop('certificates', 4050) + 72);
+        const certificatesBox = getElBox('#certificates .brush-title', leftMargin + 20, docW * 0.55, getTop('certificates', 4050) + 120);
+
+        const contactSubBox = getElBox('[data-pen-sub="contact"]', docW * 0.35, docW * 0.55, getTop('contact', 4800) + 72);
+        const contactBox = getElBox('#contact .brush-title', docW * 0.3, docW * 0.7, getTop('contact', 4800) + 120);
 
         const deskEl = document.getElementById('desk-clothesline');
         const deskRect = deskEl ? deskEl.getBoundingClientRect() : { top: 3050, left: 80, right: docW - 80 };
@@ -5517,13 +6047,21 @@
         const patentsSeg = pushWriteSection('patents', patentsSubBox, patentsBox, 'left', leftMargin, patentsEntryY);
         const patentsRightEdge = certsRect ? Math.min(docW - 8, Math.max(rightMargin, certsRect.right + window.scrollX + 22)) : rightMargin;
         const patentsExitY = patentsBox.y + 28;
-        const contactEntryY = contactSubBox.top - 56;
+        const certificatesEntryY = certificatesSubBox.top - 56;
         const [pt1x, pt1y] = smoothCp1(26, 1, 0);
         pushC(pt1x, pt1y, patentsRightEdge - 16, Math.max(patentsBox.y + 4, patentsExitY - 14), patentsRightEdge, patentsExitY);
-        pushCurvyMarginTravel(patentsRightEdge, patentsExitY, patentsRightEdge, contactEntryY, 'right');
+        pushCurvyMarginTravel(patentsRightEdge, patentsExitY, patentsRightEdge, certificatesEntryY, 'right');
 
-        // 6. CONTACT (from RIGHT -> write subtopic + title -> loop around say hi to naveen)
-        const contactSeg = pushWriteSection('contact', contactSubBox, contactBox, 'right', patentsRightEdge, contactEntryY);
+        // 6. CERTIFICATES (from RIGHT -> write subtopic + title -> glide to LEFT MARGIN above #contact)
+        const certificatesSeg = pushWriteSection('certificates', certificatesSubBox, certificatesBox, 'right', patentsRightEdge, certificatesEntryY);
+        const certificatesExitY = certificatesBox.y + 28;
+        const contactEntryY = contactSubBox.top - 56;
+        const [cr1x, cr1y] = smoothCp1(28, -1, 0.2);
+        pushC(cr1x, cr1y, leftMargin + 14, Math.max(certificatesBox.y + 4, certificatesExitY - 16), leftMargin, certificatesExitY);
+        pushCurvyMarginTravel(leftMargin, certificatesExitY, leftMargin, contactEntryY, 'left');
+
+        // 7. CONTACT (from LEFT -> write subtopic + title -> loop around say hi to naveen)
+        const contactSeg = pushWriteSection('contact', contactSubBox, contactBox, 'left', leftMargin, contactEntryY);
         const ctaEl = document.getElementById('contact-cta');
         const ctaRect = ctaEl ? ctaEl.getBoundingClientRect() : null;
         const ctaCx = ctaRect ? ctaRect.left + window.scrollX + ctaRect.width * 0.5 : docW * 0.45;
@@ -5570,6 +6108,9 @@
           { scrollY: targetScrollFor(patentsSubBox.y, 0.74), s: patentsSeg.sSubStart },
           { scrollY: targetScrollFor(patentsBox.y, 0.34), s: patentsSeg.sTitleEnd },
 
+          { scrollY: targetScrollFor(certificatesSubBox.y, 0.74), s: certificatesSeg.sSubStart },
+          { scrollY: targetScrollFor(certificatesBox.y, 0.34), s: certificatesSeg.sTitleEnd },
+
           { scrollY: Math.min(maxScroll * 0.90, targetScrollFor(contactSubBox.y, 0.74)), s: contactSeg.sSubStart },
           { scrollY: Math.min(maxScroll * 0.95, targetScrollFor(contactBox.y, 0.44)), s: contactSeg.sTitleEnd },
           { scrollY: maxScroll, s: totalInkLength }
@@ -5594,7 +6135,7 @@
           pathSamples[i * 2 + 1] = pt.y;
         }
 
-        updateScrollInk();
+        updateScrollInk(true);
       }
 
       function computeMultiLinePolygon(el, lines, p) {
@@ -5628,28 +6169,9 @@
         return `polygon(0% 0%, 100% 0%, 100% ${prevBot}%, ${xPct.toFixed(1)}% ${prevBot}%, ${xPct.toFixed(1)}% ${curBot}%, 0% ${curBot}%)`;
       }
 
-      function updateScrollInk() {
-        if (!inkPath || totalInkLength <= 1 || scrollAnchors.length < 2) return;
-        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        const sy = Math.max(0, Math.min(maxScroll, window.scrollY));
-        const pct = Math.round((sy / maxScroll) * 100);
-        if (scrollDepthEl) {
-          scrollDepthEl.textContent = `INK · ${String(pct).padStart(2, '0')}%`;
-        }
-
-        let matchedS = totalInkLength;
-        for (let i = 1; i < scrollAnchors.length; i++) {
-          const a = scrollAnchors[i - 1];
-          const b = scrollAnchors[i];
-          if (sy <= b.scrollY) {
-            const span = Math.max(1, b.scrollY - a.scrollY);
-            const t = Math.max(0, Math.min(1, (sy - a.scrollY) / span));
-            matchedS = a.s + t * (b.s - a.s);
-            break;
-          }
-        }
-
-        currentDrawLength = Math.max(0, Math.min(totalInkLength, matchedS));
+      function applyScrollInkLength(len) {
+        if (!inkPath || totalInkLength <= 1) return;
+        currentDrawLength = Math.max(0, Math.min(totalInkLength, len));
         inkPath.style.strokeDashoffset = `${Math.max(0, totalInkLength - currentDrawLength)}`;
 
         let writingActive = false;
@@ -5695,70 +6217,293 @@
         isWritingNow = writingActive;
       }
 
+      function updateScrollInk(forceSnap = false) {
+        if (!inkPath || totalInkLength <= 1 || scrollAnchors.length < 2) return;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const sy = Math.max(0, Math.min(maxScroll, window.scrollY));
+        const pct = Math.round((sy / maxScroll) * 100);
+        if (scrollDepthEl) {
+          scrollDepthEl.textContent = `INK · ${String(pct).padStart(2, '0')}%`;
+        }
+
+        let matchedS = totalInkLength;
+        for (let i = 1; i < scrollAnchors.length; i++) {
+          const a = scrollAnchors[i - 1];
+          const b = scrollAnchors[i];
+          if (sy <= b.scrollY) {
+            const span = Math.max(1, b.scrollY - a.scrollY);
+            const t = Math.max(0, Math.min(1, (sy - a.scrollY) / span));
+            matchedS = a.s + t * (b.s - a.s);
+            break;
+          }
+        }
+
+        targetDrawLength = Math.max(0, Math.min(totalInkLength, matchedS));
+        if (forceSnap) {
+          applyScrollInkLength(targetDrawLength);
+        }
+      }
+
       // =========================================================================
       // 6. THREE.JS r128 PROCEDURAL 3D FOUNTAIN PEN
       // =========================================================================
       const penCanvas = document.getElementById('pen-canvas');
-      let renderer, scene, camera;
-      let penRoot, penTiltGroup, shadowGroup, shadowUmbra, shadowPenumbra, shadowAmbient;
+      let renderer, scene, camera, envMapRT;
+      let penRoot, penTiltGroup, nibFill, shadowGroup, shadowUmbra, shadowPenumbra, shadowAmbient;
       let viewWidthAtZero = 16;
       let viewHeightAtZero = 9;
       let webglReady = false;
 
-      function createNibTextures() {
-        const colorCanvas = document.createElement('canvas');
-        colorCanvas.width = 256;
-        colorCanvas.height = 256;
-        const cctx = colorCanvas.getContext('2d');
-        const grad = cctx.createLinearGradient(0, 0, 256, 256);
-        grad.addColorStop(0, '#DFB76C');
-        grad.addColorStop(0.5, '#C89D54');
-        grad.addColorStop(1, '#A97E36');
-        cctx.fillStyle = grad;
-        cctx.fillRect(0, 0, 256, 256);
+      function configureProcTexture(canvas, maxAniso, repeatX, repeatY, isColor) {
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(repeatX || 1, repeatY || 1);
+        if (maxAniso) tex.anisotropy = maxAniso;
+        if (isColor) tex.encoding = THREE.sRGBEncoding;
+        tex.needsUpdate = true;
+        return tex;
+      }
 
-        // Brushed hairline grain + high-contrast 18k engraved filigree scrollwork
-        cctx.strokeStyle = 'rgba(54, 34, 6, 0.35)';
-        cctx.lineWidth = 1.6;
-        for (let y = 0; y < 256; y += 5) {
+      function createNibTextures(maxAniso) {
+        const size = 512;
+        const colorCanvas = document.createElement('canvas');
+        colorCanvas.width = size;
+        colorCanvas.height = size;
+        const cctx = colorCanvas.getContext('2d');
+        const grad = cctx.createLinearGradient(0, 0, size, size);
+        grad.addColorStop(0, '#E8C472');
+        grad.addColorStop(0.5, '#CFA354');
+        grad.addColorStop(1, '#AD8034');
+        cctx.fillStyle = grad;
+        cctx.fillRect(0, 0, size, size);
+
+        // Fine brushed hairline grain
+        cctx.strokeStyle = 'rgba(54, 34, 6, 0.22)';
+        cctx.lineWidth = 1.2;
+        for (let y = 0; y < size; y += 4) {
           cctx.beginPath();
           cctx.moveTo(0, y);
-          cctx.lineTo(256, y);
+          cctx.lineTo(size, y);
           cctx.stroke();
         }
-        cctx.strokeStyle = 'rgba(62, 36, 4, 0.78)';
-        cctx.lineWidth = 3.5;
-        cctx.beginPath();
-        cctx.moveTo(32, 220);
-        cctx.quadraticCurveTo(68, 128, 36, 42);
-        cctx.moveTo(224, 220);
-        cctx.quadraticCurveTo(188, 128, 220, 42);
-        cctx.stroke();
-        cctx.fillStyle = 'rgba(58, 34, 4, 0.72)';
-        cctx.font = 'bold 26px Georgia, serif';
-        cctx.textAlign = 'center';
-        cctx.fillText('18K', 128, 168);
+
+        // Crisp 18k engraved filigree scrollwork
+        const drawScrollwork = (ctx, strokeColor, fillColor, lineW) => {
+          ctx.strokeStyle = strokeColor;
+          ctx.lineWidth = lineW;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(64, 440);
+          ctx.bezierCurveTo(148, 330, 140, 190, 72, 84);
+          ctx.moveTo(448, 440);
+          ctx.bezierCurveTo(364, 330, 372, 190, 440, 84);
+          // Inner filigree curls
+          ctx.moveTo(104, 390);
+          ctx.quadraticCurveTo(180, 350, 152, 275);
+          ctx.moveTo(408, 390);
+          ctx.quadraticCurveTo(332, 350, 360, 275);
+          ctx.moveTo(116, 200);
+          ctx.quadraticCurveTo(176, 170, 144, 118);
+          ctx.moveTo(396, 200);
+          ctx.quadraticCurveTo(336, 170, 368, 118);
+          ctx.stroke();
+
+          ctx.fillStyle = fillColor;
+          ctx.font = 'bold 48px Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('18K', 256, 336);
+        };
+
+        drawScrollwork(cctx, 'rgba(58, 32, 4, 0.85)', 'rgba(54, 30, 4, 0.82)', 5);
+
+        const bumpCanvas = document.createElement('canvas');
+        bumpCanvas.width = size;
+        bumpCanvas.height = size;
+        const bctx = bumpCanvas.getContext('2d');
+        bctx.fillStyle = '#808080';
+        bctx.fillRect(0, 0, size, size);
+        bctx.strokeStyle = '#6E6E6E';
+        bctx.lineWidth = 1.2;
+        for (let y = 0; y < size; y += 4) {
+          bctx.beginPath();
+          bctx.moveTo(0, y);
+          bctx.lineTo(size, y);
+          bctx.stroke();
+        }
+        drawScrollwork(bctx, '#222222', '#262626', 6);
 
         const roughCanvas = document.createElement('canvas');
-        roughCanvas.width = 256;
-        roughCanvas.height = 256;
+        roughCanvas.width = size;
+        roughCanvas.height = size;
         const rctx = roughCanvas.getContext('2d');
-        rctx.fillStyle = '#2E2E2E';
-        rctx.fillRect(0, 0, 256, 256);
-        rctx.strokeStyle = '#555555';
-        rctx.lineWidth = 2;
-        for (let y = 0; y < 256; y += 8) {
+        rctx.fillStyle = '#262626';
+        rctx.fillRect(0, 0, size, size);
+        rctx.strokeStyle = '#484848';
+        rctx.lineWidth = 1.5;
+        for (let y = 0; y < size; y += 6) {
           rctx.beginPath();
           rctx.moveTo(0, y);
-          rctx.lineTo(256, y);
+          rctx.lineTo(size, y);
           rctx.stroke();
         }
+        drawScrollwork(rctx, '#686868', '#646464', 5.5);
 
-        const map = new THREE.CanvasTexture(colorCanvas);
-        const roughnessMap = new THREE.CanvasTexture(roughCanvas);
-        map.wrapS = map.wrapT = THREE.RepeatWrapping;
-        roughnessMap.wrapS = roughnessMap.wrapT = THREE.RepeatWrapping;
-        return { map, roughnessMap };
+        return {
+          map: configureProcTexture(colorCanvas, maxAniso, 1, 1, true),
+          bumpMap: configureProcTexture(bumpCanvas, maxAniso, 1, 1, false),
+          roughnessMap: configureProcTexture(roughCanvas, maxAniso, 1, 1, false)
+        };
+      }
+
+      function createBrushedGoldTextures(maxAniso) {
+        const size = 512;
+        const bumpCanvas = document.createElement('canvas');
+        bumpCanvas.width = size;
+        bumpCanvas.height = size;
+        const bctx = bumpCanvas.getContext('2d');
+        bctx.fillStyle = '#808080';
+        bctx.fillRect(0, 0, size, size);
+
+        const roughCanvas = document.createElement('canvas');
+        roughCanvas.width = size;
+        roughCanvas.height = size;
+        const rctx = roughCanvas.getContext('2d');
+        rctx.fillStyle = '#2E2E2E';
+        rctx.fillRect(0, 0, size, size);
+
+        for (let y = 0; y < size; y += 2) {
+          const v = Math.sin(y * 0.37) * 14 + Math.cos(y * 1.13) * 8;
+          const bVal = Math.round(128 + v);
+          bctx.fillStyle = `rgb(${bVal},${bVal},${bVal})`;
+          bctx.fillRect(0, y, size, 1.5);
+
+          const rVal = Math.round(48 + v * 0.65);
+          rctx.fillStyle = `rgb(${rVal},${rVal},${rVal})`;
+          rctx.fillRect(0, y, size, 1.5);
+        }
+
+        return {
+          bumpMap: configureProcTexture(bumpCanvas, maxAniso, 2, 2, false),
+          roughnessMap: configureProcTexture(roughCanvas, maxAniso, 2, 2, false)
+        };
+      }
+
+      function createLacquerTextures(maxAniso) {
+        const size = 512;
+        const bumpCanvas = document.createElement('canvas');
+        bumpCanvas.width = size;
+        bumpCanvas.height = size;
+        const bctx = bumpCanvas.getContext('2d');
+        bctx.fillStyle = '#808080';
+        bctx.fillRect(0, 0, size, size);
+
+        // Fine guilloche wave lines beneath urushi clearcoat
+        bctx.lineWidth = 1.1;
+        for (let i = -size; i < size * 2; i += 10) {
+          bctx.strokeStyle = 'rgba(150, 150, 150, 0.28)';
+          bctx.beginPath();
+          for (let x = 0; x <= size; x += 16) {
+            const y = i + Math.sin(x * 0.049) * 10;
+            if (x === 0) bctx.moveTo(x, y);
+            else bctx.lineTo(x, y);
+          }
+          bctx.stroke();
+
+          bctx.strokeStyle = 'rgba(105, 105, 105, 0.24)';
+          bctx.beginPath();
+          for (let x = 0; x <= size; x += 16) {
+            const y = i - Math.sin(x * 0.049) * 10 + 5;
+            if (x === 0) bctx.moveTo(x, y);
+            else bctx.lineTo(x, y);
+          }
+          bctx.stroke();
+        }
+
+        // Subtle urushi micro-grain roughness map
+        const roughCanvas = document.createElement('canvas');
+        roughCanvas.width = size;
+        roughCanvas.height = size;
+        const rctx = roughCanvas.getContext('2d');
+        rctx.fillStyle = '#242424';
+        rctx.fillRect(0, 0, size, size);
+        for (let y = 0; y < size; y += 8) {
+          for (let x = 0; x < size; x += 8) {
+            const n = Math.sin(x * 0.23 + y * 0.17) * Math.cos(y * 0.31 - x * 0.11);
+            const g = Math.round(38 + n * 10);
+            rctx.fillStyle = `rgb(${g},${g},${g})`;
+            rctx.fillRect(x, y, 8, 8);
+          }
+        }
+
+        return {
+          bumpMap: configureProcTexture(bumpCanvas, maxAniso, 3, 3, false),
+          roughnessMap: configureProcTexture(roughCanvas, maxAniso, 2, 2, false)
+        };
+      }
+
+      function createGripTextures(maxAniso) {
+        const size = 512;
+        const bumpCanvas = document.createElement('canvas');
+        bumpCanvas.width = size;
+        bumpCanvas.height = size;
+        const bctx = bumpCanvas.getContext('2d');
+        bctx.fillStyle = '#808080';
+        bctx.fillRect(0, 0, size, size);
+
+        // Fine turned lathe grooves + micro-knurl cross-hatch
+        for (let y = 0; y < size; y += 4) {
+          bctx.fillStyle = (y % 8 === 0) ? '#969696' : '#6A6A6A';
+          bctx.fillRect(0, y, size, 2);
+        }
+        bctx.strokeStyle = 'rgba(90, 90, 90, 0.35)';
+        bctx.lineWidth = 1;
+        for (let x = -size; x < size * 2; x += 12) {
+          bctx.beginPath();
+          bctx.moveTo(x, 0);
+          bctx.lineTo(x + size * 0.5, size);
+          bctx.moveTo(x + size * 0.5, 0);
+          bctx.lineTo(x, size);
+          bctx.stroke();
+        }
+
+        return {
+          bumpMap: configureProcTexture(bumpCanvas, maxAniso, 4, 4, false)
+        };
+      }
+
+      function createStudioEnvMap(glRenderer) {
+        const pmrem = new THREE.PMREMGenerator(glRenderer);
+        pmrem.compileEquirectangularShader();
+        const envScene = new THREE.Scene();
+        envScene.background = new THREE.Color(0x0c111e);
+
+        const addSoftbox = (color, w, h, pos, rot) => {
+          const mat = new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide });
+          const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+          mesh.position.set(pos[0], pos[1], pos[2]);
+          mesh.lookAt(0, 0, 0);
+          if (rot) mesh.rotateZ(rot);
+          envScene.add(mesh);
+        };
+
+        // Main overhead warm softbox
+        addSoftbox(0xfff4e0, 14, 7, [2, 9, 6]);
+        // Cool studio strip on left for crisp lacquer & gold edge highlight
+        addSoftbox(0xb6d4ff, 5, 14, [-10, 2, 4]);
+        // Warm accent strip on right
+        addSoftbox(0xffe0b2, 4, 10, [10, -2, 5]);
+        // Rim highlight behind
+        addSoftbox(0xdbe8ff, 12, 4, [-3, 5, -9]);
+        // Subtle floor bounce
+        addSoftbox(0x232a3b, 16, 16, [0, -10, 0]);
+
+        const rt = pmrem.fromScene(envScene, 0.035);
+        envScene.traverse((obj) => {
+          if (obj.geometry) obj.geometry.dispose();
+          if (obj.material) obj.material.dispose();
+        });
+        pmrem.dispose();
+        return rt;
       }
 
       function createShadowLayerTexture(innerAlpha, midAlpha) {
@@ -5795,43 +6540,76 @@
       }
 
       function buildFountainPen() {
-        const { map: nibColorMap, roughnessMap: nibRoughMap } = createNibTextures();
-        const nibGoldMat = new THREE.MeshStandardMaterial({
-          color: 0xDFB86E,
+        const maxAniso = renderer ? renderer.capabilities.getMaxAnisotropy() : 4;
+        const { map: nibColorMap, bumpMap: nibBumpMap, roughnessMap: nibRoughMap } = createNibTextures(maxAniso);
+        const { bumpMap: goldBumpMap, roughnessMap: goldRoughMap } = createBrushedGoldTextures(maxAniso);
+        const { bumpMap: lacquerBumpMap, roughnessMap: lacquerRoughMap } = createLacquerTextures(maxAniso);
+        const { bumpMap: gripBumpMap } = createGripTextures(maxAniso);
+
+        const nibGoldMat = new THREE.MeshPhysicalMaterial({
+          color: 0xe5c158,
           map: nibColorMap,
+          bumpMap: nibBumpMap,
+          bumpScale: 0.008,
           roughnessMap: nibRoughMap,
           metalness: 0.96,
-          roughness: 0.14
+          roughness: 0.16,
+          clearcoat: 0.25,
+          clearcoatRoughness: 0.14,
+          reflectivity: 0.98,
+          envMapIntensity: 1.2
         });
-        const goldMat = new THREE.MeshStandardMaterial({
-          color: 0xD2A658,
-          metalness: 0.95,
-          roughness: 0.16
+        const goldMat = new THREE.MeshPhysicalMaterial({
+          color: 0xd4af37,
+          bumpMap: goldBumpMap,
+          bumpScale: 0.003,
+          roughnessMap: goldRoughMap,
+          metalness: 0.96,
+          roughness: 0.19,
+          clearcoat: 0.28,
+          clearcoatRoughness: 0.14,
+          reflectivity: 0.98,
+          envMapIntensity: 1.2
         });
-        const lacquerMat = new THREE.MeshStandardMaterial({
-          color: 0x0E1D4D,
-          metalness: 0.42,
-          roughness: 0.10
+        const lacquerMat = new THREE.MeshPhysicalMaterial({
+          color: 0x101b46,
+          bumpMap: lacquerBumpMap,
+          bumpScale: 0.0025,
+          roughnessMap: lacquerRoughMap,
+          metalness: 0.14,
+          roughness: 0.15,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.06,
+          reflectivity: 0.98,
+          envMapIntensity: 1.15
         });
         penLacquerMat = lacquerMat;
-        const gripMat = new THREE.MeshStandardMaterial({
-          color: 0x0D1324,
-          metalness: 0.24,
-          roughness: 0.28
+        const gripMat = new THREE.MeshPhysicalMaterial({
+          color: 0x151821,
+          bumpMap: gripBumpMap,
+          bumpScale: 0.0045,
+          metalness: 0.16,
+          roughness: 0.34,
+          clearcoat: 0.45,
+          clearcoatRoughness: 0.24,
+          reflectivity: 0.78,
+          envMapIntensity: 0.95
         });
         const eboniteMat = new THREE.MeshStandardMaterial({
-          color: 0x14161B,
-          metalness: 0.08,
+          color: 0x1a1c22,
+          metalness: 0.05,
           roughness: 0.78
         });
-        const iridiumMat = new THREE.MeshStandardMaterial({
-          color: 0xE5E7EB,
+        const iridiumMat = new THREE.MeshPhysicalMaterial({
+          color: 0xe8edf5,
           metalness: 0.98,
-          roughness: 0.10
+          roughness: 0.08,
+          reflectivity: 1.0,
+          envMapIntensity: 1.25
         });
         const slitMat = new THREE.MeshStandardMaterial({
-          color: 0x06080D,
-          metalness: 0.1,
+          color: 0x080a10,
+          metalness: 0.05,
           roughness: 0.85
         });
 
@@ -5840,101 +6618,197 @@
         penRoot.add(penTiltGroup);
 
         // 1. Iridium Tipping Pellet at (0, 0, 0)
-        const iridiumTip = new THREE.Mesh(new THREE.SphereGeometry(0.022, 16, 16), iridiumMat);
+        const iridiumTip = new THREE.Mesh(new THREE.SphereGeometry(0.020, 32, 24), iridiumMat);
         iridiumTip.position.set(0, 0.015, 0);
+        iridiumTip.scale.set(1.04, 1.18, 0.90);
         penTiltGroup.add(iridiumTip);
 
-        // 2. Gold ExtrudeGeometry Nib with Breather Hole & Slit
+        // 2. Curved/Arched Gold Nib with Side Wings, Breather Hole & Fine Center Slit
         const nibGroup = new THREE.Group();
         const nibShape = new THREE.Shape();
         nibShape.moveTo(0, 0.015);
-        nibShape.quadraticCurveTo(0.048, 0.16, 0.112, 0.33);
-        nibShape.quadraticCurveTo(0.095, 0.48, 0.078, 0.62);
-        nibShape.lineTo(-0.078, 0.62);
-        nibShape.quadraticCurveTo(-0.095, 0.48, -0.112, 0.33);
-        nibShape.quadraticCurveTo(-0.048, 0.16, 0, 0.015);
+        nibShape.quadraticCurveTo(0.044, 0.155, 0.118, 0.34);
+        nibShape.quadraticCurveTo(0.102, 0.485, 0.084, 0.62);
+        nibShape.lineTo(-0.084, 0.62);
+        nibShape.quadraticCurveTo(-0.102, 0.485, -0.118, 0.34);
+        nibShape.quadraticCurveTo(-0.044, 0.155, 0, 0.015);
 
         const breatherHole = new THREE.Path();
-        breatherHole.absarc(0, 0.275, 0.022, 0, Math.PI * 2, true);
+        breatherHole.absarc(0, 0.275, 0.020, 0, Math.PI * 2, true);
         nibShape.holes.push(breatherHole);
 
         const nibGeo = new THREE.ExtrudeGeometry(nibShape, {
-          depth: 0.016,
+          curveSegments: 24,
+          depth: 0.012,
+          bevelEnabled: true,
+          bevelThickness: 0.004,
+          bevelSize: 0.0035,
+          bevelSegments: 3
+        });
+        nibGeo.translate(0, 0, -0.006);
+
+        // Sculpt transverse nib arch & spine lift so side wings wrap around the feed
+        const nibPos = nibGeo.attributes.position;
+        for (let i = 0; i < nibPos.count; i++) {
+          const x = nibPos.getX(i);
+          const y = nibPos.getY(i);
+          const z = nibPos.getZ(i);
+          const t = THREE.MathUtils.clamp((y - 0.015) / 0.605, 0, 1);
+          const spineLift = 0.032 * Math.pow(t, 0.9);
+          const archCoeff = 2.8 + 1.4 * t;
+          nibPos.setZ(i, z + spineLift - archCoeff * x * x);
+        }
+        nibGeo.computeVertexNormals();
+        nibGroup.add(new THREE.Mesh(nibGeo, nibGoldMat));
+
+        const slitAngle = Math.atan2(0.013, 0.257);
+        const slitMesh = new THREE.Mesh(new THREE.BoxGeometry(0.0045, 0.258, 0.022), slitMat);
+        slitMesh.position.set(0, 0.146, 0.0075);
+        slitMesh.rotation.x = slitAngle;
+        nibGroup.add(slitMesh);
+        penTiltGroup.add(nibGroup);
+
+        // 3. Sculpted Ebonite Feed with Graduated Fins
+        const feedGroup = new THREE.Group();
+        const feedCorePts = [
+          new THREE.Vector2(0.001, 0.055),
+          new THREE.Vector2(0.014, 0.068),
+          new THREE.Vector2(0.028, 0.220),
+          new THREE.Vector2(0.040, 0.420),
+          new THREE.Vector2(0.048, 0.605)
+        ];
+        const feedCore = new THREE.Mesh(new THREE.LatheGeometry(feedCorePts, 48), eboniteMat);
+        feedCore.position.set(0, 0, -0.022);
+        feedCore.rotation.x = -0.032;
+        feedGroup.add(feedCore);
+
+        const finCount = 13;
+        for (let i = 0; i < finCount; i++) {
+          const u = i / (finCount - 1);
+          const finY = 0.545 - u * 0.365;
+          const finR = 0.056 - 0.030 * Math.pow(u, 1.15);
+          const fin = new THREE.Mesh(
+            new THREE.CylinderGeometry(finR, finR * 0.96, 0.011, 48),
+            eboniteMat
+          );
+          fin.position.set(0, finY, -0.024 + u * 0.012);
+          feedGroup.add(fin);
+        }
+        penTiltGroup.add(feedGroup);
+
+        // 4. Ergonomic Concave Grip Section + Chamfered Gold Collars
+        const gripCurve = new THREE.SplineCurve([
+          new THREE.Vector2(0.001, 0.582),
+          new THREE.Vector2(0.088, 0.582),
+          new THREE.Vector2(0.114, 0.618),
+          new THREE.Vector2(0.105, 0.680),
+          new THREE.Vector2(0.093, 0.860),
+          new THREE.Vector2(0.098, 1.040),
+          new THREE.Vector2(0.118, 1.200),
+          new THREE.Vector2(0.125, 1.242)
+        ]);
+        penTiltGroup.add(new THREE.Mesh(new THREE.LatheGeometry(gripCurve.getPoints(28), 56), gripMat));
+
+        // Front Collar (chamfered)
+        const frontCollarPts = [
+          new THREE.Vector2(0.086, 0.580),
+          new THREE.Vector2(0.110, 0.580),
+          new THREE.Vector2(0.117, 0.590),
+          new THREE.Vector2(0.118, 0.625),
+          new THREE.Vector2(0.110, 0.638),
+          new THREE.Vector2(0.104, 0.638)
+        ];
+        penTiltGroup.add(new THREE.Mesh(new THREE.LatheGeometry(frontCollarPts, 56), goldMat));
+
+        // Mid Band / Cap-Barrel Step (double-beveled trim ring)
+        const midBandPts = [
+          new THREE.Vector2(0.120, 1.236),
+          new THREE.Vector2(0.131, 1.242),
+          new THREE.Vector2(0.137, 1.252),
+          new THREE.Vector2(0.137, 1.292),
+          new THREE.Vector2(0.132, 1.302),
+          new THREE.Vector2(0.125, 1.308)
+        ];
+        penTiltGroup.add(new THREE.Mesh(new THREE.LatheGeometry(midBandPts, 56), goldMat));
+
+        // 5. Smooth Cigar-Tapered Lacquered Barrel + Chamfered End Ring + Sculpted Dome Finial
+        const barrelCurve = new THREE.SplineCurve([
+          new THREE.Vector2(0.127, 1.295),
+          new THREE.Vector2(0.145, 1.580),
+          new THREE.Vector2(0.157, 2.150),
+          new THREE.Vector2(0.158, 2.650),
+          new THREE.Vector2(0.148, 3.250),
+          new THREE.Vector2(0.128, 3.800),
+          new THREE.Vector2(0.108, 4.065)
+        ]);
+        penTiltGroup.add(new THREE.Mesh(new THREE.LatheGeometry(barrelCurve.getPoints(36), 56), lacquerMat));
+
+        // End Ring (chamfered)
+        const endRingPts = [
+          new THREE.Vector2(0.103, 4.058),
+          new THREE.Vector2(0.111, 4.065),
+          new THREE.Vector2(0.114, 4.075),
+          new THREE.Vector2(0.114, 4.100),
+          new THREE.Vector2(0.109, 4.112),
+          new THREE.Vector2(0.102, 4.115)
+        ];
+        penTiltGroup.add(new THREE.Mesh(new THREE.LatheGeometry(endRingPts, 56), goldMat));
+
+        // Sculpted Dome Finial
+        const finialCurve = new THREE.SplineCurve([
+          new THREE.Vector2(0.106, 4.110),
+          new THREE.Vector2(0.098, 4.175),
+          new THREE.Vector2(0.072, 4.245),
+          new THREE.Vector2(0.036, 4.288),
+          new THREE.Vector2(0.0005, 4.305)
+        ]);
+        penTiltGroup.add(new THREE.Mesh(new THREE.LatheGeometry(finialCurve.getPoints(18), 56), goldMat));
+
+        // 6. 3D Arched Pocket Clip with Mounting Collar & Rounded Ball-End Tip
+        const clipGroup = new THREE.Group();
+        const clipCollarPts = [
+          new THREE.Vector2(0.102, 4.095),
+          new THREE.Vector2(0.115, 4.098),
+          new THREE.Vector2(0.116, 4.126),
+          new THREE.Vector2(0.102, 4.132)
+        ];
+        clipGroup.add(new THREE.Mesh(new THREE.LatheGeometry(clipCollarPts, 56), goldMat));
+
+        const clipProfile = new THREE.Shape();
+        clipProfile.moveTo(0.108, 4.128);
+        clipProfile.lineTo(0.148, 4.128);
+        clipProfile.quadraticCurveTo(0.180, 4.090, 0.178, 3.960);
+        clipProfile.quadraticCurveTo(0.172, 3.580, 0.158, 3.160);
+        clipProfile.lineTo(0.142, 3.160);
+        clipProfile.quadraticCurveTo(0.156, 3.580, 0.162, 3.960);
+        clipProfile.quadraticCurveTo(0.164, 4.070, 0.136, 4.094);
+        clipProfile.lineTo(0.108, 4.096);
+        clipProfile.closePath();
+
+        const clipGeo = new THREE.ExtrudeGeometry(clipProfile, {
+          curveSegments: 24,
+          depth: 0.028,
           bevelEnabled: true,
           bevelThickness: 0.006,
           bevelSize: 0.005,
           bevelSegments: 3
         });
-        nibGeo.translate(0, 0, -0.008);
-        nibGroup.add(new THREE.Mesh(nibGeo, nibGoldMat));
+        clipGeo.translate(0, 0, -0.014);
+        clipGeo.rotateY(-Math.PI / 2);
+        clipGroup.add(new THREE.Mesh(clipGeo, goldMat));
 
-        const slitMesh = new THREE.Mesh(new THREE.BoxGeometry(0.0065, 0.245, 0.032), slitMat);
-        slitMesh.position.set(0, 0.145, 0);
-        nibGroup.add(slitMesh);
+        const clipBallTip = new THREE.Mesh(new THREE.SphereGeometry(0.022, 24, 20), goldMat);
+        clipBallTip.position.set(0, 3.155, 0.158);
+        clipBallTip.scale.set(1.05, 1.12, 0.88);
+        clipGroup.add(clipBallTip);
+        penTiltGroup.add(clipGroup);
 
-        const nibBaseBand = new THREE.Mesh(new THREE.BoxGeometry(0.162, 0.024, 0.03), goldMat);
-        nibBaseBand.position.set(0, 0.54, 0);
-        nibGroup.add(nibBaseBand);
-        penTiltGroup.add(nibGroup);
-
-        // 3. Ribbed Ebonite Feed
-        const feedGroup = new THREE.Group();
-        const feedCore = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.018, 0.52, 16), eboniteMat);
-        feedCore.position.set(0, 0.36, -0.028);
-        feedGroup.add(feedCore);
-
-        for (let i = 0; i < 8; i++) {
-          const fin = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.056 - i * 0.003, 0.056 - i * 0.003, 0.012, 16),
-            eboniteMat
-          );
-          fin.position.set(0, 0.55 - i * 0.042, -0.028);
-          feedGroup.add(fin);
-        }
-        penTiltGroup.add(feedGroup);
-
-        // 4. Concave Obsidian Grip Section + Gold Collars
-        const sectionPts = [
-          new THREE.Vector2(0.082, 0.58),
-          new THREE.Vector2(0.112, 0.62),
-          new THREE.Vector2(0.104, 0.78),
-          new THREE.Vector2(0.094, 0.94),
-          new THREE.Vector2(0.106, 1.12),
-          new THREE.Vector2(0.122, 1.25)
-        ];
-        penTiltGroup.add(new THREE.Mesh(new THREE.LatheGeometry(sectionPts, 32), gripMat));
-
-        const frontCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.108, 0.042, 32), goldMat);
-        frontCollar.position.set(0, 0.61, 0);
-        penTiltGroup.add(frontCollar);
-
-        const midCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.132, 0.126, 0.055, 32), goldMat);
-        midCollar.position.set(0, 1.26, 0);
-        penTiltGroup.add(midCollar);
-
-        // 5. Tapered Cobalt-Obsidian Lacquered Barrel + Gold Finial
-        const barrelPts = [
-          new THREE.Vector2(0.126, 1.28),
-          new THREE.Vector2(0.145, 1.55),
-          new THREE.Vector2(0.156, 2.15),
-          new THREE.Vector2(0.154, 2.85),
-          new THREE.Vector2(0.142, 3.45),
-          new THREE.Vector2(0.122, 3.92),
-          new THREE.Vector2(0.106, 4.08)
-        ];
-        penTiltGroup.add(new THREE.Mesh(new THREE.LatheGeometry(barrelPts, 36), lacquerMat));
-
-        const endGoldRing = new THREE.Mesh(new THREE.CylinderGeometry(0.109, 0.104, 0.045, 32), goldMat);
-        endGoldRing.position.set(0, 4.09, 0);
-        penTiltGroup.add(endGoldRing);
-
-        const finialPts = [
-          new THREE.Vector2(0.104, 4.11),
-          new THREE.Vector2(0.092, 4.20),
-          new THREE.Vector2(0.052, 4.27),
-          new THREE.Vector2(0.001, 4.29)
-        ];
-        penTiltGroup.add(new THREE.Mesh(new THREE.LatheGeometry(finialPts, 32), goldMat));
+        penTiltGroup.traverse((child) => {
+          if (child.isMesh) {
+            child.castShadow = true;
+            child.receiveShadow = true;
+          }
+        });
 
         const penScale = window.innerWidth < 768 ? 0.65 : 0.92;
         penTiltGroup.scale.setScalar(penScale);
@@ -5951,11 +6825,16 @@
               const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
               mats.forEach((m) => {
                 if (m.map) m.map.dispose();
+                if (m.bumpMap) m.bumpMap.dispose();
                 if (m.roughnessMap) m.roughnessMap.dispose();
                 m.dispose();
               });
             }
           });
+        }
+        if (envMapRT) {
+          envMapRT.dispose();
+          envMapRT = null;
         }
         if (renderer) {
           renderer.dispose();
@@ -5965,6 +6844,7 @@
         camera = null;
         penRoot = null;
         penTiltGroup = null;
+        nibFill = null;
         shadowGroup = null;
         shadowUmbra = null;
         shadowPenumbra = null;
@@ -5981,30 +6861,65 @@
             antialias: true,
             powerPreference: 'high-performance'
           });
-          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
           renderer.setSize(window.innerWidth, window.innerHeight, false);
           renderer.outputEncoding = THREE.sRGBEncoding;
           renderer.toneMapping = THREE.ACESFilmicToneMapping;
-          renderer.toneMappingExposure = 1.15;
+          renderer.toneMappingExposure = 1.02;
+          renderer.shadowMap.enabled = true;
+          renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
           scene = new THREE.Scene();
+          envMapRT = createStudioEnvMap(renderer);
+          scene.environment = envMapRT.texture;
+
           camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 100);
           camera.position.set(0, 0, 14);
           updateViewPlane();
 
-          scene.add(new THREE.HemisphereLight(0xFAF9F7, 0xD6D0C4, 0.95));
+          // Subtle ambient bounce so shadows stay rich
+          scene.add(new THREE.HemisphereLight(0xF6F8FF, 0xCFC8BC, 0.45));
 
-          const keyLight = new THREE.DirectionalLight(0xFFF3DC, 1.5);
+          // 1. Warm Key Light with crisp 2048x2048 soft shadow
+          const keyLight = new THREE.DirectionalLight(0xFFF1D6, 1.85);
           keyLight.position.set(4.5, 6.5, 9.0);
+          keyLight.castShadow = true;
+          keyLight.shadow.mapSize.width = 2048;
+          keyLight.shadow.mapSize.height = 2048;
+          keyLight.shadow.camera.near = 1.0;
+          keyLight.shadow.camera.far = 25.0;
+          const shadowFrustum = 9.5;
+          keyLight.shadow.camera.left = -shadowFrustum;
+          keyLight.shadow.camera.right = shadowFrustum;
+          keyLight.shadow.camera.top = shadowFrustum;
+          keyLight.shadow.camera.bottom = -shadowFrustum;
+          keyLight.shadow.bias = -0.0004;
+          keyLight.shadow.normalBias = 0.015;
           scene.add(keyLight);
 
-          const rimLight = new THREE.DirectionalLight(0xA5C8FF, 1.15);
-          rimLight.position.set(-5.5, -2.0, 6.5);
+          // 2. Cool Fill / Bounce Light
+          const fillLight = new THREE.DirectionalLight(0x9EC2FF, 0.75);
+          fillLight.position.set(-6.0, 2.5, 6.0);
+          scene.add(fillLight);
+
+          // 3. Crisp Rim Light to sculpt barrel & gold trim silhouettes
+          const rimLight = new THREE.DirectionalLight(0xD8E8FF, 1.25);
+          rimLight.position.set(-5.0, -2.0, -4.0);
           scene.add(rimLight);
 
-          const nibFill = new THREE.PointLight(0xFFE6B8, 0.8, 16);
-          nibFill.position.set(1.5, -1.5, 5.0);
+          // Subtle warm nib accent
+          nibFill = new THREE.PointLight(0xFFE6B8, 0.45, 14);
+          nibFill.position.set(1.5, -1.5, 4.5);
           scene.add(nibFill);
+
+          // Paper shadow receiver plane
+          const shadowPlane = new THREE.Mesh(
+            new THREE.PlaneGeometry(36, 24),
+            new THREE.ShadowMaterial({ opacity: 0.22, color: 0x0a1026 })
+          );
+          shadowPlane.position.set(0, 0, -0.005);
+          shadowPlane.receiveShadow = true;
+          scene.add(shadowPlane);
 
           // Soft 3-layer paper contact shadow directly beneath the nib
           shadowGroup = new THREE.Group();
@@ -6057,7 +6972,13 @@
 
       // Animation Loop: 3D pen rides exact tip of scroll ink path OR freehand cursor
       const smoothWorld = new THREE.Vector3(2.5, -0.5, 0);
+      let currentTiltX = 0.68;
+      let currentTiltY = 0.14;
       let currentTiltZ = -0.44;
+      let currentPenZ = 0.06;
+      let lastAnimTime = performance.now();
+      let prevNibWorldX = smoothWorld.x;
+      let prevNibWorldY = smoothWorld.y;
 
       function getActiveWritingNibPoint(z, p) {
         if (z && z.charBoxes && z.charBoxes.length) {
@@ -6118,10 +7039,23 @@
 
       function animate() {
         requestAnimationFrame(animate);
+        const nowMs = performance.now();
+        const dt = Math.min(0.05, Math.max(0.001, (nowMs - lastAnimTime) / 1000));
+        lastAnimTime = nowMs;
+
         if (needsScrollSync) {
           needsScrollSync = false;
-          updateScrollInk();
+          updateScrollInk(false);
         }
+
+        // Smoothly advance scroll ink length so letters draw stroke-by-stroke at a deliberate handwriting pace
+        if (Math.abs(targetDrawLength - currentDrawLength) > 0.2) {
+          const inkK = isWritingNow ? 3.8 : 7.2;
+          const inkAlpha = 1 - Math.exp(-inkK * dt);
+          const nextLen = currentDrawLength + (targetDrawLength - currentDrawLength) * inkAlpha;
+          applyScrollInkLength(Math.abs(targetDrawLength - nextLen) <= 0.2 ? targetDrawLength : nextLen);
+        }
+
         if (!webglReady || !renderer || !scene || !camera || !penRoot) return;
 
         let targetVx = window.innerWidth * 0.7;
@@ -6156,7 +7090,7 @@
           if (window.scrollY >= 10 || isFreehandDrawing) {
             completeHeroIntro();
           } else {
-            const elapsed = (performance.now() - heroIntroStart) / 4800;
+            const elapsed = (nowMs - heroIntroStart) / 7800;
             if (elapsed < 1) {
               if (elapsed < 0.16) {
                 // Phase 1: Write "hi, i'm naveen" character by character
@@ -6263,12 +7197,37 @@
         }
 
         const targetWorld = screenToWorld(targetVx, targetVy);
-        smoothWorld.lerp(targetWorld, !heroIntroDone ? 0.94 : (isFreehandDrawing ? 0.42 : (isWritingNow ? 0.38 : 0.18)));
-        penRoot.position.set(smoothWorld.x, smoothWorld.y, desiredPenZ);
+        const posK = !heroIntroDone ? 18.0 : (isFreehandDrawing ? 16.0 : (isWritingNow ? 10.5 : 7.2));
+        const posAlpha = 1 - Math.exp(-posK * dt);
+        smoothWorld.lerp(targetWorld, posAlpha);
 
-        currentTiltZ = THREE.MathUtils.lerp(currentTiltZ, desiredTiltZ, 0.16);
+        const isActivelyWriting = !heroIntroDone || isFreehandDrawing || isWritingNow || Math.abs(targetDrawLength - currentDrawLength) > 0.5;
+        if (!isActivelyWriting && desiredPenZ <= 0.06) {
+          desiredPenZ = 0.18;
+        }
+
+        const zK = desiredPenZ > 0.2 ? 12.0 : 7.5;
+        const zAlpha = 1 - Math.exp(-zK * dt);
+        currentPenZ = THREE.MathUtils.lerp(currentPenZ, desiredPenZ, zAlpha);
+        penRoot.position.set(smoothWorld.x, smoothWorld.y, currentPenZ);
+
+        // Velocity-driven wrist-tilt + pen-on-paper scratch audio
+        const dWorldX = smoothWorld.x - prevNibWorldX;
+        const dWorldY = smoothWorld.y - prevNibWorldY;
+        prevNibWorldX = smoothWorld.x;
+        prevNibWorldY = smoothWorld.y;
+
+        const vxWorld = dWorldX / dt;
+        const vyWorld = dWorldY / dt;
+        const desiredTiltX = 0.68 + THREE.MathUtils.clamp(-vyWorld * 0.010, -0.08, 0.08);
+        const desiredTiltY = 0.14 + THREE.MathUtils.clamp(vxWorld * 0.012, -0.09, 0.09);
+
+        const tiltAlpha = 1 - Math.exp(-7.0 * dt);
+        currentTiltX = THREE.MathUtils.lerp(currentTiltX, desiredTiltX, tiltAlpha);
+        currentTiltY = THREE.MathUtils.lerp(currentTiltY, desiredTiltY, tiltAlpha);
+        currentTiltZ = THREE.MathUtils.lerp(currentTiltZ, desiredTiltZ, tiltAlpha);
         if (penTiltGroup) {
-          penTiltGroup.rotation.z = currentTiltZ;
+          penTiltGroup.rotation.set(currentTiltX, currentTiltY, currentTiltZ);
         }
 
         if (shadowGroup) {
@@ -6276,8 +7235,213 @@
           shadowGroup.rotation.z = currentTiltZ * 0.4;
         }
 
+        const pxPerWorld = window.innerWidth / Math.max(0.01, viewWidthAtZero);
+        const penSpeedPx = (Math.hypot(dWorldX, dWorldY) * pxPerWorld) / dt;
+        const isPenOnPaper = currentPenZ < 0.14 && isActivelyWriting;
+        updatePenScratchAudio(penSpeedPx, isPenOnPaper);
+
+        if (nibFill) {
+          const targetNibIntensity = isPenOnPaper ? 0.62 : 0.42;
+          nibFill.intensity = THREE.MathUtils.lerp(nibFill.intensity, targetNibIntensity, 1 - Math.exp(-8.0 * dt));
+        }
+
         renderer.render(scene, camera);
       }
+
+      // =========================================================================
+      // 6B. CERTIFICATES & ACHIEVEMENTS ARCHIVE (43 UNIQUE CREDENTIALS)
+      // =========================================================================
+      const CERTIFICATES = [
+        // Internships & Cloud (6)
+        { title: 'Infosys Springboard Internship 7.0', issuer: 'Infosys Springboard', category: 'Internships & Cloud', img: 'certs/infosys-intern-certificate.jpg', raw: 'certs/infosys-intern-certificate.pdf' },
+        { title: 'CodSoft Internship Offer Letter', issuer: 'CodSoft', category: 'Internships & Cloud', img: 'certs/codsoft-internship-offer-letter.jpg', raw: 'certs/codsoft-internship-offer-letter.jpg' },
+        { title: 'AWS Cloud Practitioner', issuer: 'Amazon Web Services', category: 'Internships & Cloud', img: 'certs/aws-cloud-practitioner-24cs131-naveen-s-certificate.jpg', raw: 'certs/aws-cloud-practitioner-24cs131-naveen-s-certificate.pdf' },
+        { title: 'AWS AI Foundations', issuer: 'Amazon Web Services', category: 'Internships & Cloud', img: 'certs/aws-ai-certificate.jpg', raw: 'certs/aws-ai-certificate.pdf' },
+        { title: 'Cloud Technologies', issuer: 'Infosys Springboard', category: 'Internships & Cloud', img: 'certs/cloud-technologies-infosys-certificate.jpg', raw: 'certs/cloud-technologies-infosys-certificate.pdf' },
+        { title: 'Cyber-Smart Awareness Program', issuer: 'Cyber Security Initiative', category: 'Internships & Cloud', img: 'certs/cyber-smart.jpg', raw: 'certs/cyber-smart.jpg' },
+
+        // AI & Data Science (4)
+        { title: 'Data Science Foundations', issuer: 'Infosys Springboard', category: 'AI & Data Science', img: 'certs/data-science-infosys-certificate.jpg', raw: 'certs/data-science-infosys-certificate.pdf' },
+        { title: 'Big Data Analytics', issuer: 'Infosys Springboard', category: 'AI & Data Science', img: 'certs/big-data-infosys-certificate.jpg', raw: 'certs/big-data-infosys-certificate.pdf' },
+        { title: 'Celonis Process Mining Foundations', issuer: 'Celonis Academy', category: 'AI & Data Science', img: 'certs/celonis-foundation-certificate.jpg', raw: 'certs/celonis-foundation-certificate.jpg' },
+        { title: 'StudAI Technical Workshop', issuer: 'StudAI', category: 'AI & Data Science', img: 'certs/studai-workshop.jpg', raw: 'certs/studai-workshop.jpg' },
+
+        // Power BI & Analytics (9)
+        { title: '21 Days Power BI MasterClass', issuer: 'NoviTech R&D Pvt Ltd', category: 'Power BI & Analytics', img: 'certs/novitech-powerbi-certificate.jpg', raw: 'certs/novitech-powerbi-certificate.jpg' },
+        { title: 'Hands-On Data Visualisation with Power BI', issuer: 'Infosys Springboard', category: 'Power BI & Analytics', img: 'certs/hands-0n-data-visualisation-with-power-bi-infosys-certificate.jpg', raw: 'certs/hands-0n-data-visualisation-with-power-bi-infosys-certificate.pdf' },
+        { title: 'Learning Microsoft Power BI', issuer: 'Infosys Springboard', category: 'Power BI & Analytics', img: 'certs/learning-microsoft-powerbi-infosys-certificate.jpg', raw: 'certs/learning-microsoft-powerbi-infosys-certificate.pdf' },
+        { title: 'Power BI for Business Professionals', issuer: 'Infosys Springboard', category: 'Power BI & Analytics', img: 'certs/power-bi-for-business-professionals-infosys-certificate.jpg', raw: 'certs/power-bi-for-business-professionals-infosys-certificate.pdf' },
+        { title: 'Power BI Training', issuer: 'Infosys Springboard', category: 'Power BI & Analytics', img: 'certs/power-bi-training-infosys-certificate.jpg', raw: 'certs/power-bi-training-infosys-certificate.pdf' },
+        { title: 'Introduction to Business Intelligence', issuer: 'Infosys Springboard', category: 'Power BI & Analytics', img: 'certs/introduction-to-business-intelligence-infosys-certificate.jpg', raw: 'certs/introduction-to-business-intelligence-infosys-certificate.pdf' },
+        { title: 'MultiDimensional Data Modeling', issuer: 'Infosys Springboard', category: 'Power BI & Analytics', img: 'certs/multidimensional-data-modeling-infosys-certificate.jpg', raw: 'certs/multidimensional-data-modeling-infosys-certificate.pdf' },
+        { title: 'Introduction to ER Modeling', issuer: 'Infosys Springboard', category: 'Power BI & Analytics', img: 'certs/introduction-to-er-modeling-infosys-certificate.jpg', raw: 'certs/introduction-to-er-modeling-infosys-certificate.pdf' },
+        { title: 'Microsoft Excel Analytics', issuer: 'Infosys Springboard', category: 'Power BI & Analytics', img: 'certs/excel-infosys-certificate.jpg', raw: 'certs/excel-infosys-certificate.pdf' },
+
+        // Web & Software (7)
+        { title: 'JavaScript Programming', issuer: 'Infosys Springboard', category: 'Web & Software', img: 'certs/javascript-infosys-certificate.jpg', raw: 'certs/javascript-infosys-certificate.pdf' },
+        { title: 'HTML5 Web Development', issuer: 'Infosys Springboard', category: 'Web & Software', img: 'certs/html5-infosys-certificate.jpg', raw: 'certs/html5-infosys-certificate.pdf' },
+        { title: 'CSS3 Styling & Layout', issuer: 'Infosys Springboard', category: 'Web & Software', img: 'certs/css3-infosys-certificate.jpg', raw: 'certs/css3-infosys-certificate.pdf' },
+        { title: 'Software Engineering & Agile Development', issuer: 'Infosys Springboard', category: 'Web & Software', img: 'certs/software-engineering-and-agile-software-development-infosys-certificate.jpg', raw: 'certs/software-engineering-and-agile-software-development-infosys-certificate.pdf' },
+        { title: 'Agile Scrum in Practice', issuer: 'Infosys Springboard', category: 'Web & Software', img: 'certs/agile-scrum-in-practice-infosys-certicate.jpg', raw: 'certs/agile-scrum-in-practice-infosys-certicate.pdf' },
+        { title: 'Java Programming Certification', issuer: 'Codetantra', category: 'Web & Software', img: 'certs/codetantra-java-programming.jpg', raw: 'certs/codetantra-java-programming.pdf' },
+        { title: 'Adobe Creative Participation', issuer: 'Adobe', category: 'Web & Software', img: 'certs/adobe-participation-certificate.jpg', raw: 'certs/adobe-participation-certificate.pdf' },
+
+        // MATLAB & Engineering (5)
+        { title: 'NPTEL Industry 4.0 & IIoT (Elite)', issuer: 'NPTEL · IIT', category: 'MATLAB & Engineering', img: 'certs/nptel-certificate.jpg', raw: 'certs/nptel-certificate.jpg' },
+        { title: 'MATLAB App Building Onramp', issuer: 'MathWorks', category: 'MATLAB & Engineering', img: 'certs/matlab-app-building-onramp.jpg', raw: 'certs/matlab-app-building-onramp.jpg' },
+        { title: 'MATLAB Onramp', issuer: 'MathWorks', category: 'MATLAB & Engineering', img: 'certs/matlab-onramp.jpg', raw: 'certs/matlab-onramp.jpg' },
+        { title: 'MATLAB Time Frequency Analysis', issuer: 'MathWorks', category: 'MATLAB & Engineering', img: 'certs/matlab-time-frequency-analysis.jpg', raw: 'certs/matlab-time-frequency-analysis.jpg' },
+        { title: 'IEEE Technical Workshop', issuer: 'IEEE', category: 'MATLAB & Engineering', img: 'certs/iee-workshop.jpg', raw: 'certs/iee-workshop.jpg' },
+
+        // Competitions & Honors (12)
+        { title: 'InnovSense 25 Innovation Event', issuer: 'InnovSense', category: 'Competitions & Honors', img: 'certs/innovsence-25.jpg', raw: 'certs/innovsence-25.jpg' },
+        { title: 'Medicinik 25 — Karpagam College', issuer: 'Karpagam College', category: 'Competitions & Honors', img: 'certs/medicinik-25-karpagam-college.jpg', raw: 'certs/medicinik-25-karpagam-college.jpg' },
+        { title: 'Mooshika Race Competition', issuer: 'Collegiate Event', category: 'Competitions & Honors', img: 'certs/mooshika-race.jpg', raw: 'certs/mooshika-race.jpg' },
+        { title: 'Civic Policy Event', issuer: 'Civic Policy Forum', category: 'Competitions & Honors', img: 'certs/civic-policy-event-certificate.jpg', raw: 'certs/civic-policy-event-certificate.jpg' },
+        { title: 'UN SDG Impact Certificate', issuer: 'SDG Initiative', category: 'Competitions & Honors', img: 'certs/sdg-certificate.jpg', raw: 'certs/sdg-certificate.jpg' },
+        { title: 'World Record — Drug Free Tamilnadu', issuer: 'World Record Event', category: 'Competitions & Honors', img: 'certs/world-record-drug-free-tamilnadu.jpg', raw: 'certs/world-record-drug-free-tamilnadu.jpg' },
+        { title: 'Student Development Program', issuer: 'KPRIET', category: 'Competitions & Honors', img: 'certs/student-development-program-certificate.jpg', raw: 'certs/student-development-program-certificate.jpg' },
+        { title: 'Srinivasa Ramanujan Mathematics (Level 1)', issuer: 'Mathematics Competition', category: 'Competitions & Honors', img: 'certs/srinivasa-ramanujan-mathematics-competition-level-1.jpg', raw: 'certs/srinivasa-ramanujan-mathematics-competition-level-1.jpg' },
+        { title: 'Srinivasa Ramanujan Mathematics (Level 2)', issuer: 'Mathematics Competition', category: 'Competitions & Honors', img: 'certs/srinivasa-ramanujan-mathematics-competition-level-2.jpg', raw: 'certs/srinivasa-ramanujan-mathematics-competition-level-2.jpg' },
+        { title: 'Srinivasa Ramanujan Mathematics (Level 3)', issuer: 'Mathematics Competition', category: 'Competitions & Honors', img: 'certs/srinivasa-ramanujan-mathematics-competition-level-3.jpg', raw: 'certs/srinivasa-ramanujan-mathematics-competition-level-3.jpg' },
+        { title: 'Indian Art Fest', issuer: 'National Art Fest', category: 'Competitions & Honors', img: 'certs/indian-art-fest.jpg', raw: 'certs/indian-art-fest.jpg' },
+        { title: 'Khula Aasmaan Art Competition', issuer: 'Khula Aasmaan', category: 'Competitions & Honors', img: 'certs/khula-aasmaan-art-competition.jpg', raw: 'certs/khula-aasmaan-art-competition.jpg' },
+      ];
+
+      (function initCertificatesArchive() {
+        const gridEl = document.getElementById('certs-grid');
+        const filtersEl = document.getElementById('certs-filters');
+        const searchEl = document.getElementById('certs-search');
+        const countPill = document.getElementById('certs-count-pill');
+        const moreWrap = document.getElementById('certs-more-wrap');
+        const moreBtn = document.getElementById('certs-more-btn');
+        const modal = document.getElementById('cert-modal');
+        const modalTitle = document.getElementById('cert-modal-title');
+        const modalIssuer = document.getElementById('cert-modal-issuer');
+        const modalStage = document.getElementById('cert-modal-stage');
+        const modalRaw = document.getElementById('cert-open-raw');
+        const modalClose = document.getElementById('cert-modal-close');
+        const prevBtn = document.getElementById('cert-prev-btn');
+        const nextBtn = document.getElementById('cert-next-btn');
+
+        if (!gridEl) return;
+
+        let activeCat = 'All';
+        let searchQuery = '';
+        let showAll = false;
+        let currentFiltered = CERTIFICATES.slice();
+        let activeModalIdx = 0;
+
+        function getFiltered() {
+          const q = searchQuery.trim().toLowerCase();
+          return CERTIFICATES.filter((c) => {
+            const catOk = activeCat === 'All' || c.category === activeCat;
+            const qOk = !q || c.title.toLowerCase().includes(q) || c.issuer.toLowerCase().includes(q) || c.category.toLowerCase().includes(q);
+            return catOk && qOk;
+          });
+        }
+
+        function openCertModal(idx) {
+          if (!currentFiltered.length) return;
+          activeModalIdx = (idx + currentFiltered.length) % currentFiltered.length;
+          const cert = currentFiltered[activeModalIdx];
+          modalTitle.textContent = cert.title;
+          modalIssuer.textContent = `${cert.issuer} · ${cert.category}`;
+          modalRaw.href = cert.raw;
+          modalStage.innerHTML = `<img src="${cert.img}" alt="${cert.title}" />`;
+          modal.classList.add('is-open');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeCertModal() {
+          modal.classList.remove('is-open');
+          modalStage.innerHTML = '';
+          document.body.style.overflow = '';
+        }
+
+        function renderCerts() {
+          currentFiltered = getFiltered();
+          const isFiltering = activeCat !== 'All' || searchQuery.trim().length > 0;
+          const limit = (showAll || isFiltering) ? currentFiltered.length : Math.min(12, currentFiltered.length);
+          const visible = currentFiltered.slice(0, limit);
+
+          countPill.textContent = `${visible.length} / ${currentFiltered.length} SHOWN`;
+          if (isFiltering || currentFiltered.length <= 12) {
+            moreWrap.style.display = 'none';
+          } else {
+            moreWrap.style.display = 'flex';
+            moreBtn.textContent = showAll ? 'Show Curated Top 12 ▴' : `Show All ${currentFiltered.length} Credentials ▾`;
+          }
+
+          gridEl.innerHTML = '';
+          visible.forEach((cert, i) => {
+            const card = document.createElement('article');
+            card.className = 'cert-card';
+            card.tabIndex = 0;
+            card.setAttribute('role', 'button');
+            card.setAttribute('aria-label', `Preview ${cert.title} by ${cert.issuer}`);
+            card.innerHTML = `
+              <div class="cert-thumb-wrap">
+                <img src="${cert.img}" alt="${cert.title}" loading="lazy" />
+                <div class="cert-hover-pill">Expand Preview ↗</div>
+              </div>
+              <div class="cert-body">
+                <span class="cert-issuer-tag">${cert.issuer}</span>
+                <h4 class="cert-title">${cert.title}</h4>
+                <div class="cert-foot">
+                  <span>${cert.category}</span>
+                  <span class="cert-view-cta">Inspect ↗</span>
+                </div>
+              </div>`;
+            card.addEventListener('click', () => openCertModal(i));
+            card.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openCertModal(i);
+              }
+            });
+            gridEl.appendChild(card);
+          });
+
+          if (typeof buildScrollInkPath === 'function') {
+            setTimeout(buildScrollInkPath, 80);
+          }
+        }
+
+        filtersEl.addEventListener('click', (e) => {
+          const btn = e.target.closest('.cert-filter-btn');
+          if (!btn) return;
+          filtersEl.querySelectorAll('.cert-filter-btn').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          activeCat = btn.dataset.cat || 'All';
+          renderCerts();
+        });
+
+        searchEl.addEventListener('input', () => {
+          searchQuery = searchEl.value;
+          renderCerts();
+        });
+
+        moreBtn.addEventListener('click', () => {
+          showAll = !showAll;
+          renderCerts();
+        });
+
+        modalClose.addEventListener('click', closeCertModal);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeCertModal();
+        });
+        prevBtn.addEventListener('click', () => openCertModal(activeModalIdx - 1));
+        nextBtn.addEventListener('click', () => openCertModal(activeModalIdx + 1));
+        document.addEventListener('keydown', (e) => {
+          if (!modal.classList.contains('is-open')) return;
+          if (e.key === 'Escape') closeCertModal();
+          if (e.key === 'ArrowLeft') openCertModal(activeModalIdx - 1);
+          if (e.key === 'ArrowRight') openCertModal(activeModalIdx + 1);
+        });
+
+        renderCerts();
+      })();
 
       // =========================================================================
       // 7. LIFECYCLE: LOAD, SCROLL, RESIZE
